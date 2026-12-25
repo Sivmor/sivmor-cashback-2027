@@ -1,0 +1,1194 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+
+<meta charset="utf-8">
+
+<meta name="viewport"
+      content="width=device-width,initial-scale=1">
+
+<title>SIVMOR | ₹3,000 Advance Cashback</title>
+
+<style>
+
+*{
+  box-sizing:border-box;
+}
+
+[hidden]{
+  display:none !important;
+}
+
+body{
+  margin:0;
+  min-height:100vh;
+  min-height:100svh;
+  display:grid;
+  place-items:center;
+  padding:20px;
+  color:#092051;
+  overflow-x:hidden;
+  font:16px system-ui,sans-serif;
+
+  background:
+    radial-gradient(
+      ellipse at 10% 0%,
+      #164e9e,
+      transparent 58%
+    ),
+    radial-gradient(
+      ellipse at 100% 95%,
+      #123b80,
+      transparent 55%
+    ),
+    #020d29;
+}
+
+
+/* MAIN CONTAINER */
+
+main{
+  display:grid;
+  grid-template-columns:46% 54%;
+  align-items:center;
+  width:min(100%,900px,calc(52vh + 450px));
+  overflow:hidden;
+  background:white;
+  border-radius:26px;
+  box-shadow:0 24px 80px #0006;
+}
+
+
+/* POSTER */
+
+.poster{
+  display:block;
+  background:#071c49;
+}
+
+img{
+  display:block;
+  width:100%;
+  height:auto;
+}
+
+
+/* FORM PANEL */
+
+section{
+  padding:32px clamp(24px,4vw,50px);
+  min-width:0;
+}
+
+header{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:10px;
+  margin-bottom:28px;
+}
+
+header b{
+  font-size:24px;
+  font-weight:1000;
+  letter-spacing:-1px;
+  color:#0b3982;
+}
+
+header span{
+  font-size:11px;
+  text-align:right;
+  letter-spacing:1px;
+  font-weight:800;
+  color:#866000;
+}
+
+h1{
+  font-size:clamp(32px,4vw,42px);
+  line-height:1.1;
+  letter-spacing:-1.5px;
+  margin:0;
+}
+
+em{
+  font-style:normal;
+  color:#1551bf;
+}
+
+p,small{
+  color:#526380;
+  line-height:1.5;
+}
+
+p{
+  margin:10px 0 22px;
+  font-size:15px;
+}
+
+
+/* INPUT FIELDS */
+
+label{
+  display:block;
+  font-size:14px;
+  font-weight:650;
+  margin:16px 0 7px;
+}
+
+input,.tel{
+  border:1px solid #cdd7e5;
+  border-radius:12px;
+  width:100%;
+  background:#f8faff;
+}
+
+input{
+  font:inherit;
+  padding:13px;
+  color:#0b2251;
+  outline:0;
+  min-width:0;
+  transition:.25s;
+}
+
+input:focus,
+.tel:focus-within{
+  border-color:#2860c6;
+  box-shadow:0 0 0 3px #2461c31a;
+}
+
+.tel{
+  display:flex;
+  align-items:center;
+}
+
+.tel span{
+  padding:0 13px;
+  white-space:nowrap;
+  font-weight:600;
+  border-right:1px solid #cdd7e5;
+}
+
+.tel input,
+.tel input:focus{
+  border:0;
+  box-shadow:none;
+}
+
+
+/* VALIDATION MESSAGE */
+
+#hint,#msg{
+  font-size:13px;
+  font-weight:600;
+  margin-top:6px;
+  color:#b11a25;
+}
+
+#hint.good{
+  color:#087651;
+}
+
+
+/* GOLDEN BUTTON */
+
+button{
+  display:block;
+  width:100%;
+  margin-top:22px;
+  cursor:pointer;
+  padding:16px 8px;
+
+  background:linear-gradient(
+    115deg,
+    #ffbd32,
+    #ffe38b,
+    #ffc13f
+  );
+
+  color:#10234a;
+  border:0;
+  border-radius:13px;
+  font:800 17px system-ui;
+  box-shadow:0 7px 17px #c586102b;
+  transition:.25s;
+}
+
+button:hover{
+  filter:brightness(1.04);
+  transform:translateY(-2px);
+}
+
+button:active{
+  transform:scale(.98);
+}
+
+button:disabled{
+  opacity:.6;
+  cursor:default;
+  transform:none;
+}
+
+small{
+  display:block;
+  text-align:center;
+  font-size:12px;
+  margin-top:14px;
+}
+
+
+/* COUPON RESULT */
+
+#result{
+  text-align:center;
+  outline:0;
+}
+
+#result h1{
+  font-size:32px;
+}
+
+article{
+  position:relative;
+  overflow:hidden;
+  border-radius:18px;
+  color:white;
+  margin:24px 0;
+
+  background:
+    radial-gradient(
+      ellipse at top,
+      #2054a6,
+      #071d4a 82%
+    );
+
+  padding:26px 0;
+  box-shadow:0 14px 30px #06275a24;
+}
+
+article b{
+  color:#ffe097;
+  font-size:12px;
+  letter-spacing:2px;
+}
+
+strong{
+  display:block;
+  font-size:clamp(50px,8vw,76px);
+  letter-spacing:-3px;
+  color:#ffda68;
+  text-shadow:0 3px 18px #ffce4140;
+}
+
+code{
+  display:block;
+  font:bold clamp(16px,3.8vw,22px) monospace;
+  user-select:all;
+  margin-top:20px;
+  padding-top:20px;
+  border-top:2px dashed #ffffff70;
+}
+
+article:before,
+article:after{
+  content:"";
+  position:absolute;
+  border-radius:50%;
+  bottom:60px;
+  width:24px;
+  height:24px;
+  background:white;
+  left:-12px;
+}
+
+article:after{
+  left:auto;
+  right:-12px;
+}
+
+
+/* SCRATCH LAYER */
+
+canvas{
+  position:absolute;
+  inset:0;
+  width:100%;
+  height:100%;
+  touch-action:none;
+  cursor:grab;
+  z-index:1;
+}
+
+
+/* MOBILE RESPONSIVE */
+
+@media(max-width:760px){
+
+  body{
+    padding:12px;
+  }
+
+  main{
+    display:flex;
+    flex-direction:column-reverse;
+    max-width:475px;
+    border-radius:20px;
+  }
+
+  section,.poster{
+    width:100%;
+  }
+
+  section{
+    padding:26px 20px;
+  }
+
+  header{
+    margin-bottom:22px;
+  }
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<main>
+
+  <!-- ORIGINAL SIVMOR POSTER -->
+
+  <a class="poster"
+     href="#panel"
+     aria-label="Go to the coupon form">
+
+    <img
+      src="Sivmor%20cashback.webp"
+      width="900"
+      height="1600"
+      alt="SIVMOR 2027 Advance Cashback promotion">
+
+  </a>
+
+
+  <!-- RIGHT SIDE FORM -->
+
+  <section id="panel">
+
+    <header>
+
+      <b>SIVMOR</b>
+
+      <span>ADVANCE CASHBACK · 2027</span>
+
+    </header>
+
+
+    <form id="form">
+
+      <h1>
+        Claim your<br>
+        <em>₹3,000</em> coupon
+      </h1>
+
+      <p>
+        Redeem at any SIVMOR store.
+      </p>
+
+
+      <!-- CUSTOMER NAME -->
+
+      <label for="customer">
+        Customer name
+      </label>
+
+      <input
+        id="customer"
+        type="text"
+        autocomplete="name"
+        placeholder="Full name"
+        maxlength="60"
+        required>
+
+
+      <!-- MOBILE NUMBER -->
+
+      <label for="mobile">
+        Mobile number
+      </label>
+
+      <div class="tel">
+
+        <span>+91</span>
+
+        <input
+          id="mobile"
+          type="tel"
+          inputmode="tel"
+          autocomplete="tel-national"
+          maxlength="20"
+          placeholder="10-digit number"
+          aria-describedby="hint"
+          required>
+
+      </div>
+
+      <div id="hint" aria-live="polite"></div>
+
+
+      <!-- CITY -->
+
+      <label for="city">
+        City
+      </label>
+
+      <input
+        id="city"
+        type="text"
+        autocomplete="address-level2"
+        placeholder="Your city"
+        maxlength="60"
+        required>
+
+
+      <!-- SUBMIT BUTTON -->
+
+      <button id="submit" type="submit">
+        Unlock ₹3,000 coupon →
+      </button>
+
+      <div id="msg" role="alert"></div>
+
+      <small>
+        One coupon per mobile number.
+        SIVMOR saves your details to issue
+        and verify your coupon.
+      </small>
+
+    </form>
+
+
+    <!-- COUPON RESULT SCREEN -->
+
+    <div id="result" tabindex="-1" hidden>
+
+      <h1 id="title" aria-live="polite">
+        Unlocking…
+      </h1>
+
+      <article id="card">
+
+        <b>SIVMOR CASHBACK</b>
+
+        <strong>₹3,000</strong>
+
+        <div>
+          Valid at any SIVMOR store
+        </div>
+
+        <code id="code"></code>
+
+        <canvas
+          id="foil"
+          width="720"
+          height="480"
+          aria-hidden="true">
+        </canvas>
+
+      </article>
+
+      <button id="copy" hidden>
+        Copy coupon code
+      </button>
+
+      <p>
+        Save a screenshot.
+        Show this code and your registered
+        mobile number at the billing counter.
+      </p>
+
+    </div>
+
+  </section>
+
+</main>
+
+
+<script>
+
+// ========================================
+// PASTE GOOGLE APPS SCRIPT URL HERE
+// ========================================
+
+const API = "PASTE_YOUR_APPS_SCRIPT_EXEC_URL";
+
+
+// ========================================
+// ELEMENTS
+// ========================================
+
+const $ = id => document.getElementById(id);
+
+const form = $('form');
+
+const mobile = $('mobile');
+
+const btn = $('submit');
+
+const hint = $('hint');
+
+const label = btn.textContent;
+
+
+// CHECK API CONFIGURATION
+
+if (
+  !API.startsWith('https://script.google.com/') ||
+  !API.endsWith('/exec')
+) {
+
+  $('msg').textContent =
+    'Please configure the Apps Script /exec URL.';
+
+  for (const el of form.elements) {
+    el.disabled = true;
+  }
+
+}
+
+
+let seq = 0;
+
+let timer;
+
+let busy = false;
+
+let id = crypto.randomUUID();
+
+
+// RECOVER PENDING REQUEST
+
+try {
+
+  id = sessionStorage.getItem(
+    'sv27-pending'
+  ) || id;
+
+} catch {}
+
+
+// ========================================
+// MOBILE NORMALIZATION
+// ========================================
+
+function number() {
+
+  const m = mobile.value
+    .replace(/[\s().-]/g, '')
+    .match(/^(?:\+?91|0)?([6-9]\d{9})$/);
+
+  return m ? m[1] : '';
+
+}
+
+
+// ========================================
+// GOOGLE APPS SCRIPT CONNECTION
+// ========================================
+
+async function api(data) {
+
+  const ctrl = new AbortController();
+
+  const timeout = setTimeout(
+    () => ctrl.abort(),
+    30000
+  );
+
+  try {
+
+    const res = await fetch(API, {
+
+      method:'POST',
+
+      body:new URLSearchParams({
+        ...data,
+        id
+      }),
+
+      credentials:'omit',
+
+      signal:ctrl.signal
+
+    });
+
+    if (!res.ok) throw Error();
+
+    const out = await res.json();
+
+    if (out.status === 'error') {
+      throw Error();
+    }
+
+    return out;
+
+  } finally {
+
+    clearTimeout(timeout);
+
+  }
+
+}
+
+
+// ========================================
+// DUPLICATE MOBILE ERROR
+// ========================================
+
+function duplicate() {
+
+  hint.className = '';
+
+  hint.textContent =
+    '❌ Duplicate Mobile Number. A coupon has already been issued.';
+
+  btn.disabled = true;
+
+  mobile.setAttribute(
+    'aria-invalid',
+    'true'
+  );
+
+}
+
+
+// ========================================
+// LIVE MOBILE NUMBER CHECK
+// ========================================
+
+mobile.oninput = () => {
+
+  const current = ++seq;
+
+  const n = number();
+
+  clearTimeout(timer);
+
+  btn.disabled = false;
+
+  hint.className = '';
+
+  hint.textContent = '';
+
+  $('msg').textContent = '';
+
+  mobile.removeAttribute('aria-invalid');
+
+  if (!n) return;
+
+  hint.textContent =
+    'Checking mobile number…';
+
+  timer = setTimeout(async () => {
+
+    try {
+
+      const out = await api({
+
+        action:'check',
+
+        mobile:n
+
+      });
+
+      if (seq !== current) return;
+
+      if (out.status === 'duplicate') {
+
+        return duplicate();
+
+      }
+
+      if (
+        !['free','retry'].includes(out.status)
+      ) {
+
+        throw Error();
+
+      }
+
+      hint.className = 'good';
+
+      hint.textContent =
+        out.status === 'retry'
+          ? 'Submit to recover your coupon.'
+          : '✓ Mobile number available';
+
+    } catch {
+
+      if (seq === current) {
+
+        hint.textContent =
+          'Check unavailable. We will check again on submit.';
+
+      }
+
+    }
+
+  }, 220);
+
+};
+
+
+// ========================================
+// MOBILE FORMAT ERROR
+// ========================================
+
+mobile.onblur = () => {
+
+  if (number()) {
+
+    mobile.value = number();
+
+  } else if (mobile.value) {
+
+    hint.textContent =
+      'Enter a valid 10-digit mobile number.';
+
+  }
+
+};
+
+
+// ========================================
+// SUBMIT CUSTOMER DETAILS
+// ========================================
+
+form.onsubmit = async e => {
+
+  e.preventDefault();
+
+  if (busy || btn.disabled) return;
+
+  const n = number();
+
+  const name = $('customer').value.trim();
+
+  const city = $('city').value.trim();
+
+  if (!n) {
+
+    hint.textContent =
+      'Enter a valid 10-digit mobile number.';
+
+    mobile.focus();
+
+    return;
+
+  }
+
+  const valid =
+    /^\p{L}[\p{L}\p{M}\p{N} .,'’()-]{0,59}$/u;
+
+  if (
+    !valid.test(name) ||
+    !valid.test(city)
+  ) {
+
+    $('msg').textContent =
+      'Please check your name and city.';
+
+    return;
+
+  }
+
+  ++seq;
+
+  clearTimeout(timer);
+
+  hint.textContent = '';
+
+  $('msg').textContent = '';
+
+  busy = true;
+
+  for (const el of form.elements) {
+
+    el.disabled = true;
+
+  }
+
+  btn.textContent = 'Unlocking…';
+
+  try {
+
+    sessionStorage.setItem(
+      'sv27-pending',
+      id
+    );
+
+  } catch {}
+
+  let out;
+
+  try {
+
+    out = await api({
+
+      action:'claim',
+
+      mobile:n,
+
+      name,
+
+      city
+
+    });
+
+    if (
+      out.status !== 'duplicate' &&
+      !(out.status === 'ok' && out.code)
+    ) {
+
+      throw Error();
+
+    }
+
+  } catch {
+
+    $('msg').textContent =
+      'Could not confirm your coupon. Please retry in this tab.';
+
+    return;
+
+  } finally {
+
+    busy = false;
+
+    for (const el of form.elements) {
+
+      el.disabled = false;
+
+    }
+
+    btn.textContent = label;
+
+  }
+
+  if (out.status === 'duplicate') {
+
+    return duplicate();
+
+  }
+
+  try {
+
+    sessionStorage.removeItem(
+      'sv27-pending'
+    );
+
+  } catch {}
+
+  // SHOW COUPON
+
+  $('code').textContent = out.code;
+
+  form.hidden = true;
+
+  $('result').hidden = false;
+
+  $('result').focus({
+    preventScroll:true
+  });
+
+  $('panel').scrollIntoView({
+    block:'nearest'
+  });
+
+  reveal();
+
+};
+
+
+// ========================================
+// COPY COUPON CODE
+// ========================================
+
+$('copy').onclick = async () => {
+
+  try {
+
+    await navigator.clipboard.writeText(
+      $('code').textContent
+    );
+
+    $('copy').textContent =
+      '✓ Code copied';
+
+  } catch {
+
+    $('copy').textContent =
+      'Hold the code to copy';
+
+  }
+
+};
+
+
+// ========================================
+// GOLDEN SCRATCH ANIMATION
+// ========================================
+
+function reveal() {
+
+  const c = $('foil');
+
+  const ctx = c.getContext('2d');
+
+  const reduced = matchMedia(
+    '(prefers-reduced-motion: reduce)'
+  ).matches;
+
+
+  function finish() {
+
+    c.hidden = true;
+
+    $('title').textContent =
+      '🎉 Coupon unlocked!';
+
+    $('copy').hidden = false;
+
+    if (!reduced) {
+
+      celebrate();
+
+    }
+
+  }
+
+
+  if (!ctx || reduced) {
+
+    return finish();
+
+  }
+
+
+  // GOLDEN FOIL
+
+  const g = ctx.createLinearGradient(
+    0,
+    0,
+    720,
+    480
+  );
+
+  [
+    '#db9520',
+    '#ffe8a3',
+    '#ffbf32',
+    '#fff1bc',
+    '#dba332'
+
+  ].forEach((v,i) => {
+
+    g.addColorStop(i/4,v);
+
+  });
+
+
+  ctx.fillStyle = g;
+
+  ctx.fillRect(0,0,720,480);
+
+  ctx.fillStyle = '#0a265b';
+
+  ctx.font = 'bold 44px system-ui';
+
+  ctx.textAlign = 'center';
+
+  ctx.fillText(
+    '✦  SIVMOR  ✦',
+    360,
+    255
+  );
+
+  ctx.globalCompositeOperation =
+    'destination-out';
+
+
+  // MANUAL TOUCH SCRATCH
+
+  c.onpointermove = e => {
+
+    if (!e.buttons) return;
+
+    const r = c.getBoundingClientRect();
+
+    ctx.beginPath();
+
+    ctx.arc(
+      (e.clientX-r.left)*720/r.width,
+      (e.clientY-r.top)*480/r.height,
+      60,
+      0,
+      Math.PI*2
+    );
+
+    ctx.fill();
+
+  };
+
+
+  // AUTOMATIC SCRATCH
+
+  ctx.lineWidth = 120;
+
+  ctx.lineCap = 'round';
+
+  const start = performance.now()+180;
+
+  let x = -30;
+
+  let y = 0;
+
+
+  function scratch(now) {
+
+    const t = Math.max(
+      0,
+      (now-start)/1150
+    );
+
+    if (t >= 1) {
+
+      return finish();
+
+    }
+
+    ctx.beginPath();
+
+    ctx.moveTo(x,y);
+
+    x = 360 -
+      390*Math.cos(t*10*Math.PI);
+
+    y = 500*t;
+
+    ctx.lineTo(x,y);
+
+    ctx.stroke();
+
+    requestAnimationFrame(scratch);
+
+  }
+
+  requestAnimationFrame(scratch);
+
+}
+
+
+// ========================================
+// CELEBRATION CONFETTI ANIMATION
+// ========================================
+
+function celebrate() {
+
+  const card = $('card');
+
+  const r = card.getBoundingClientRect();
+
+  card.animate({
+
+    transform:[
+      'scale(.96)',
+      'scale(1.04)',
+      'scale(1)'
+    ]
+
+  },400);
+
+
+  for (let i=0;i<70;i++) {
+
+    const bit = document.createElement('i');
+
+    const dx = (Math.random()-.5)*600;
+
+    const color = [
+
+      '#ffd34e',
+      '#1478ff',
+      '#f44851',
+      '#14bd98'
+
+    ][i%4];
+
+
+    bit.style.cssText =
+
+      'position:fixed;' +
+
+      'pointer-events:none;' +
+
+      'z-index:5;' +
+
+      'width:7px;' +
+
+      'height:13px;' +
+
+      'background:'+color+';' +
+
+      'left:'+(r.left+r.width/2)+'px;' +
+
+      'top:'+(r.top+r.height/2)+'px;';
+
+
+    document.body.append(bit);
+
+
+    bit.animate([
+
+      {
+
+        transform:'translate(0,0)'
+
+      },
+
+      {
+
+        transform:
+          'translate('+dx+'px,-'+
+          (90+Math.random()*240)+
+          'px) rotate(280deg)',
+
+        offset:.4
+
+      },
+
+      {
+
+        transform:
+          'translate('+dx*1.3+
+          'px,390px) rotate(840deg)',
+
+        opacity:0
+
+      }
+
+    ],1100+Math.random()*800)
+
+    .onfinish = () => bit.remove();
+
+  }
+
+}
+
+</script>
+
+</body>
+
+</html>
