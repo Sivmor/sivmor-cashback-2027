@@ -1,6 +1,5 @@
 <!doctype html>
 <html lang="en">
-
 <head>
 
 <meta charset="utf-8">
@@ -10,17 +9,14 @@ content="width=device-width,initial-scale=1,viewport-fit=cover">
 
 <meta name="theme-color" content="#071c49">
 
-<title>SIVMOR | ₹3,000 Advance Cashback 2027</title>
+<title>SIVMOR | Advance Cashback 2027</title>
 
 <link rel="preconnect" href="https://script.google.com">
-
 <link rel="preconnect" href="https://script.googleusercontent.com">
 
 <style>
 
-/* =====================================
-   GLOBAL DESIGN
-===================================== */
+/* GLOBAL */
 
 *{
   box-sizing:border-box;
@@ -42,9 +38,7 @@ body{
 }
 
 
-/* =====================================
-   FULL SCREEN THEME BACKGROUND
-===================================== */
+/* FULL SCREEN THEME */
 
 body::before{
   content:"";
@@ -53,7 +47,6 @@ body::before{
   pointer-events:none;
 
   background:
-
     radial-gradient(
       ellipse 85% 46% at 105% 118%,
       #04183e 79%,
@@ -62,40 +55,33 @@ body::before{
       #dfa02b 95%,
       transparent 95.5%
     ),
-
     radial-gradient(
       ellipse 80% 45% at 105% 119%,
       transparent 98%,
       #c9e3ff 98.5%,
       transparent 99%
     ),
-
     radial-gradient(
       ellipse 75% 50% at 100% -37%,
       transparent 98%,
       #ccddff9e 98.5%,
       transparent 99%
     ),
-
     radial-gradient(
       ellipse at 94% 32%,
       #4387d0,
       transparent 50%
     ),
-
     linear-gradient(
       145deg,
       #001744,
       #073e90 42%,
       #061941 88%
     );
-
 }
 
 
-/* =====================================
-   FULL WIDTH DESKTOP LAYOUT
-===================================== */
+/* MAIN LAYOUT */
 
 main{
   position:relative;
@@ -107,14 +93,14 @@ main{
 }
 
 
-/* =====================================
-   LEFT SIDE FULL POSTER
-===================================== */
+/* POSTER */
 
 #art{
   min-width:0;
   align-self:start;
   position:relative;
+  aspect-ratio:900/1600;
+  background:#071e4b;
 }
 
 #poster{
@@ -133,6 +119,7 @@ main{
   position:absolute;
   inset:0 0 0 auto;
   width:4px;
+  z-index:3;
 
   background:linear-gradient(
     #f8fcff,
@@ -143,14 +130,24 @@ main{
   );
 }
 
+
+/* HIDE PRINTED POSTER AMOUNT */
+
+.poster-cover{
+  position:absolute;
+  inset:0;
+  width:100%;
+  height:100%;
+  pointer-events:none;
+  z-index:2;
+}
+
 #skip{
   display:none;
 }
 
 
-/* =====================================
-   RIGHT SIDE STICKY FORM
-===================================== */
+/* RIGHT SIDE FORM */
 
 aside{
   position:sticky;
@@ -169,7 +166,6 @@ aside{
   max-width:540px;
   margin:auto;
   padding:clamp(20px,2.2vw,34px);
-
   border:1px solid #e3f3ff;
   border-radius:24px;
   scroll-margin-top:14px;
@@ -189,34 +185,26 @@ aside{
 }
 
 @keyframes panelEntry{
-
   from{
     opacity:0;
     transform:translateY(24px);
   }
-
   to{
     opacity:1;
     transform:translateY(0);
   }
-
 }
 
 
-/* =====================================
-   HEADER
-===================================== */
+/* HEADER */
 
-header,
-.box,
-#summary{
+header,.box,#summary{
   display:flex;
   align-items:center;
   gap:10px;
 }
 
-header,
-#summary{
+header,#summary{
   justify-content:space-between;
 }
 
@@ -264,9 +252,7 @@ small{
 }
 
 
-/* =====================================
-   CUSTOMER INPUT FIELDS
-===================================== */
+/* FORM INPUTS */
 
 label{
   display:block;
@@ -290,7 +276,7 @@ label{
   box-shadow:0 0 0 3px #167bea18;
 }
 
-svg{
+.box svg{
   width:20px;
   height:20px;
   fill:none;
@@ -318,12 +304,9 @@ input::placeholder{
 }
 
 
-/* =====================================
-   PREMIUM BUTTONS
-===================================== */
+/* BUTTONS */
 
-button,
-#ig{
+button,#ig{
   display:block;
   text-align:center;
   width:100%;
@@ -352,21 +335,17 @@ button:disabled{
   cursor:default;
 }
 
-button:enabled:hover,
-#ig:hover{
+button:enabled:hover,#ig:hover{
   filter:brightness(1.05);
   transform:translateY(-2px);
 }
 
-button:enabled:active,
-#ig:active{
+button:enabled:active,#ig:active{
   transform:scale(.985);
 }
 
 
-/* =====================================
-   INSTAGRAM BUTTON
-===================================== */
+/* INSTAGRAM */
 
 #ig{
   background:linear-gradient(
@@ -377,12 +356,10 @@ button:enabled:active,
   );
 
   color:white;
-
   box-shadow:0 8px 22px #b91d7930;
 }
 
-#edit,
-#ig.again{
+#edit,#ig.again{
   width:auto;
   margin:0;
   padding:8px 0;
@@ -404,23 +381,18 @@ button:enabled:active,
 }
 
 @keyframes slideUp{
-
   from{
     opacity:0;
     transform:translateY(12px);
   }
-
   to{
     opacity:1;
     transform:translateY(0);
   }
-
 }
 
 
-/* =====================================
-   SCREENSHOT UPLOAD
-===================================== */
+/* SCREENSHOT UPLOAD */
 
 #upload{
   background:#edf5ff;
@@ -458,14 +430,7 @@ button:enabled:active,
   margin-top:8px;
 }
 
-
-/* =====================================
-   VALIDATION MESSAGES
-===================================== */
-
-#hint,
-#error,
-#size{
+#hint,#error,#size{
   font-size:13px;
   font-weight:650;
   color:#af1726;
@@ -478,15 +443,12 @@ button:enabled:active,
   margin-top:7px;
 }
 
-#hint.good,
-#size{
+#hint.good,#size{
   color:#087448;
 }
 
 
-/* =====================================
-   COUPON RESULT
-===================================== */
+/* COUPON RESULT */
 
 #stage{
   text-align:center;
@@ -502,7 +464,7 @@ article{
   margin:22px auto;
   border-radius:18px;
   overflow:hidden;
-  padding:26px 0;
+  padding:0 0 24px;
 
   background:radial-gradient(
     ellipse at top,
@@ -516,10 +478,43 @@ article{
     0 14px 32px #08235935;
 }
 
-article b{
+
+/* COUPON TOP HEADER */
+
+.ticket-head{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:6px;
+  padding:14px;
+  background:#061b47;
+  border-bottom:1px solid #ffffff30;
+}
+
+.ticket-head b{
+  font-size:15px;
+  font-weight:900;
+  color:white;
+}
+
+
+/* EXPIRY DATE TOP RIGHT */
+
+#expires{
+  color:#ffdf83;
+  font-size:clamp(12px,1.05vw,14px);
+  font-weight:650;
+  white-space:nowrap;
+  text-align:right;
+  font-variant-numeric:tabular-nums;
+}
+
+.reward-label{
+  margin-top:22px;
   font-size:12px;
   color:#ffe391;
   letter-spacing:2px;
+  font-weight:800;
 }
 
 strong{
@@ -540,12 +535,9 @@ code{
 }
 
 
-/* =====================================
-   GOLDEN SCRATCH ANIMATION
-===================================== */
+/* GOLDEN SCRATCH */
 
-#gold,
-canvas{
+#gold,canvas{
   position:absolute;
   inset:0;
   width:100%;
@@ -579,17 +571,13 @@ canvas{
 }
 
 @keyframes shine{
-
   to{
     background-position:100% 0;
   }
-
 }
 
 
-/* =====================================
-   MOBILE RESPONSIVE DESIGN
-===================================== */
+/* MOBILE RESPONSIVE */
 
 @media(max-width:820px){
 
@@ -602,7 +590,6 @@ canvas{
   }
 
   #poster{
-    display:block;
     width:100%;
     height:auto;
   }
@@ -641,9 +628,7 @@ canvas{
     max-height:none;
     overflow:visible;
 
-    padding:
-      20px
-      13px
+    padding:20px 13px
       calc(24px + env(safe-area-inset-bottom));
   }
 
@@ -674,15 +659,25 @@ canvas{
 
 }
 
+@media(max-width:360px){
 
-/* REDUCED MOTION SUPPORT */
+  .ticket-head{
+    padding:12px 8px;
+  }
+
+  .ticket-head b{
+    font-size:12px;
+  }
+
+  #expires{
+    font-size:12px;
+  }
+
+}
 
 @media(prefers-reduced-motion:reduce){
 
-  #gold,
-  #panel,
-  #social,
-  #upload{
+  #gold,#panel,#social,#upload{
     animation:none;
   }
 
@@ -696,407 +691,419 @@ canvas{
 
 </head>
 
-
 <body>
 
 <main>
 
 
-  <!-- MOBILE QUICK ACCESS BUTTON -->
+<!-- MOBILE HEADER -->
 
-  <a id="skip" href="#panel">
+<a id="skip" href="#panel">
 
-    ₹3,000 cashback
+  SIVMOR Cashback
 
-    <span>Fill details ↓</span>
+  <span>Fill details ↓</span>
 
-  </a>
+</a>
 
 
-  <!-- ==================================
-       FULL SIZE ORIGINAL SIVMOR POSTER
-  =================================== -->
+<!-- ORIGINAL POSTER WITH SURPRISE COVER -->
 
-  <div id="art">
+<div id="art">
 
-    <img
-      id="poster"
-      src="https://sivmor.github.io/sivmor-cashback-2027/Sivmor%20cashback.webp.jpeg"
-      width="900"
-      height="1600"
-      fetchpriority="high"
-      draggable="false"
-      alt="SIVMOR 2027 Advance Cashback voucher. Redeem at any SIVMOR store.">
+  <svg
+    class="poster-cover"
+    viewBox="0 0 900 1600"
+    aria-hidden="true"
+    xmlns="http://www.w3.org/2000/svg">
+
+    <defs>
+
+      <linearGradient
+        id="ticketGold"
+        x1="0"
+        y1="0"
+        x2="1"
+        y2="1">
+
+        <stop offset="0%" stop-color="#fffefa"/>
+        <stop offset="55%" stop-color="#fff3ce"/>
+        <stop offset="100%" stop-color="#fffefa"/>
+
+      </linearGradient>
+
+    </defs>
+
+    <g transform="translate(652 650) rotate(-5.25)">
+
+      <rect
+        x="-182"
+        y="-101"
+        width="364"
+        height="202"
+        rx="17"
+        fill="url(#ticketGold)"
+        stroke="#ffc954"
+        stroke-width="5"/>
+
+      <rect
+        x="-169"
+        y="-88"
+        width="338"
+        height="176"
+        rx="12"
+        fill="none"
+        stroke="#173667"
+        stroke-width="2"
+        stroke-dasharray="9 5"/>
+
+      <text
+        x="0"
+        y="-41"
+        text-anchor="middle"
+        font-family="Arial,sans-serif"
+        font-size="28"
+        font-weight="900"
+        fill="#092855">
+
+        YOUR
+
+      </text>
+
+      <text
+        x="0"
+        y="15"
+        text-anchor="middle"
+        font-family="Arial,sans-serif"
+        font-size="55"
+        font-weight="900"
+        fill="#c40013">
+
+        SURPRISE
+
+      </text>
+
+      <text
+        x="0"
+        y="60"
+        text-anchor="middle"
+        font-family="Arial,sans-serif"
+        font-size="30"
+        font-weight="900"
+        fill="#092855">
+
+        CASHBACK
+
+      </text>
+
+    </g>
+
+  </svg>
+
+  <img
+    id="poster"
+    src="https://sivmor.github.io/sivmor-cashback-2027/Sivmor%20cashback.webp.jpeg"
+    width="900"
+    height="1600"
+    fetchpriority="high"
+    draggable="false"
+    alt="SIVMOR Advance Cashback 2027">
+
+</div>
+
+
+<!-- RIGHT SIDE FORM -->
+
+<aside>
+
+<section id="panel" aria-label="Claim your cashback">
+
+<header>
+
+  <b>SIVMOR</b>
+
+  <span>ADVANCE CASHBACK · 2027</span>
+
+</header>
+
+
+<form id="form">
+
+<div id="fields">
+
+  <!-- AMOUNT HIDDEN BEFORE UNLOCK -->
+
+  <h1>
+    Claim your<br>
+    <em>cashback coupon</em>
+  </h1>
+
+  <p>Redeem at any SIVMOR store.</p>
+
+
+  <!-- CUSTOMER NAME -->
+
+  <label for="customer">Customer name</label>
+
+  <div class="box">
+
+    <svg viewBox="0 0 24 24" aria-hidden="true">
+      <circle cx="12" cy="8" r="4"/>
+      <path d="M4 21a8 8 0 0 1 16 0"/>
+    </svg>
+
+    <input
+      id="customer"
+      autocomplete="name"
+      maxlength="60"
+      placeholder="Enter full name"
+      required>
 
   </div>
 
 
-  <!-- ==================================
-       RIGHT SIDE FORM PANEL
-  =================================== -->
+  <!-- MOBILE -->
 
-  <aside>
+  <label for="mobile">Mobile number</label>
 
-    <section
-      id="panel"
-      aria-label="Claim your cashback">
+  <div class="box">
+
+    <b>+91</b>
+
+    <input
+      id="mobile"
+      type="tel"
+      inputmode="numeric"
+      autocomplete="tel-national"
+      maxlength="20"
+      placeholder="10-digit mobile number"
+      aria-describedby="hint"
+      required>
+
+  </div>
+
+  <div id="hint" role="status"></div>
 
 
-      <!-- HEADER -->
+  <!-- CITY -->
 
-      <header>
+  <label for="city">City</label>
+
+  <div class="box">
+
+    <svg viewBox="0 0 24 24" aria-hidden="true">
+
+      <path
+        d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/>
+
+      <circle cx="12" cy="10" r="3"/>
+
+    </svg>
+
+    <input
+      id="city"
+      autocomplete="address-level2"
+      maxlength="60"
+      placeholder="Enter your city"
+      required>
+
+  </div>
+
+  <button id="next" type="button">
+
+    Continue →
+
+  </button>
+
+</div>
+
+
+<!-- INSTAGRAM -->
+
+<div id="social" hidden>
+
+  <div id="summary" hidden>
+
+    <b id="masked"></b>
+
+    <button type="button" id="edit">
+      Edit details
+    </button>
+
+  </div>
+
+  <a
+    id="ig"
+    href="https://www.instagram.com/sivmorgadgets/"
+    target="_blank"
+    rel="noopener noreferrer">
+
+    Follow on Instagram ↗
+
+  </a>
+
+  <p id="how">
+
+    Follow <b>@sivmorgadgets</b>,
+    take a screenshot showing “Following”
+    and return here.
+
+  </p>
+
+
+  <!-- SCREENSHOT UPLOAD -->
+
+  <div id="upload" hidden>
+
+    <label for="photo">
+      Upload Instagram follow screenshot
+    </label>
+
+    <p>
+      Show @sivmorgadgets and “Following”.
+      Crop out private messages and notifications.
+    </p>
+
+    <input
+      id="photo"
+      type="file"
+      accept="image/jpeg,image/png,image/webp">
+
+    <img
+      id="thumb"
+      alt="Screenshot preview"
+      hidden>
+
+    <div id="size" role="status"></div>
+
+  </div>
+
+
+  <!-- NO AMOUNT ON SUBMIT BUTTON -->
+
+  <button
+    id="unlock"
+    type="submit"
+    hidden
+    disabled>
+
+    Unlock coupon →
+
+  </button>
+
+</div>
+
+<div id="error" role="alert"></div>
+
+<small>
+
+  One coupon per mobile number.
+  SIVMOR saves your details and any screenshot
+  you submit to issue and check your coupon.
+
+</small>
+
+</form>
+
+
+<!-- COUPON RESULT SCREEN -->
+
+<div id="stage" tabindex="-1" hidden>
+
+  <h2 id="title" aria-live="polite">
+    Unlocking…
+  </h2>
+
+  <article id="card">
+
+    <div id="prize" style="visibility:hidden">
+
+      <!-- TOP RIGHT EXPIRY DATE -->
+
+      <div class="ticket-head">
 
         <b>SIVMOR</b>
 
-        <span>ADVANCE CASHBACK · 2027</span>
-
-      </header>
-
-
-      <form id="form">
-
-        <div id="fields">
-
-          <h1>
-
-            Claim your <em>₹3,000</em>
-
-            <br>
-
-            cashback coupon
-
-          </h1>
-
-          <p>
-            Redeem at any SIVMOR store.
-          </p>
-
-
-          <!-- CUSTOMER NAME -->
-
-          <label for="customer">
-
-            Customer name
-
-          </label>
-
-          <div class="box">
-
-            <svg
-              viewBox="0 0 24 24"
-              aria-hidden="true">
-
-              <circle cx="12" cy="8" r="4"/>
-
-              <path d="M4 21a8 8 0 0 1 16 0"/>
-
-            </svg>
-
-            <input
-              id="customer"
-              type="text"
-              autocomplete="name"
-              maxlength="60"
-              placeholder="Enter full name"
-              required>
-
-          </div>
-
-
-          <!-- CUSTOMER MOBILE NUMBER -->
-
-          <label for="mobile">
-
-            Mobile number
-
-          </label>
-
-          <div class="box">
-
-            <b>+91</b>
-
-            <input
-              id="mobile"
-              type="tel"
-              inputmode="numeric"
-              autocomplete="tel-national"
-              maxlength="20"
-              placeholder="10-digit mobile number"
-              aria-describedby="hint"
-              required>
-
-          </div>
-
-          <div
-            id="hint"
-            role="status">
-          </div>
-
-
-          <!-- CUSTOMER CITY -->
-
-          <label for="city">
-
-            City
-
-          </label>
-
-          <div class="box">
-
-            <svg
-              viewBox="0 0 24 24"
-              aria-hidden="true">
-
-              <path
-                d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/>
-
-              <circle
-                cx="12"
-                cy="10"
-                r="3"/>
-
-            </svg>
-
-            <input
-              id="city"
-              type="text"
-              autocomplete="address-level2"
-              maxlength="60"
-              placeholder="Enter your city"
-              required>
-
-          </div>
-
-
-          <button
-            id="next"
-            type="button">
-
-            Continue →
-
-          </button>
-
-        </div>
-
-
-        <!-- ==================================
-             INSTAGRAM FOLLOW SECTION
-        =================================== -->
-
-        <div id="social" hidden>
-
-          <div id="summary" hidden>
-
-            <b id="masked"></b>
-
-            <button
-              type="button"
-              id="edit">
-
-              Edit details
-
-            </button>
-
-          </div>
-
-
-          <a
-            id="ig"
-            href="https://www.instagram.com/sivmorgadgets/"
-            target="_blank"
-            rel="noopener noreferrer">
-
-            Follow on Instagram ↗
-
-          </a>
-
-
-          <p id="how">
-
-            Follow <b>@sivmorgadgets</b>,
-            take a screenshot showing
-            “Following” and return here.
-
-          </p>
-
-
-          <!-- SCREENSHOT UPLOAD -->
-
-          <div id="upload" hidden>
-
-            <label for="photo">
-
-              Upload Instagram follow screenshot
-
-            </label>
-
-            <p>
-
-              Show @sivmorgadgets and “Following”.
-              Crop out private messages and notifications.
-
-            </p>
-
-            <input
-              id="photo"
-              type="file"
-              accept="image/jpeg,image/png,image/webp">
-
-            <img
-              id="thumb"
-              alt="Screenshot preview"
-              hidden>
-
-            <div
-              id="size"
-              role="status">
-            </div>
-
-          </div>
-
-
-          <!-- UNLOCK BUTTON -->
-
-          <button
-            id="unlock"
-            type="submit"
-            hidden
-            disabled>
-
-            Unlock ₹3,000 coupon →
-
-          </button>
-
-        </div>
-
-
-        <div id="error" role="alert"></div>
-
-        <small>
-
-          One coupon per mobile number.
-          SIVMOR saves your details and any
-          screenshot you submit to issue
-          and check your coupon.
-
-        </small>
-
-      </form>
-
-
-      <!-- ==================================
-           COUPON REWARD SCREEN
-      =================================== -->
-
-      <div
-        id="stage"
-        tabindex="-1"
-        hidden>
-
-        <h2
-          id="title"
-          aria-live="polite">
-
-          Unlocking…
-
-        </h2>
-
-
-        <article id="card">
-
-          <div
-            id="prize"
-            style="visibility:hidden">
-
-            <b>SIVMOR CASHBACK</b>
-
-            <strong>₹3,000</strong>
-
-            Valid at any SIVMOR store
-
-            <code id="code"></code>
-
-          </div>
-
-
-          <div id="gold">
-
-            ✦ SIVMOR ✦
-
-          </div>
-
-
-          <canvas
-            id="foil"
-            width="720"
-            height="480"
-            hidden>
-          </canvas>
-
-        </article>
-
-
-        <div id="actions" hidden>
-
-          <button id="copy">
-
-            Copy coupon code
-
-          </button>
-
-          <p>
-
-            Save a screenshot.
-            Show this code and your registered
-            mobile number at the billing counter.
-
-          </p>
-
-        </div>
+        <span id="expires"></span>
 
       </div>
 
-    </section>
 
-  </aside>
+      <div class="reward-label">
+        CASHBACK COUPON
+      </div>
+
+
+      <!-- AMOUNT RECEIVED FROM BACKEND -->
+
+      <strong id="amount"></strong>
+
+      Valid at any SIVMOR store
+
+      <code id="code"></code>
+
+    </div>
+
+
+    <div id="gold">
+
+      ✦ SIVMOR ✦
+
+    </div>
+
+    <canvas
+      id="foil"
+      width="720"
+      height="480"
+      hidden>
+    </canvas>
+
+  </article>
+
+
+  <div id="actions" hidden>
+
+    <button id="copy">
+      Copy coupon code
+    </button>
+
+    <p>
+      Save a screenshot. Show this coupon
+      and your registered mobile number
+      at the billing counter before expiry.
+    </p>
+
+  </div>
+
+</div>
+
+</section>
+
+</aside>
 
 </main>
 
 
 <script>
 
-// ============================================
-// YOUR LIVE GOOGLE APPS SCRIPT URL
-// ============================================
+// =====================================
+// LIVE APPS SCRIPT URL
+// =====================================
 
 const API =
 'https://script.google.com/macros/s/AKfycbwy4001gSWTkgdg9Tf_bor4jb7G6290udiGPNEEAKaZhNtY0OU2yQOXq7GWZukY7rYaZw/exec';
 
-
-// ============================================
-// WEBSITE ELEMENTS
-// ============================================
-
 const $ = id => document.getElementById(id);
 
 const form = $('form');
-
 const phone = $('mobile');
-
 const customer = $('customer');
-
 const city = $('city');
-
 const ig = $('ig');
-
 const file = $('photo');
-
 const btn = $('unlock');
-
 const next = $('next');
-
 const hint = $('hint');
-
 const err = $('error');
 
 const KEY = 'sivmor-ig-2027';
@@ -1105,9 +1112,7 @@ const valid =
   /^\p{L}[\p{L}\p{M}\p{N} .,'’()-]{0,59}$/u;
 
 
-// ============================================
 // UNIQUE REQUEST ID
-// ============================================
 
 function newId(){
 
@@ -1123,16 +1128,14 @@ function newId(){
       new Uint8Array(18)
     ),
 
-    x => x.toString(16).padStart(2,'0')
+    x=>x.toString(16).padStart(2,'0')
 
   ).join('');
 
 }
 
 
-// ============================================
-// RESTORE PREVIOUS FORM DETAILS
-// ============================================
+// RESTORE FORM
 
 let draft = {};
 
@@ -1172,9 +1175,7 @@ let blocked = false;
 let compressing = false;
 
 
-// ============================================
-// MOBILE NUMBER VALIDATION
-// ============================================
+// MOBILE VALIDATION
 
 function mobile(){
 
@@ -1189,9 +1190,7 @@ function mobile(){
 }
 
 
-// ============================================
 // CUSTOMER DETAILS
-// ============================================
 
 function details(){
 
@@ -1207,10 +1206,6 @@ function details(){
 
 }
 
-
-// ============================================
-// TEMPORARY FORM STORAGE
-// ============================================
 
 function save(){
 
@@ -1248,15 +1243,11 @@ function clearDraft(){
 }
 
 
-// ============================================
 // MOBILE AUTO SCROLL
-// ============================================
 
 function jump(){
 
-  if(
-    matchMedia('(max-width:820px)').matches
-  ){
+  if(matchMedia('(max-width:820px)').matches){
 
     requestAnimationFrame(()=>{
 
@@ -1273,9 +1264,7 @@ function jump(){
 }
 
 
-// ============================================
-// CHECK FORM DETAILS
-// ============================================
+// FORM VALIDATION
 
 function ready(){
 
@@ -1285,7 +1274,7 @@ function ready(){
 
     !!d.mobile &&
 
-    d.mobile === checked &&
+    d.mobile===checked &&
 
     valid.test(d.name) &&
 
@@ -1296,43 +1285,28 @@ function ready(){
 }
 
 
-// ============================================
-// UPDATE FORM UI
-// ============================================
+// UPDATE UI
 
 function render(){
 
   const ok = ready();
 
-  const opened =
+  const opened = ok && visited===mobile();
 
-    ok && visited === mobile();
-
-  const compact =
-
-    opened && !editing;
-
+  const compact = opened && !editing;
 
   $('fields').hidden = compact;
 
   $('summary').hidden = !compact;
 
   $('masked').textContent =
-
-    'Mobile ••••••' + mobile().slice(-4);
+    'Mobile ••••••'+mobile().slice(-4);
 
   $('social').hidden = !ok;
 
   next.hidden = ok;
 
-  next.disabled =
-
-    checking ||
-
-    blocked ||
-
-    busy;
-
+  next.disabled = checking || blocked || busy;
 
   next.textContent = checking
 
@@ -1367,12 +1341,7 @@ function render(){
     : 'Follow on Instagram ↗';
 
 
-  btn.hidden =
-
-    !ok ||
-
-    (required && !opened);
-
+  btn.hidden = !ok || (required && !opened);
 
   btn.disabled =
 
@@ -1387,9 +1356,7 @@ function render(){
 }
 
 
-// ============================================
 // GOOGLE APPS SCRIPT CONNECTION
-// ============================================
 
 async function api(action,extra={}){
 
@@ -1440,9 +1407,7 @@ async function api(action,extra={}){
 }
 
 
-// ============================================
-// RESET SCREENSHOT
-// ============================================
+// RESET PHOTO
 
 function resetPhoto(){
 
@@ -1463,11 +1428,9 @@ function resetPhoto(){
 }
 
 
-// ============================================
-// DUPLICATE NUMBER ERROR
-// ============================================
+// DUPLICATE OR EXPIRED MOBILE
 
-function duplicate(){
+function duplicate(status){
 
   checked = '';
 
@@ -1478,7 +1441,13 @@ function duplicate(){
   hint.className = '';
 
   hint.textContent =
-    '❌ Duplicate Mobile Number. A coupon has already been issued.';
+
+    status==='expired'
+
+      ? 'This coupon has expired.'
+
+      : '❌ Duplicate Mobile Number. A coupon has already been issued.';
+
 
   resetPhoto();
 
@@ -1489,9 +1458,7 @@ function duplicate(){
 }
 
 
-// ============================================
-// LIVE DUPLICATE CHECK
-// ============================================
+// LIVE MOBILE CHECK
 
 function check(){
 
@@ -1510,7 +1477,7 @@ function check(){
   checking = !!n;
 
 
-  if(visited && visited !== n){
+  if(visited && visited!==n){
 
     visited = '';
 
@@ -1532,6 +1499,7 @@ function check(){
     ? 'Checking mobile number…'
 
     : '';
+
 
   render();
 
@@ -1555,9 +1523,9 @@ function check(){
 
     if(
 
-      token !== seq ||
+      token!==seq ||
 
-      n !== mobile()
+      n!==mobile()
 
     ) return;
 
@@ -1565,27 +1533,31 @@ function check(){
     checking = false;
 
 
-    if(out.status === 'duplicate'){
+    if(
 
-      return duplicate();
+      ['duplicate','expired'].includes(out.status)
+
+    ){
+
+      return duplicate(out.status);
+
+    }
+
+
+    if(isCoupon(out)){
+
+      return showCoupon(out);
 
     }
 
 
     if(
 
-      out.status === 'ok' &&
+      out.status!=='free' ||
 
-      out.code
+      out.days!==15
 
     ){
-
-      return showCoupon(out.code);
-
-    }
-
-
-    if(out.status !== 'free'){
 
       hint.textContent =
         'Could not check your number. Tap Continue to retry.';
@@ -1597,7 +1569,7 @@ function check(){
 
     checked = n;
 
-    required = out.required !== false;
+    required = out.required!==false;
 
     hint.className = 'good';
 
@@ -1607,7 +1579,7 @@ function check(){
     render();
 
 
-    if(visited === n && !editing){
+    if(visited===n && !editing){
 
       jump();
 
@@ -1617,10 +1589,6 @@ function check(){
 
 }
 
-
-// ============================================
-// MOBILE INPUT EVENTS
-// ============================================
 
 phone.oninput = check;
 
@@ -1640,10 +1608,6 @@ phone.onblur = ()=>{
 };
 
 
-// ============================================
-// CUSTOMER NAME AND CITY EVENTS
-// ============================================
-
 customer.oninput = city.oninput = ()=>{
 
   err.textContent = '';
@@ -1655,13 +1619,12 @@ customer.oninput = city.oninput = ()=>{
 };
 
 
-// ============================================
 // CONTINUE BUTTON
-// ============================================
 
 next.onclick = ()=>{
 
   if(!form.reportValidity()) return;
+
 
   if(!mobile()){
 
@@ -1709,9 +1672,7 @@ next.onclick = ()=>{
 };
 
 
-// ============================================
 // INSTAGRAM FOLLOW BUTTON
-// ============================================
 
 ig.onclick = e=>{
 
@@ -1734,9 +1695,7 @@ ig.onclick = e=>{
 };
 
 
-// ============================================
-// EDIT CUSTOMER DETAILS
-// ============================================
+// EDIT DETAILS
 
 $('edit').onclick = ()=>{
 
@@ -1749,9 +1708,7 @@ $('edit').onclick = ()=>{
 };
 
 
-// ============================================
 // RETURN FROM INSTAGRAM
-// ============================================
 
 document.addEventListener(
 
@@ -1780,10 +1737,7 @@ document.addEventListener(
 );
 
 
-// ============================================
-// AUTOMATIC IMAGE COMPRESSION
-// MAXIMUM 150 KB
-// ============================================
+// AUTOMATIC SCREENSHOT COMPRESSION
 
 async function compress(f){
 
@@ -1791,12 +1745,14 @@ async function compress(f){
 
     !/^image\/(jpeg|png|webp)$/i.test(f.type) ||
 
-    f.size > 12*1024*1024
+    f.size>12*1024*1024
 
   ){
 
     throw Error(
+
       'Select a JPG, PNG or WebP up to 12 MB.'
+
     );
 
   }
@@ -1819,19 +1775,9 @@ async function compress(f){
     const h = img.naturalHeight;
 
 
-    if(
+    if(!w || !h || w*h>32000000){
 
-      !w ||
-
-      !h ||
-
-      w*h > 32000000
-
-    ){
-
-      throw Error(
-        'Please crop the screenshot.'
-      );
+      throw Error('Please crop the screenshot.');
 
     }
 
@@ -1861,7 +1807,6 @@ async function compress(f){
 
       );
 
-
       c.width = Math.max(
 
         1,
@@ -1869,7 +1814,6 @@ async function compress(f){
         Math.round(w*ratio)
 
       );
-
 
       c.height = Math.max(
 
@@ -1882,32 +1826,9 @@ async function compress(f){
 
       ctx.fillStyle = 'white';
 
-      ctx.fillRect(
+      ctx.fillRect(0,0,c.width,c.height);
 
-        0,
-
-        0,
-
-        c.width,
-
-        c.height
-
-      );
-
-
-      ctx.drawImage(
-
-        img,
-
-        0,
-
-        0,
-
-        c.width,
-
-        c.height
-
-      );
+      ctx.drawImage(img,0,0,c.width,c.height);
 
 
       for(const q of [.83,.70,.58]){
@@ -1935,9 +1856,9 @@ async function compress(f){
 
         if(
 
-          jpg.length >= 404 &&
+          jpg.length>=404 &&
 
-          jpg.length <= 204800
+          jpg.length<=204800
 
         ){
 
@@ -1963,9 +1884,7 @@ async function compress(f){
 }
 
 
-// ============================================
 // SCREENSHOT PREVIEW
-// ============================================
 
 file.onchange = async()=>{
 
@@ -1997,32 +1916,26 @@ file.onchange = async()=>{
 
     const jpg = await compress(f);
 
-    if(current !== job) return;
-
+    if(current!==job) return;
 
     photo = jpg;
 
-
     $('thumb').src =
-
-      'data:image/jpeg;base64,' + jpg;
-
+      'data:image/jpeg;base64,'+jpg;
 
     $('thumb').hidden = false;
 
-
     $('size').textContent =
 
-      '✓ Screenshot ready · ' +
+      '✓ Screenshot ready · '+
 
-      Math.ceil(jpg.length*0.75/1024) +
+      Math.ceil(jpg.length*0.75/1024)+
 
       ' KB';
 
-
   }catch(e){
 
-    if(current !== job) return;
+    if(current!==job) return;
 
     file.value = '';
 
@@ -2033,7 +1946,6 @@ file.onchange = async()=>{
 
   }
 
-
   compressing = false;
 
   render();
@@ -2041,9 +1953,7 @@ file.onchange = async()=>{
 };
 
 
-// ============================================
-// START GOLDEN UNLOCK ANIMATION
-// ============================================
+// IMMEDIATE UNLOCK ANIMATION
 
 function opening(){
 
@@ -2070,14 +1980,11 @@ function opening(){
 }
 
 
-// ============================================
-// SUBMIT CUSTOMER DETAILS
-// ============================================
+// SUBMIT DETAILS
 
 form.onsubmit = async e=>{
 
   e.preventDefault();
-
 
   if(busy || compressing) return;
 
@@ -2089,7 +1996,7 @@ form.onsubmit = async e=>{
   }
 
 
-  if(required && visited !== mobile()){
+  if(required && visited!==mobile()){
 
     return ig.focus();
 
@@ -2109,9 +2016,6 @@ form.onsubmit = async e=>{
 
   save();
 
-
-  // IMMEDIATE ANIMATION
-
   opening();
 
 
@@ -2124,7 +2028,7 @@ form.onsubmit = async e=>{
 
       ...details(),
 
-      clicked:visited === mobile(),
+      clicked:visited===mobile(),
 
       photo
 
@@ -2137,15 +2041,9 @@ form.onsubmit = async e=>{
   }
 
 
-  if(
+  if(isCoupon(out)){
 
-    out.status === 'ok' &&
-
-    out.code
-
-  ){
-
-    return showCoupon(out.code);
+    return showCoupon(out);
 
   }
 
@@ -2161,14 +2059,18 @@ form.onsubmit = async e=>{
   jump();
 
 
-  if(out.status === 'duplicate'){
+  if(
 
-    return duplicate();
+    ['duplicate','expired'].includes(out.status)
+
+  ){
+
+    return duplicate(out.status);
 
   }
 
 
-  if(out.status === 'photo'){
+  if(out.status==='photo'){
 
     resetPhoto();
 
@@ -2177,7 +2079,7 @@ form.onsubmit = async e=>{
 
   err.textContent =
 
-    out.status === 'photo'
+    out.status==='photo'
 
       ? 'Select a valid screenshot again.'
 
@@ -2189,11 +2091,30 @@ form.onsubmit = async e=>{
 };
 
 
-// ============================================
-// SHOW ₹3000 COUPON
-// ============================================
+// VERIFY COUPON RESPONSE
 
-function showCoupon(code){
+function isCoupon(r){
+
+  return (
+
+    r &&
+
+    r.status==='ok' &&
+
+    r.code &&
+
+    Number.isFinite(r.amount) &&
+
+    /^\d{2}\/\d{2}\/\d{4}$/.test(r.expires)
+
+  );
+
+}
+
+
+// SHOW COUPON WITH EXPIRY
+
+function showCoupon(out){
 
   busy = true;
 
@@ -2209,21 +2130,33 @@ function showCoupon(code){
   resetPhoto();
 
 
-  $('code').textContent = code;
+  $('code').textContent = out.code;
+
+
+  // AMOUNT REVEALED AFTER SUCCESS
+
+  $('amount').textContent =
+
+    '₹'+out.amount.toLocaleString('en-IN');
+
+
+  // TOP RIGHT EXPIRY DATE
+
+  $('expires').textContent =
+
+    'Expires on '+out.expires;
+
 
   $('prize').style.visibility = 'visible';
 
   $('gold').hidden = true;
-
 
   reveal();
 
 }
 
 
-// ============================================
 // COPY COUPON CODE
-// ============================================
 
 $('copy').onclick = async()=>{
 
@@ -2248,16 +2181,13 @@ $('copy').onclick = async()=>{
 };
 
 
-// ============================================
-// SCRATCH CARD ANIMATION
-// ============================================
+// SCRATCH ANIMATION
 
 function reveal(){
 
   const c = $('foil');
 
   const ctx = c.getContext('2d');
-
 
   const reduced = matchMedia(
 
@@ -2270,10 +2200,8 @@ function reveal(){
 
     c.hidden = true;
 
-
     $('title').textContent =
       '🎉 Coupon unlocked!';
-
 
     $('actions').hidden = false;
 
@@ -2284,8 +2212,6 @@ function reveal(){
     const r = $('card')
       .getBoundingClientRect();
 
-
-    // COUPON POP EFFECT
 
     $('card').animate({
 
@@ -2308,7 +2234,6 @@ function reveal(){
 
       const bit =
         document.createElement('i');
-
 
       const x = Math.random()*580-290;
 
@@ -2401,20 +2326,12 @@ function reveal(){
   }
 
 
-  // GOLDEN SCRATCH FOIL
-
   c.hidden = false;
 
 
   const g = ctx.createLinearGradient(
 
-    0,
-
-    0,
-
-    720,
-
-    480
+    0,0,720,480
 
   );
 
@@ -2448,28 +2365,18 @@ function reveal(){
 
   ctx.textAlign = 'center';
 
-
-  ctx.fillText(
-
-    '✦ SIVMOR ✦',
-
-    360,
-
-    255
-
-  );
+  ctx.fillText('✦ SIVMOR ✦',360,255);
 
 
   ctx.globalCompositeOperation =
     'destination-out';
-
 
   ctx.lineWidth = 120;
 
   ctx.lineCap = 'round';
 
 
-  // MANUAL SCRATCH SUPPORT
+  // TOUCH SCRATCH
 
   c.onpointermove = e=>{
 
@@ -2477,9 +2384,7 @@ function reveal(){
 
     const r = c.getBoundingClientRect();
 
-
     ctx.beginPath();
-
 
     ctx.arc(
 
@@ -2495,7 +2400,6 @@ function reveal(){
 
     );
 
-
     ctx.fill();
 
   };
@@ -2506,7 +2410,6 @@ function reveal(){
   let x = -20;
 
   let y = 0;
-
 
   const start = performance.now();
 
@@ -2538,7 +2441,6 @@ function reveal(){
 
       390*Math.cos(t*10*Math.PI);
 
-
     y = 510*t;
 
 
@@ -2546,20 +2448,16 @@ function reveal(){
 
     ctx.stroke();
 
-
     requestAnimationFrame(scratch);
 
   }
-
 
   requestAnimationFrame(scratch);
 
 }
 
 
-// ============================================
-// INITIAL PAGE LOAD
-// ============================================
+// INITIAL LOAD
 
 if(draft.mobile){
 
@@ -2576,5 +2474,4 @@ check();
 </script>
 
 </body>
-
 </html>
