@@ -1,23 +1,18 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 
 <head>
 
-<meta charset="utf-8">
+<meta charset="UTF-8">
 
 <meta name="viewport"
-content="width=device-width,initial-scale=1,viewport-fit=cover">
+content="width=device-width, initial-scale=1">
 
-<meta name="theme-color" content="#071c49">
+<meta name="theme-color" content="#071b43">
 
 <title>SIVMOR | Advance Cashback 2027</title>
 
-<link rel="preconnect" href="https://script.google.com">
-<link rel="preconnect" href="https://script.googleusercontent.com">
-
 <style>
-
-/* GLOBAL DESIGN */
 
 *{
   box-sizing:border-box;
@@ -27,561 +22,422 @@ content="width=device-width,initial-scale=1,viewport-fit=cover">
   display:none!important;
 }
 
-html{
-  scroll-behavior:smooth;
-}
-
 body{
   margin:0;
-  color:#092454;
-  background:#05183e;
-  font:16px/1.4 system-ui,sans-serif;
-  overflow-x:hidden;
-}
-
-
-/* FULL SCREEN THEME */
-
-body::before{
-  content:"";
-  position:fixed;
-  inset:0;
-  pointer-events:none;
+  color:#102951;
+  font:15px/1.45 system-ui,sans-serif;
 
   background:
-
-    radial-gradient(
-      ellipse 85% 46% at 105% 118%,
-      #04183e 79%,
-      #1453a6 93%,
-      #ffe69b 93.5%,
-      #dfa02b 95%,
-      transparent 95.5%
-    ),
-
-    radial-gradient(
-      ellipse 80% 45% at 105% 119%,
-      transparent 98%,
-      #c9e3ff 98.5%,
-      transparent 99%
-    ),
-
-    radial-gradient(
-      ellipse 75% 50% at 100% -37%,
-      transparent 98%,
-      #ccddff9e 98.5%,
-      transparent 99%
-    ),
-
-    radial-gradient(
-      ellipse at 94% 32%,
-      #4387d0,
-      transparent 50%
-    ),
-
     linear-gradient(
-      145deg,
-      #001744,
-      #073e90 42%,
-      #061941 88%
-    );
+      173deg,
+      transparent 58%,
+      #ffda74 58.2%,
+      #c38319 58.6%,
+      transparent 59%
+    ),
+    radial-gradient(
+      ellipse at 65% 18%,
+      #2375c2,
+      #0a3572 43%,
+      #041331 82%
+    ) fixed;
 }
-
-
-/* MAIN LAYOUT */
 
 main{
-  position:relative;
   display:grid;
   grid-template-columns:56% 44%;
-  min-height:100vh;
   min-height:100svh;
-  width:100%;
 }
-
-
-/* LEFT SIDE POSTER */
 
 #art{
-  min-width:0;
-  align-self:start;
   position:relative;
+  align-self:start;
+  min-width:0;
   aspect-ratio:9/16;
-  background:#071e4b;
 }
 
-#poster{
-  width:100%;
-  height:auto;
+#art img,
+#art svg{
   display:block;
-  user-select:none;
-  -webkit-user-drag:none;
-  cursor:default;
-}
-
-#art::after{
-  content:"";
-  position:absolute;
-  inset:0 0 0 auto;
-  width:4px;
-
-  background:linear-gradient(
-    #f8fcff,
-    #86c8ff,
-    #ffe489,
-    #fcb927,
-    #fff
-  );
-}
-
-.cover{
-  position:absolute;
-  inset:0;
   width:100%;
   height:100%;
-  pointer-events:none;
-  z-index:1;
 }
 
-#skip{
+#art svg{
+  position:absolute;
+  inset:0;
+  pointer-events:none;
+}
+
+nav{
   display:none;
 }
 
-
-/* RIGHT SIDE STICKY FORM */
-
 aside{
+  align-self:start;
   position:sticky;
   top:0;
-  align-self:start;
-  min-width:0;
-  max-height:100vh;
-  max-height:100dvh;
+  display:grid;
+  grid-template-columns:minmax(0,1fr);
+  align-items:safe center;
+  height:100dvh;
   overflow:auto;
-  scrollbar-width:thin;
-  padding:clamp(16px,2.4vw,42px);
+  padding:clamp(14px,2.2vw,42px);
 }
 
 #panel{
   width:100%;
-  max-width:540px;
+  max-width:542px;
+  min-width:0;
   margin:auto;
-  padding:clamp(20px,2.2vw,34px);
-  border:1px solid #e3f3ff;
-  border-radius:24px;
-  scroll-margin-top:14px;
+  padding:clamp(20px,2.3vw,34px);
 
-  background:linear-gradient(
-    145deg,
-    #e6f2ff,
-    white 39%,
-    #f3f8ff
-  );
+  border-radius:25px;
+
+  background:
+    linear-gradient(
+      140deg,
+      #e4f2ff,
+      #fff 38%,
+      #f4f8ff
+    );
 
   box-shadow:
-    0 0 0 5px #ffffff19,
-    0 22px 60px #00112f70;
-
-  animation:enter .45s ease;
+    0 0 0 5px #ffffff20,
+    0 25px 65px #00112f66;
 }
-
-@keyframes enter{
-
-  from{
-    opacity:0;
-    transform:translateY(12px);
-  }
-
-  to{
-    opacity:1;
-    transform:translateY(0);
-  }
-
-}
-
-
-/* HEADER */
 
 header,
-.box,
-.picker,
-.ticket-head{
-  display:flex;
+nav{
   align-items:center;
-  gap:10px;
-}
-
-header,
-.ticket-head{
   justify-content:space-between;
 }
 
 header{
+  display:flex;
   padding-bottom:15px;
-  border-bottom:1px solid #ceddef;
+  border-bottom:1px solid #cfdeea;
 }
 
 header b{
-  font:1000 25px Arial,sans-serif;
-  color:#092e74;
-  letter-spacing:-1.2px;
+  font-size:clamp(21px,2vw,26px);
+  font-weight:950;
+  letter-spacing:-1px;
+  color:#092f65;
 }
 
-header span{
-  font-size:11px;
-  font-weight:850;
-  letter-spacing:.8px;
-  text-align:right;
-  color:#855604;
+header small{
+  font-size:clamp(9px,1vw,11px);
+  font-weight:900;
+  color:#865601;
+  letter-spacing:.55px;
 }
 
-
-/* UPDATED MAIN HEADING */
-
-h1,h2{
-  font:italic 900 clamp(30px,2.85vw,42px)/1.07 Arial,sans-serif;
+h1{
+  margin:19px 0;
+  font:italic 950 clamp(28px,3vw,41px)/1.07 system-ui;
   letter-spacing:-1.4px;
-  margin:20px 0 12px;
-  color:#092454;
 }
 
-h1 em{
-  color:#0857b9;
+h1 span{
+  display:block;
+  color:#105db0;
 }
 
-p{
-  color:#425b7e;
-  font-size:14px;
-  line-height:1.5;
+fieldset{
+  border:0;
+  padding:0;
+  margin:0;
+  min-width:0;
 }
-
-
-/* CUSTOMER INPUT FIELDS */
 
 label{
   display:block;
   font-size:14px;
-  font-weight:700;
-  margin:14px 0 6px;
+  font-weight:750;
+  margin-top:13px;
 }
 
-.box{
-  background:white;
-  padding:0 13px;
-  min-height:48px;
-  border:1px solid #b4cbe8;
-  border-radius:12px;
-  color:#134f9e;
-  transition:.25s;
-}
-
-.box:focus-within,
-.choose:focus-within{
-  border-color:#136ad6;
-  box-shadow:0 0 0 3px #167bea30;
-}
-
-.box svg{
-  width:20px;
-  height:20px;
-  fill:none;
-  stroke:currentColor;
-  stroke-width:1.7;
-  flex:none;
-}
-
-.box input{
-  width:100%;
-  min-width:0;
-  padding:12px 0;
-  border:0;
-  background:none;
-  font:16px system-ui;
-  color:#092454;
-  outline:0;
-}
-
-input::placeholder{
-  color:#71829a;
-}
-
-
-/* INSTAGRAM SCREENSHOT SECTION */
-
-#upload{
-  background:linear-gradient(
-    135deg,
-    #f5f8ff,
-    #edf4ff
-  );
-
-  border:1px dashed #90aed6;
-  border-radius:14px;
-  padding:14px;
-  margin-top:17px;
-}
-
-#upload p{
-  margin:0 0 12px;
-  color:#263e63;
-  font-size:14px;
-  line-height:1.55;
-}
-
-#ig{
-  font-weight:800;
-  color:#962066;
-  text-decoration:underline;
-  text-underline-offset:3px;
-}
-
-#ig:hover{
-  color:#d22470;
-}
-
-
-/* UPLOAD BUTTON */
-
-.picker{
-  flex-wrap:wrap;
-}
-
-.choose{
-  position:relative;
-  display:inline-flex;
+.field{
+  margin-top:5px;
+  display:flex;
   align-items:center;
+  gap:10px;
+  border:1px solid #b6cbdc;
+  border-radius:12px;
+  background:white;
+  color:#155795;
+  padding:0 13px;
+  transition:.2s;
+}
+
+.field:focus-within{
+  outline:3px solid #96c9ff66;
+  border-color:#2677d0;
+}
+
+input{
+  font:400 16px system-ui;
+  min-width:0;
+  width:100%;
+  height:46px;
+  outline:none;
+  border:0;
+  color:#102951;
+  background:transparent;
+}
+
+svg{
+  flex:none;
+  vertical-align:middle;
+}
+
+button,
+.ig,
+.pick,
+nav a{
+  display:flex;
   justify-content:center;
-  margin:0;
-
-  background:linear-gradient(
-    120deg,
-    #1760bb,
-    #092d70
-  );
-
-  color:white;
-  border-radius:10px;
-  padding:12px 16px;
+  align-items:center;
+  gap:9px;
+  font:800 15px system-ui;
   cursor:pointer;
-  overflow:hidden;
-  transition:.25s;
+  text-decoration:none;
+  border:0;
+  border-radius:12px;
+  min-height:47px;
+  transition:
+    filter .2s,
+    transform .2s,
+    box-shadow .2s;
 }
 
-.choose:hover{
-  filter:brightness(1.1);
+button:enabled:hover,
+.ig:hover,
+.pick:hover{
+  filter:brightness(1.07);
+  transform:translateY(-1px);
 }
 
-.choose input{
-  position:absolute;
-  inset:0;
-  width:100%;
-  height:100%;
-  opacity:0;
-  cursor:pointer;
-}
-
-#thumb{
-  height:58px;
-  max-width:78px;
-  object-fit:contain;
-  border-radius:6px;
-  border:1px solid #b4cbe8;
-}
-
-
-/* VALIDATION MESSAGES */
-
-#hint,
-#error,
-#size{
-  font-size:13px;
-  font-weight:650;
-  color:#af1726;
-  overflow-wrap:anywhere;
-}
-
-#hint:not(:empty),
-#error:not(:empty){
-  margin-top:7px;
-}
-
-#hint.good,
-#size{
-  color:#087448;
-}
-
-
-/* GOLDEN UNLOCK BUTTON */
-
-button{
-  display:block;
-  width:100%;
-  border:none;
-  border-radius:13px;
-  margin-top:17px;
-  padding:15px 10px;
-  color:#081f48;
-  cursor:pointer;
-  font:800 16px system-ui;
-  transition:.25s;
-
-  background:linear-gradient(
-    110deg,
-    #ffb825,
-    #ffe483,
-    #ffbd2f
-  );
-
-  box-shadow:0 7px 16px #cc870e28;
+button:focus-visible,
+a:focus-visible,
+.pick:focus-within{
+  outline:3px solid #298cff;
+  outline-offset:3px;
 }
 
 button:disabled{
   opacity:.52;
   cursor:not-allowed;
-  box-shadow:none;
 }
 
-button:enabled:hover{
-  filter:brightness(1.05);
-  transform:translateY(-1px);
+/* INSTAGRAM SECTION */
+
+.proof{
+  margin:17px 0 0;
+  padding:14px;
+  border-radius:17px;
+  border:1px solid #dfd9f4;
+
+  background:
+    linear-gradient(
+      120deg,
+      #fff7fa,
+      #f1f5ff
+    );
 }
 
-button:enabled:active{
-  transform:scale(.98);
-}
-
-#retry{
-  padding:8px 0;
-  width:auto;
-  background:none;
-  color:#154e9e;
-  box-shadow:none;
-  margin:0;
-  font-size:14px;
-  text-decoration:underline;
-}
-
-
-/* COUPON REWARD SCREEN */
-
-#stage{
-  text-align:center;
-  outline:0;
-}
-
-#stage h2{
-  font-size:32px;
-}
-
-article{
-  position:relative;
-  margin:22px auto;
-  border-radius:18px;
-  overflow:hidden;
-  padding:0 0 24px;
-
-  background:radial-gradient(
-    ellipse at top,
-    #285fb4,
-    #061943 88%
-  );
-
+.ig{
+  width:100%;
+  min-height:57px;
   color:white;
+  padding:8px 14px;
+  text-align:left;
+
+  background:
+    linear-gradient(
+      108deg,
+      #c04613,
+      #c41f64 39%,
+      #9c2398 68%,
+      #5642cb
+    );
 
   box-shadow:
-    0 14px 32px #08235935;
+    0 6px 14px #ae197b22;
 }
 
-
-/* COUPON HEADER */
-
-.ticket-head{
-  padding:14px;
-  gap:6px;
-  background:#061b47;
-  font-size:15px;
+.ig:hover{
+  box-shadow:
+    0 8px 22px #ae197b44;
 }
 
-
-/* TOP RIGHT EXPIRY DATE */
-
-#expires{
-  font-size:clamp(12px,1.05vw,14px);
-  font-weight:650;
-  color:#ffdf83;
-  text-align:right;
-  font-variant-numeric:tabular-nums;
+.ig span{
+  line-height:1.17;
+  flex:1;
+  font-size:16px;
 }
 
-.reward{
-  margin-top:20px;
-  color:#ffe391;
-  letter-spacing:2px;
-  font-size:12px;
-  font-weight:800;
-}
-
-strong{
+.ig small{
   display:block;
-  color:#ffda67;
-  letter-spacing:-3px;
-  font-size:clamp(48px,7vw,76px);
-  text-shadow:0 0 22px #ffda6750;
+  font-size:11px;
+  font-weight:600;
+  letter-spacing:.4px;
+  margin-bottom:3px;
 }
 
-code{
-  display:block;
-  border-top:2px dashed #ffffff85;
-  margin-top:20px;
-  padding-top:20px;
-  font:bold clamp(16px,3.8vw,22px) monospace;
-  user-select:all;
+.proof p{
+  font-size:13px;
+  line-height:1.5;
+  margin:12px 0;
+  color:#334563;
 }
 
+.pick{
+  position:relative;
+  overflow:hidden;
+  margin:0;
+  color:#104b8f;
+  border:1.5px dashed #6696c9;
+  background:#ffffffda;
+  font-size:14px;
+}
 
-/* SCRATCH ANIMATION */
-
-#gold,
-canvas{
+.pick input{
   position:absolute;
   inset:0;
-  width:100%;
+  opacity:0;
   height:100%;
+  cursor:pointer;
 }
 
-#gold{
-  display:grid;
-  place-items:center;
-  color:#102c5c;
-  font-size:24px;
-  font-weight:900;
+.note{
+  margin:7px 0 0;
+  font-size:13px;
+  font-weight:650;
+  color:#18518d;
+}
 
-  background:linear-gradient(
-    115deg,
-    #e59e19,
-    #fff1b0,
-    #ffc235,
-    #fff3b7,
-    #ec9d21
-  );
+.note:empty{
+  display:none;
+}
 
-  background-size:240% 100%;
-  animation:shine 1s infinite alternate;
+.bad{
+  color:#af1637;
+}
+
+.good{
+  color:#067152;
+}
+
+/* GOLD BUTTON */
+
+.gold,
+nav a{
+  color:#071f43;
+
+  background:
+    linear-gradient(
+      100deg,
+      #ffbc25,
+      #ffe48c 52%,
+      #ffc02d
+    );
+
+  box-shadow:
+    0 6px 16px #ffb20f36;
+}
+
+.gold{
+  width:100%;
+  min-height:52px;
+  font-size:16px;
+  margin-top:17px;
+}
+
+.secondary{
+  margin:10px auto 0;
+  background:#e2eeff;
+  color:#114980;
+  padding:8px 18px;
+}
+
+/* COUPON */
+
+.stub{
+  position:relative;
+  overflow:hidden;
+  margin:20px 0;
+  border-radius:18px;
+  box-shadow:
+    0 15px 30px #07255635;
 }
 
 canvas{
-  touch-action:none;
-  cursor:grab;
+  width:100%;
+  display:block;
+}
+
+#result{
+  text-align:center;
+}
+
+#result p{
+  font-size:14px;
+  color:#475974;
+  margin:14px 0 0;
+}
+
+/* REVEAL ANIMATION */
+
+.animated .stub{
+  animation:pop .65s ease-out both;
+}
+
+.animated .stub:after{
+  content:"";
+  position:absolute;
+  inset:-50%;
+  pointer-events:none;
+
+  background:
+    linear-gradient(
+      105deg,
+      transparent 41%,
+      #fff8,
+      transparent 59%
+    );
+
+  animation:shine 1s ease-out forwards;
+}
+
+@keyframes pop{
+
+  0%{
+    transform:scale(.8) rotate(-4deg);
+    opacity:0;
+  }
+
+  75%{
+    transform:scale(1.025);
+  }
+
+  100%{
+    transform:none;
+    opacity:1;
+  }
 }
 
 @keyframes shine{
 
-  to{
-    background-position:100% 0;
+  from{
+    transform:translateX(-70%);
   }
 
+  to{
+    transform:translateX(70%);
+  }
 }
-
 
 /* MOBILE RESPONSIVE */
 
@@ -591,134 +447,124 @@ canvas{
     display:block;
   }
 
-  #art::after{
-    inset:auto 0 0;
-    width:auto;
-    height:3px;
-
-    background:linear-gradient(
-      90deg,
-      #ffd364,
-      #fff,
-      #ffbc32
-    );
-  }
-
-  #skip{
+  nav{
     display:flex;
-    align-items:center;
-    justify-content:space-between;
-    padding:10px 16px;
-    background:#071e4b;
+    padding:9px 16px;
     color:white;
-    text-decoration:none;
-    font-size:14px;
-    font-weight:750;
+    font-weight:900;
   }
 
-  #skip span{
-    color:#ffdb74;
+  nav a{
+    font-size:14px;
+    min-height:40px;
+    padding:0 17px;
   }
 
   aside{
     position:static;
-    max-height:none;
+    height:auto;
     overflow:visible;
-
-    padding:
-      20px 13px
-      calc(24px + env(safe-area-inset-bottom));
+    padding:14px;
   }
 
   #panel{
-    max-width:580px;
-    padding:21px 17px;
+    padding:20px;
     border-radius:20px;
   }
 
-  header b{
-    font-size:22px;
+  h1{
+    font-size:clamp(27px,7.5vw,36px);
   }
 
-  header span{
-    font-size:10px;
-  }
-
-  body.won #art,
-  body.won #skip{
+  .won #art,
+  .won nav{
     display:none;
   }
 
-  body.won main{
-    display:grid;
-    grid-template-columns:100%;
-    align-content:center;
+  .won aside{
+    min-height:100svh;
   }
-
 }
 
-@media(max-width:360px){
+@media(max-width:370px){
 
-  .ticket-head{
-    padding:12px 8px;
-    font-size:12px;
+  aside{
+    padding:9px;
   }
 
-  .choose{
-    width:100%;
+  #panel{
+    padding:14px;
   }
 
+  .proof{
+    padding:10px;
+  }
+
+  .ig{
+    padding:8px;
+  }
+
+  .ig span{
+    font-size:14px;
+  }
 }
 
 @media(prefers-reduced-motion:reduce){
 
-  #gold,#panel{
-    animation:none;
+  *{
+    animation:none!important;
+    transition:none!important;
   }
 
-  html{
-    scroll-behavior:auto;
+  .animated .stub:after{
+    display:none;
   }
-
 }
 
 </style>
 
 </head>
 
-
 <body>
+
+<nav>
+
+  SIVMOR
+
+  <a href="#panel">
+    Fill details ↓
+  </a>
+
+</nav>
 
 <main>
 
-
-<!-- MOBILE QUICK ACCESS -->
-
-<a id="skip" href="#panel">
-
-  SIVMOR Cashback
-
-  <span>Fill details ↓</span>
-
-</a>
-
-
-<!-- FULL SIZE POSTER -->
+<!-- LEFT SIDE POSTER -->
 
 <div id="art">
 
-  <!-- HIDE PRINTED REWARD AMOUNT -->
+  <img
+    src="./Sivmor%20cashback.webp.jpeg"
+    width="900"
+    height="1600"
+    alt="SIVMOR Advance Cashback 2027"
+    fetchpriority="high"
+    draggable="false"
+  >
+
+  <!-- Hide printed cashback amount -->
 
   <svg
-    class="cover"
     viewBox="0 0 900 1600"
-    aria-hidden="true">
+    aria-hidden="true"
+  >
 
     <g
       transform="translate(652 650) rotate(-5.25)"
       font-family="Arial,sans-serif"
       font-weight="900"
-      text-anchor="middle">
+      text-anchor="middle"
+    >
 
       <rect
         x="-182"
@@ -728,7 +574,8 @@ canvas{
         rx="17"
         fill="#fff8e5"
         stroke="#ffc954"
-        stroke-width="5"/>
+        stroke-width="5"
+      />
 
       <rect
         x="-169"
@@ -739,346 +586,356 @@ canvas{
         fill="none"
         stroke="#173667"
         stroke-width="2"
-        stroke-dasharray="9 5"/>
+        stroke-dasharray="9 5"
+      />
 
       <text
         y="-41"
         font-size="28"
-        fill="#092855">
-
-        YOUR
-
-      </text>
+        fill="#092855"
+      >YOUR</text>
 
       <text
         y="15"
         font-size="55"
-        fill="#c40013">
-
-        SURPRISE
-
-      </text>
+        fill="#c40013"
+      >SURPRISE</text>
 
       <text
         y="60"
         font-size="30"
-        fill="#092855">
-
-        CASHBACK
-
-      </text>
+        fill="#092855"
+      >CASHBACK</text>
 
     </g>
 
   </svg>
 
-
-  <img
-    id="poster"
-    src="https://sivmor.github.io/sivmor-cashback-2027/Sivmor%20cashback.webp.jpeg"
-    width="900"
-    height="1600"
-    fetchpriority="high"
-    draggable="false"
-    alt="SIVMOR Advance Cashback 2027">
-
 </div>
-
 
 <!-- RIGHT SIDE FORM -->
 
 <aside>
 
-<section
-  id="panel"
-  aria-label="SIVMOR cashback">
-
+<section id="panel">
 
 <header>
 
   <b>SIVMOR</b>
 
-  <span>ADVANCE CASHBACK · 2027</span>
+  <small>
+    ADVANCE CASHBACK · 2027
+  </small>
 
 </header>
 
-
 <form id="form">
 
-
-  <!-- UPDATED HEADING -->
-
   <h1>
-
-    Redeem at any<br>
-
-    <em>SIVMOR store.</em>
-
+    Redeem at any
+    <span>SIVMOR store.</span>
   </h1>
 
+  <fieldset id="fields">
 
-  <!-- CUSTOMER NAME -->
+    <!-- CUSTOMER NAME -->
 
-  <label for="customer">
+    <label for="customer">
+      Customer name
+    </label>
 
-    Customer name
+    <div class="field">
 
-  </label>
+      <svg
+        viewBox="0 0 24 24"
+        width="19"
+        height="19"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="1.8"
+        aria-hidden="true"
+      >
+        <circle cx="12" cy="7" r="4"/>
+        <path d="M3 21a9 9 0 0 1 18 0"/>
+      </svg>
 
-  <div class="box">
+      <input
+        id="customer"
+        autocomplete="name"
+        placeholder="Enter full name"
+        maxlength="60"
+        required
+      >
 
-    <svg
-      viewBox="0 0 24 24"
-      aria-hidden="true">
+    </div>
 
-      <circle cx="12" cy="8" r="4"/>
+    <!-- MOBILE NUMBER -->
 
-      <path d="M4 21a8 8 0 0 1 16 0"/>
+    <label for="mobile">
+      Mobile number
+    </label>
 
-    </svg>
+    <div class="field">
 
-    <input
-      id="customer"
-      type="text"
-      autocomplete="name"
-      maxlength="60"
-      placeholder="Enter full name"
-      required>
+      <b>+91</b>
 
-  </div>
+      <input
+        id="mobile"
+        type="tel"
+        autocomplete="tel-national"
+        maxlength="18"
+        placeholder="10-digit mobile number"
+        required
+      >
 
+    </div>
 
-  <!-- MOBILE NUMBER -->
+    <div
+      id="numberNote"
+      class="note"
+      role="status"
+    ></div>
 
-  <label for="mobile">
+    <!-- CITY -->
 
-    Mobile number
+    <label for="city">
+      City
+    </label>
 
-  </label>
+    <div class="field">
 
-  <div class="box">
+      <svg
+        viewBox="0 0 24 24"
+        width="19"
+        height="19"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="1.8"
+        aria-hidden="true"
+      >
 
-    <b>+91</b>
+        <path
+          d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"
+        />
 
-    <input
-      id="mobile"
-      type="tel"
-      inputmode="numeric"
-      autocomplete="tel-national"
-      maxlength="20"
-      placeholder="10-digit mobile number"
-      aria-describedby="hint"
-      required>
+        <circle cx="12" cy="10" r="3"/>
 
-  </div>
+      </svg>
 
+      <input
+        id="city"
+        maxlength="60"
+        autocomplete="address-level2"
+        placeholder="Enter your city"
+        required
+      >
 
-  <div id="hint" role="status"></div>
+    </div>
 
+    <!-- INSTAGRAM -->
 
-  <button
-    id="retry"
-    type="button"
-    hidden>
-
-    Check number again
-
-  </button>
-
-
-  <!-- CITY -->
-
-  <label for="city">
-
-    City
-
-  </label>
-
-  <div class="box">
-
-    <svg
-      viewBox="0 0 24 24"
-      aria-hidden="true">
-
-      <path
-        d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/>
-
-      <circle cx="12" cy="10" r="3"/>
-
-    </svg>
-
-    <input
-      id="city"
-      type="text"
-      autocomplete="address-level2"
-      maxlength="60"
-      placeholder="Enter your city"
-      required>
-
-  </div>
-
-
-  <!-- INSTAGRAM AND DIRECT UPLOAD -->
-
-  <div id="upload">
-
-    <p>
-
-      Follow
+    <div class="proof">
 
       <a
-        id="ig"
+        class="ig"
         href="https://www.instagram.com/sivmorgadgets/"
         target="_blank"
-        rel="noopener noreferrer">
+        rel="noopener noreferrer"
+      >
 
-        @sivmorgadgets on Instagram ↗</a>,
+        <!-- INSTAGRAM LOGO -->
 
-      then upload a screenshot showing
-      <b>“Following”</b> to unlock your coupon.
+        <svg
+          viewBox="0 0 32 32"
+          width="31"
+          height="31"
+          fill="none"
+          stroke="white"
+          stroke-width="2.6"
+          aria-hidden="true"
+        >
 
-    </p>
+          <rect
+            x="3"
+            y="3"
+            width="26"
+            height="26"
+            rx="8"
+          />
 
+          <circle
+            cx="16"
+            cy="16"
+            r="6.1"
+          />
 
-    <div class="picker">
+          <circle
+            cx="24"
+            cy="8.5"
+            r="1.65"
+            fill="white"
+            stroke="none"
+          />
 
-      <label class="choose">
+        </svg>
 
-        <span id="pick">
+        <span>
 
-          Choose screenshot
+          <small>
+            Follow on Instagram
+          </small>
+
+          @sivmorgadgets
 
         </span>
 
+        <svg
+          viewBox="0 0 24 24"
+          width="21"
+          height="21"
+          stroke="white"
+          stroke-width="2"
+          fill="none"
+          aria-hidden="true"
+        >
+
+          <path d="M5 19 19 5M6 5h13v13"/>
+
+        </svg>
+
+      </a>
+
+      <p>
+        Follow us, then upload an English profile
+        screenshot showing our username, profile stats,
+        <b>Following</b> and <b>Message</b>.
+        Hide private notifications before uploading.
+      </p>
+
+      <!-- SCREENSHOT UPLOAD -->
+
+      <label class="pick">
+
+        <svg
+          viewBox="0 0 24 24"
+          width="20"
+          height="20"
+          stroke="currentColor"
+          stroke-width="2"
+          fill="none"
+          aria-hidden="true"
+        >
+
+          <path
+            d="M12 16V3m-6 6 6-6 6 6M3 15v6h18v-6"
+          />
+
+        </svg>
+
+        <span id="pickText">
+          Upload screenshot
+        </span>
+
         <input
-          id="photo"
+          id="file"
           type="file"
           accept="image/jpeg,image/png,image/webp"
-          required>
+          required
+        >
 
       </label>
 
+      <div
+        id="proofNote"
+        class="note"
+        role="status"
+      ></div>
 
-      <img
-        id="thumb"
-        alt="Screenshot preview"
-        hidden>
-
-
-      <span id="size" role="status"></span>
+      <button
+        class="secondary"
+        id="retry"
+        type="button"
+        hidden
+      >
+        Retry check
+      </button>
 
     </div>
 
-  </div>
+    <div
+      class="note"
+      id="formNote"
+      role="status"
+    ></div>
 
+    <!-- UNLOCK BUTTON -->
 
-  <div id="error" role="alert"></div>
+    <button
+      class="gold"
+      type="submit"
+      id="unlock"
+      disabled
+    >
+      Unlock coupon →
+    </button>
 
-
-  <!-- UNLOCK BUTTON -->
-
-  <button
-    id="unlock"
-    type="submit"
-    disabled>
-
-    Unlock coupon →
-
-  </button>
-
+  </fieldset>
 
 </form>
 
-
 <!-- COUPON RESULT -->
 
-<div
-  id="stage"
-  tabindex="-1"
-  hidden>
+<div id="result" hidden>
 
-
-  <h2
-    id="title"
-    aria-live="polite">
-
-    Unlocking…
-
-  </h2>
-
-
-  <article id="card">
-
-    <div
-      id="prize"
-      style="visibility:hidden">
-
-
-      <div class="ticket-head">
-
-        <b>SIVMOR</b>
-
-        <span id="expires"></span>
-
-      </div>
-
-
-      <div class="reward">
-
-        CASHBACK COUPON
-
-      </div>
-
-
-      <strong id="amount"></strong>
-
-
-      Valid at any SIVMOR store
-
-
-      <code id="code"></code>
-
-    </div>
-
-
-    <div id="gold">
-
-      ✦ SIVMOR ✦
-
-    </div>
-
+  <div class="stub">
 
     <canvas
-      id="foil"
-      width="720"
-      height="480"
-      hidden>
-    </canvas>
-
-
-  </article>
-
-
-  <div id="actions" hidden>
-
-    <button id="copy">
-
-      Copy coupon code
-
-    </button>
-
-    <p>
-
-      Save a screenshot and show it with
-      your registered mobile number
-      at the billing counter.
-
-    </p>
+      id="ticket"
+      width="1200"
+      height="800"
+      role="img"
+    ></canvas>
 
   </div>
 
-</div>
+  <button class="gold" id="download">
 
+    <svg
+      width="22"
+      height="22"
+      viewBox="0 0 24 24"
+      stroke="currentColor"
+      stroke-width="2"
+      fill="none"
+      aria-hidden="true"
+    >
+
+      <path
+        d="M12 3v12m-6-6 6 6 6-6M3 15v6h18v-6"
+      />
+
+    </svg>
+
+    Download coupon
+
+  </button>
+
+  <button
+    class="secondary"
+    id="saved"
+    hidden
+  >
+    I've saved my coupon
+  </button>
+
+  <p id="info" role="status">
+
+    Show this coupon and your registered mobile
+    number at the billing counter.
+
+  </p>
+
+</div>
 
 </section>
 
@@ -1086,309 +943,154 @@ canvas{
 
 </main>
 
-
 <script>
 
-// ========================================
-// GOOGLE APPS SCRIPT URL
-// ========================================
+// ================= CONFIGURATION =================
 
 const API =
 'https://script.google.com/macros/s/AKfycbwy4001gSWTkgdg9Tf_bor4jb7G6290udiGPNEEAKaZhNtY0OU2yQOXq7GWZukY7rYaZw/exec';
 
-
-// ========================================
-// ELEMENTS
-// ========================================
-
 const $ = id => document.getElementById(id);
 
+const KEY = 'sv27-proof-v2';
+
 const form = $('form');
+const upload = $('file');
+const unlock = $('unlock');
 
-const nameBox = $('customer');
+let state = {};
 
-const phone = $('mobile');
+try {
 
-const city = $('city');
-
-const file = $('photo');
-
-const btn = $('unlock');
-
-const hint = $('hint');
-
-const error = $('error');
-
-const KEY = 'sivmor-ig-2027';
-
-const valid =
-  /^\p{L}[\p{L}\p{M}\p{N} .,'’()-]{0,59}$/u;
-
-
-// ========================================
-// RESTORE CUSTOMER DETAILS
-// ========================================
-
-let draft = {};
-
-try{
-
-  draft = JSON.parse(
+  state = JSON.parse(
     sessionStorage.getItem(KEY)
   ) || {};
 
-}catch{}
+} catch {}
 
-
-function newId(){
-
-  return crypto.randomUUID
-
-    ? crypto.randomUUID()
-
-    : Array.from(
-
-        crypto.getRandomValues(
-          new Uint8Array(18)
-        ),
-
-        n=>n.toString(16).padStart(2,'0')
-
-      ).join('');
-
-}
-
-
-let id = draft.id || newId();
-
-let visited = draft.visited || '';
-
-let checked = '';
-
-let photo = '';
+state.id ||= crypto.randomUUID();
 
 let busy = false;
-
-let processing = false;
-
-let checking = false;
-
-let timer;
-
-let seq = 0;
-
 let job = 0;
+let timer;
+let free = '';
+let approved = null;
 
-let returning = false;
+// ================= SESSION =================
 
+function remember(){
 
-// ========================================
-// MOBILE NUMBER VALIDATION
-// ========================================
-
-function mobile(){
-
-  const m = phone.value
-
-    .replace(/[\s().-]/g,'')
-
-    .match(/^(?:\+?91|0)?([6-9]\d{9})$/);
-
-  return m ? m[1] : '';
-
-}
-
-
-// ========================================
-// CUSTOMER DETAILS
-// ========================================
-
-function details(){
-
-  return {
-
-    name:nameBox.value.trim(),
-
-    city:city.value.trim(),
-
-    mobile:mobile()
-
-  };
-
-}
-
-
-function save(){
-
-  try{
+  try {
 
     sessionStorage.setItem(
-
       KEY,
-
-      JSON.stringify({
-
-        ...details(),
-
-        id,
-
-        visited
-
-      })
-
+      JSON.stringify(state)
     );
 
-  }catch{}
-
+  } catch {}
 }
 
+// ================= STATUS MESSAGE =================
 
-function forget(){
+function note(id, text, kind = ''){
 
-  try{
+  $(id).className = 'note ' + kind;
 
-    sessionStorage.removeItem(KEY);
-
-  }catch{}
-
+  $(id).textContent = text;
 }
 
+// ================= MOBILE VALIDATION =================
 
-// ========================================
-// MOBILE AUTO SCROLL
-// ========================================
+function phone(){
 
-function jump(){
+  const match = $('mobile')
+    .value
+    .replace(/[\s().-]/g, '')
+    .match(/^(?:\+?91|0)?([6-9]\d{9})$/);
 
-  if(
+  return match ? match[1] : '';
+}
 
-    matchMedia('(max-width:820px)').matches
+function clean(id){
 
-  ){
+  return $(id)
+    .value
+    .trim()
+    .replace(/\s+/g, ' ');
+}
 
-    requestAnimationFrame(()=>{
+// ================= BUTTON CONTROL =================
 
-      $('panel').scrollIntoView({
+function refresh(){
 
-        block:'start'
+  if(state.coupon) return;
 
-      });
+  const name = clean('customer');
 
-    });
+  const city = clean('city');
 
+  const valid = text =>
+    /^[\p{L}\p{N}][\p{L}\p{M}\p{N} .,'’()&/-]{0,59}$/u
+      .test(text) &&
+    /\p{L}/u.test(text);
+
+  const ok = valid(name) && valid(city);
+
+  if(!busy){
+
+    note(
+      'formNote',
+      (name && !valid(name)) ||
+      (city && !valid(city))
+        ? 'Please check the name and city.'
+        : '',
+      'bad'
+    );
   }
 
+  unlock.disabled =
+    busy ||
+    !ok ||
+    !approved ||
+    approved.mobile !== phone() ||
+    free !== phone() ||
+    approved.file !== upload.files[0];
+
+  state.draft = [
+    name,
+    $('mobile').value,
+    city
+  ];
+
+  remember();
 }
 
+// ================= GOOGLE API =================
 
-// ========================================
-// CHECK ELIGIBILITY
-// ========================================
+async function api(action, mobile, extra = {}){
 
-function ready(){
-
-  const d = details();
-
-  return !!(
-
-    d.mobile &&
-
-    checked===d.mobile &&
-
-    valid.test(d.name) &&
-
-    valid.test(d.city) &&
-
-    photo &&
-
-    !busy &&
-
-    !processing &&
-
-    !checking
-
-  );
-
-}
-
-
-// AUTOMATIC BUTTON ACTIVATION
-
-function update(){
-
-  btn.disabled = !ready();
-
-  btn.textContent = processing
-
-    ? 'Preparing screenshot…'
-
-    : checking
-
-      ? 'Checking number…'
-
-      : 'Unlock coupon →';
-
-}
-
-
-// NAME AND CITY EVENTS
-
-function textChanged(){
-
-  const d = details();
-
-  error.textContent =
-
-    (d.name && !valid.test(d.name)) ||
-
-    (d.city && !valid.test(d.city))
-
-      ? 'Please check your name and city.'
-
-      : '';
-
-  update();
-
-}
-
-nameBox.oninput = textChanged;
-
-city.oninput = textChanged;
-
-
-// ========================================
-// GOOGLE APPS SCRIPT CONNECTION
-// ========================================
-
-async function api(action,extra={}){
-
-  const ctrl = new AbortController();
+  const controller = new AbortController();
 
   const timeout = setTimeout(
-
-    ()=>ctrl.abort(),
-
+    () => controller.abort(),
     45000
-
   );
 
-  try{
+  try {
 
-    const r = await fetch(API,{
+    const response = await fetch(API, {
 
-      method:'POST',
+      method: 'POST',
 
-      credentials:'omit',
+      credentials: 'omit',
 
-      signal:ctrl.signal,
+      signal: controller.signal,
 
-      body:JSON.stringify({
+      body: JSON.stringify({
 
         action,
-
-        id,
-
-        mobile:mobile(),
+        mobile,
+        id: state.id,
 
         ...extra
 
@@ -1396,1013 +1098,919 @@ async function api(action,extra={}){
 
     });
 
-    if(!r.ok) throw Error();
+    if(!response.ok) throw Error();
 
-    return await r.json();
+    const data = await response.json();
 
-  }finally{
+    if(!data.status || data.status === 'error'){
+      throw Error();
+    }
+
+    return data;
+
+  } finally {
 
     clearTimeout(timeout);
-
   }
-
 }
 
+// ================= IMAGE COMPRESSION =================
 
-// ========================================
-// COUPON RESPONSE VALIDATION
-// ========================================
-
-function won(out){
-
-  return (
-
-    out.status==='ok' &&
-
-    out.code &&
-
-    Number.isFinite(out.amount) &&
-
-    /^\d{2}\/\d{2}\/\d{4}$/.test(out.expires)
-
-  );
-
-}
-
-
-// ========================================
-// DUPLICATE NUMBER ERROR
-// ========================================
-
-function block(status){
-
-  checked = '';
-
-  hint.className = '';
-
-  hint.textContent =
-
-    status==='expired'
-
-      ? 'This coupon has expired.'
-
-      : '❌ Duplicate Mobile Number. A coupon has already been issued.';
-
-  forget();
-
-  update();
-
-}
-
-
-// ========================================
-// LIVE MOBILE CHECK
-// ========================================
-
-function check(){
-
-  if(busy) return;
-
-  const n = mobile();
-
-  const ticket = ++seq;
-
-  clearTimeout(timer);
-
-  checked = '';
-
-  checking = !!n;
-
-  $('retry').hidden = true;
-
-  hint.className = '';
-
-  hint.textContent = n
-
-    ? 'Checking mobile number…'
-
-    : '';
-
-  error.textContent = '';
-
-
-  if(visited && visited!==n){
-
-    visited = '';
-
-    forget();
-
-    id = newId();
-
-  }
-
-
-  update();
-
-  if(!n) return;
-
-
-  timer = setTimeout(async()=>{
-
-    let out;
-
-
-    try{
-
-      out = await api('check');
-
-    }catch{
-
-      out = {status:'error'};
-
-    }
-
-
-    if(
-
-      ticket!==seq ||
-
-      mobile()!==n
-
-    ) return;
-
-
-    checking = false;
-
-
-    if(won(out)){
-
-      return showCoupon(out);
-
-    }
-
-
-    if(
-
-      ['duplicate','expired'].includes(out.status)
-
-    ){
-
-      return block(out.status);
-
-    }
-
-
-    if(
-
-      out.status==='free' &&
-
-      out.days===15
-
-    ){
-
-      checked = n;
-
-      hint.className = 'good';
-
-      hint.textContent =
-        '✓ Mobile number available';
-
-    }else{
-
-      hint.textContent =
-        'Could not verify this number.';
-
-      $('retry').hidden = false;
-
-    }
-
-    update();
-
-  },220);
-
-}
-
-
-// MOBILE EVENTS
-
-phone.oninput = check;
-
-phone.onblur = ()=>{
-
-  if(mobile()){
-
-    phone.value = mobile();
-
-  }else if(phone.value){
-
-    hint.textContent =
-      'Enter a valid 10-digit mobile number.';
-
-  }
-
-};
-
-
-$('retry').onclick = check;
-
-
-// ========================================
-// INSTAGRAM LINK
-// ========================================
-
-$('ig').onclick = ()=>{
-
-  visited = mobile();
-
-  returning = true;
-
-  save();
-
-};
-
-
-// RETURN FROM INSTAGRAM
-
-document.addEventListener(
-
-  'visibilitychange',
-
-  ()=>{
-
-    if(
-
-      !document.hidden &&
-
-      returning &&
-
-      !busy
-
-    ){
-
-      returning = false;
-
-      jump();
-
-    }
-
-  }
-
-);
-
-
-// ========================================
-// AUTOMATIC SCREENSHOT COMPRESSION
-// MAXIMUM 150 KB
-// ========================================
-
-async function compress(f){
+async function compress(file){
 
   if(
-
-    !/^image\/(jpeg|png|webp)$/i.test(f.type) ||
-
-    f.size>12*1024*1024
-
+    !/^image\/(png|jpeg|webp)$/i.test(file.type) ||
+    file.size > 20 * 1024 * 1024
   ){
-
     throw Error();
-
   }
-
-
-  const url = URL.createObjectURL(f);
 
   const img = new Image();
 
+  const url = URL.createObjectURL(file);
 
-  try{
+  const limit = Math.min(
+    153600,
+    Math.max(96000, file.size)
+  );
+
+  try {
 
     img.src = url;
 
     await img.decode();
 
-
     const w = img.naturalWidth;
-
     const h = img.naturalHeight;
 
-
-    if(!w || !h || w*h>32000000){
-
+    if(
+      w < 300 ||
+      h < 300 ||
+      w * h > 42000000
+    ){
       throw Error();
-
     }
 
+    const canvas = document.createElement('canvas');
 
-    const c = document.createElement('canvas');
+    const ctx = canvas.getContext('2d');
 
-    const ctx = c.getContext('2d');
+    for(let size of [2100,1700,1400,1100,900]){
 
-
-    for(const edge of [
-
-      1600,
-
-      1300,
-
-      1050,
-
-      840
-
-    ]){
-
-      const ratio = Math.min(
-
+      const scale = Math.min(
         1,
-
-        edge/Math.max(w,h)
-
+        size / Math.max(w,h)
       );
 
+      canvas.width = Math.round(w * scale);
 
-      c.width = Math.max(
-
-        1,
-
-        Math.round(w*ratio)
-
-      );
-
-
-      c.height = Math.max(
-
-        1,
-
-        Math.round(h*ratio)
-
-      );
-
+      canvas.height = Math.round(h * scale);
 
       ctx.fillStyle = 'white';
 
-      ctx.fillRect(0,0,c.width,c.height);
+      ctx.fillRect(
+        0,
+        0,
+        canvas.width,
+        canvas.height
+      );
 
-      ctx.drawImage(img,0,0,c.width,c.height);
+      ctx.drawImage(
+        img,
+        0,
+        0,
+        canvas.width,
+        canvas.height
+      );
 
+      for(let quality of [.88,.76,.64]){
 
-      for(const q of [.83,.70,.58]){
-
-        const data = c.toDataURL(
-
-          'image/jpeg',
-
-          q
-
-        );
-
-
-        if(
-
-          !data.startsWith(
-            'data:image/jpeg;base64,'
-          )
-
-        ) continue;
-
-
-        const jpg = data.split(',')[1];
-
+        const photo = canvas
+          .toDataURL('image/jpeg', quality)
+          .split(',')[1];
 
         if(
-
-          jpg.length>=404 &&
-
-          jpg.length<=204800
-
+          photo &&
+          photo.length <= 4 * Math.floor(limit / 3)
         ){
-
-          return jpg;
-
+          return photo;
         }
-
       }
-
     }
 
     throw Error();
 
-  }finally{
+  } finally {
 
     URL.revokeObjectURL(url);
-
   }
-
 }
 
+// ================= ERROR HANDLING =================
 
-// ========================================
-// RESET SCREENSHOT
-// ========================================
+function failed(status){
 
-function resetPhoto(){
+  approved = null;
 
-  photo = '';
+  if(
+    status === 'duplicate' ||
+    status === 'expired'
+  ){
 
-  $('thumb').hidden = true;
+    free = '';
 
-  $('thumb').removeAttribute('src');
+    note(
+      'numberNote',
+      'A coupon was already issued for this mobile number.',
+      'bad'
+    );
 
-  $('size').textContent = '';
+    note('proofNote','');
 
-  $('pick').textContent =
-    'Choose screenshot';
+  } else {
 
-}
+    const errors = {
 
+      used:
+        'This screenshot has already been used. Please upload a fresh screenshot.',
 
-// ========================================
-// SCREENSHOT SELECTION
-// ========================================
+      mismatch:
+        'Screenshot not verified. Follow @sivmorgadgets and upload a clear screenshot showing Following and Message.',
 
-file.onchange = async()=>{
+      image:
+        'Please select a clear JPG, PNG or WebP screenshot under 20 MB.',
 
-  const f = file.files[0];
+      invalid:
+        'Check your details and upload a new screenshot.'
 
-  const current = ++job;
+    };
 
-  resetPhoto();
-
-  processing = !!f;
-
-  error.textContent = '';
-
-  update();
-
-
-  if(!f) return;
-
-
-  try{
-
-    const jpg = await compress(f);
-
-    if(current!==job) return;
-
-
-    photo = jpg;
-
-
-    $('thumb').src =
-
-      'data:image/jpeg;base64,'+photo;
-
-
-    $('thumb').hidden = false;
-
-
-    $('size').textContent =
-
-      '✓ Ready · '+
-
-      Math.ceil(photo.length*.75/1024)+
-
-      ' KB';
-
-
-    $('pick').textContent =
-      'Change screenshot';
-
-
-  }catch{
-
-    if(current!==job) return;
-
-    file.value = '';
-
-    error.textContent =
-      'Choose a valid JPG, PNG or WebP screenshot up to 12 MB.';
-
+    note(
+      'proofNote',
+      errors[status] || 'Verification failed. Please retry.',
+      'bad'
+    );
   }
 
+  refresh();
+}
 
-  processing = false;
+// ================= AUTOMATIC VERIFICATION =================
 
+function schedule(){
 
-  // ENABLE UNLOCK AUTOMATICALLY
+  if(state.coupon || busy) return;
 
-  update();
+  const token = ++job;
 
+  const mobile = phone();
+
+  const file = upload.files[0];
+
+  clearTimeout(timer);
+
+  approved = null;
+
+  $('retry').hidden = true;
+
+  $('pickText').textContent =
+    file
+      ? 'Change screenshot'
+      : 'Upload screenshot';
+
+  note('proofNote','');
+
+  refresh();
+
+  if(!mobile){
+
+    free = '';
+
+    note(
+      'numberNote',
+      $('mobile').value
+        ? 'Enter a valid 10-digit mobile number.'
+        : '',
+      'bad'
+    );
+
+    if(file){
+
+      note(
+        'proofNote',
+        'Enter your mobile number to start verification.'
+      );
+    }
+
+    return;
+  }
+
+  if(free !== mobile){
+
+    note(
+      'numberNote',
+      'Checking mobile number…'
+    );
+  }
+
+  timer = setTimeout(async () => {
+
+    try {
+
+      // Check duplicate mobile
+
+      if(free !== mobile){
+
+        const response = await api(
+          'check',
+          mobile
+        );
+
+        if(job !== token) return;
+
+        if(response.status === 'ok'){
+          return reveal(response);
+        }
+
+        if(response.status !== 'free'){
+          return failed(response.status);
+        }
+
+        free = mobile;
+      }
+
+      note(
+        'numberNote',
+        '✓ Mobile number available',
+        'good'
+      );
+
+      if(!file) return;
+
+      // Compress screenshot
+
+      note(
+        'proofNote',
+        'Preparing screenshot…'
+      );
+
+      let photo;
+
+      try {
+
+        photo = await compress(file);
+
+      } catch {
+
+        if(job === token){
+          failed('image');
+        }
+
+        return;
+      }
+
+      if(job !== token) return;
+
+      // Verify screenshot through Apps Script
+
+      note(
+        'proofNote',
+        'Verifying Instagram screenshot…'
+      );
+
+      const check = await api(
+        'verify',
+        mobile,
+        {photo}
+      );
+
+      if(job !== token) return;
+
+      if(check.status === 'ok'){
+        return reveal(check);
+      }
+
+      if(check.status !== 'verified'){
+        return failed(check.status);
+      }
+
+      approved = {
+
+        file,
+        photo,
+        mobile
+
+      };
+
+      note(
+        'proofNote',
+        '✓ Screenshot matches the SIVMOR profile.',
+        'good'
+      );
+
+      refresh();
+
+    } catch {
+
+      if(job !== token) return;
+
+      note(
+        free === mobile
+          ? 'proofNote'
+          : 'numberNote',
+
+        'Could not complete verification. Please retry.',
+
+        'bad'
+      );
+
+      $('retry').hidden = false;
+    }
+
+  }, free === mobile ? 0 : 350);
+}
+
+// ================= EVENTS =================
+
+$('mobile').oninput = schedule;
+
+$('customer').oninput = refresh;
+
+$('city').oninput = refresh;
+
+upload.onchange = schedule;
+
+$('retry').onclick = schedule;
+
+// ================= CLAIM COUPON =================
+
+form.onsubmit = async event => {
+
+  event.preventDefault();
+
+  refresh();
+
+  if(unlock.disabled || state.coupon) return;
+
+  busy = true;
+
+  $('fields').disabled = true;
+
+  unlock.disabled = true;
+
+  unlock.textContent = 'Preparing coupon…';
+
+  note('formNote','');
+
+  let result;
+
+  try {
+
+    result = await api(
+      'claim',
+      approved.mobile,
+      {
+        name: clean('customer'),
+        city: clean('city'),
+        photo: approved.photo
+      }
+    );
+
+  } catch {
+
+    free = '';
+
+  } finally {
+
+    busy = false;
+
+    $('fields').disabled = false;
+
+    unlock.textContent = 'Unlock coupon →';
+  }
+
+  if(!result){
+
+    schedule();
+
+    note(
+      'numberNote',
+      'Checking whether your coupon was issued…'
+    );
+
+    return;
+  }
+
+  if(result.status === 'ok'){
+    return reveal(result);
+  }
+
+  if(result.status === 'recheck'){
+    return schedule();
+  }
+
+  failed(result.status);
 };
 
+// ================= COUPON DESIGN =================
 
-// ========================================
-// START UNLOCK ANIMATION
-// ========================================
+function draw(result){
 
-function opening(){
+  const canvas = $('ticket');
+
+  const ctx = canvas.getContext('2d');
+
+  const amount =
+    '₹' + Number(result.amount)
+    .toLocaleString('en-IN');
+
+  canvas.setAttribute(
+
+    'aria-label',
+
+    'SIVMOR cashback coupon ' +
+    amount +
+    '. Code ' +
+    result.code +
+    '. Expires on ' +
+    result.expires
+
+  );
+
+  // Premium blue gradient
+
+  const bg = ctx.createRadialGradient(
+    600,
+    335,
+    40,
+    600,
+    335,
+    720
+  );
+
+  bg.addColorStop(0,'#2859a2');
+
+  bg.addColorStop(1,'#06183e');
+
+  ctx.fillStyle = bg;
+
+  ctx.fillRect(0,0,1200,800);
+
+  // Header
+
+  ctx.fillStyle = '#06183e';
+
+  ctx.fillRect(0,0,1200,124);
+
+  const text = (
+
+    value,
+    x,
+    y,
+    size,
+    color = 'white',
+    align = 'center',
+    weight = 800
+
+  ) => {
+
+    ctx.fillStyle = color;
+
+    ctx.textAlign = align;
+
+    ctx.font =
+      weight + ' ' +
+      size +
+      'px Arial, "DejaVu Sans", sans-serif';
+
+    ctx.fillText(
+      value,
+      x,
+      y,
+      1120
+    );
+  };
+
+  const gold = '#ffdf77';
+
+  // Brand
+
+  text(
+    'SIVMOR',
+    40,
+    80,
+    45,
+    'white',
+    'left',
+    900
+  );
+
+  // Expiry top right
+
+  text(
+    'Expires on ' + result.expires,
+    1160,
+    79,
+    38,
+    gold,
+    'right'
+  );
+
+  // Coupon heading
+
+  text(
+    'C A S H B A C K   C O U P O N',
+    600,
+    220,
+    34,
+    gold
+  );
+
+  // Cashback value
+
+  text(
+    amount,
+    600,
+    442,
+    196,
+    gold,
+    'center',
+    900
+  );
+
+  text(
+    'Valid at any SIVMOR store',
+    600,
+    548,
+    43,
+    'white',
+    'center',
+    500
+  );
+
+  // Divider
+
+  ctx.strokeStyle = '#bfd6f4';
+
+  ctx.lineWidth = 3;
+
+  ctx.setLineDash([15,12]);
+
+  ctx.beginPath();
+
+  ctx.moveTo(0,621);
+
+  ctx.lineTo(1200,621);
+
+  ctx.stroke();
+
+  // Unique code
+
+  text(
+    result.code,
+    600,
+    727,
+    56
+  );
+}
+
+// ================= REVEAL ANIMATION =================
+
+function reveal(result, animate = true){
+
+  ++job;
+
+  clearTimeout(timer);
+
+  approved = null;
+
+  state = {
+    coupon: result,
+    until: state.until || 0
+  };
+
+  remember();
+
+  form.reset();
 
   form.hidden = true;
 
-  $('stage').hidden = false;
-
   document.body.classList.add('won');
 
+  $('result').hidden = false;
 
-  $('stage').focus({
+  draw(result);
 
+  if(animate){
+
+    $('result').classList.add('animated');
+  }
+
+  document.querySelector('aside').scrollTop = 0;
+
+  window.scrollTo(0,0);
+
+  if(state.until){
+    return countdown();
+  }
+
+  $('download').focus({
     preventScroll:true
-
   });
 
-
-  $('stage').scrollIntoView({
-
-    block:'nearest'
-
-  });
-
-}
-
-
-// ========================================
-// FORM SUBMISSION
-// ========================================
-
-form.onsubmit = async e=>{
-
-  e.preventDefault();
-
-  if(!ready()) return;
-
-
-  busy = true;
-
-  update();
-
-  save();
-
-  opening();
-
-
-  let out;
-
-
-  try{
-
-    out = await api('claim',{
-
-      ...details(),
-
-      photo,
-
-      clicked:visited===mobile()
-
-    });
-
-  }catch{
-
-    out = {status:'error'};
-
-  }
-
-
-  if(won(out)){
-
-    return showCoupon(out);
-
-  }
-
-
-  busy = false;
-
-  document.body.classList.remove('won');
-
-  $('stage').hidden = true;
-
-  form.hidden = false;
-
-  jump();
-
+  // Confetti animation
 
   if(
-
-    ['duplicate','expired'].includes(out.status)
-
+    animate &&
+    !matchMedia(
+      '(prefers-reduced-motion: reduce)'
+    ).matches &&
+    Element.prototype.animate
   ){
 
-    return block(out.status);
-
-  }
-
-
-  if(out.status==='photo'){
-
-    resetPhoto();
-
-    file.value = '';
-
-    error.textContent =
-      'Please choose your screenshot again.';
-
-  }else{
-
-    error.textContent =
-      'Could not confirm your coupon. Please retry in this tab.';
-
-  }
-
-
-  update();
-
-};
-
-
-// ========================================
-// SHOW COUPON WITH EXPIRY
-// ========================================
-
-function showCoupon(out){
-
-  busy = true;
-
-
-  if(!form.hidden){
-
-    opening();
-
-  }
-
-
-  forget();
-
-  resetPhoto();
-
-  file.value = '';
-
-
-  $('code').textContent = out.code;
-
-
-  $('amount').textContent =
-
-    '₹'+out.amount.toLocaleString('en-IN');
-
-
-  $('expires').textContent =
-
-    'Expires on '+out.expires;
-
-
-  $('prize').style.visibility = 'visible';
-
-  $('gold').hidden = true;
-
-
-  reveal();
-
-}
-
-
-// ========================================
-// COPY COUPON CODE
-// ========================================
-
-$('copy').onclick = async()=>{
-
-  try{
-
-    await navigator.clipboard.writeText(
-
-      $('code').textContent
-
-    );
-
-    $('copy').textContent =
-      '✓ Code copied';
-
-  }catch{
-
-    $('copy').textContent =
-      'Press and hold the code to copy';
-
-  }
-
-};
-
-
-// ========================================
-// SCRATCH AND CELEBRATION
-// ========================================
-
-function reveal(){
-
-  const c = $('foil');
-
-  const ctx = c.getContext('2d');
-
-
-  const reduced = matchMedia(
-
-    '(prefers-reduced-motion:reduce)'
-
-  ).matches;
-
-
-  function done(){
-
-    c.hidden = true;
-
-    $('title').textContent =
-      '🎉 Coupon unlocked!';
-
-    $('actions').hidden = false;
-
-
-    if(reduced || !$('card').animate){
-
-      return;
-
-    }
-
-
-    const r = $('card')
+    const rect = $('ticket')
       .getBoundingClientRect();
 
+    for(let i = 0; i < 42; i++){
 
-    // COUPON POP EFFECT
+      const bit = document.createElement('i');
 
-    $('card').animate({
-
-      transform:[
-
-        'scale(.96)',
-
-        'scale(1.03)',
-
-        'scale(1)'
-
-      ]
-
-    },380);
-
-
-    // CELEBRATION CONFETTI
-
-    for(let i=0;i<64;i++){
-
-      const bit =
-        document.createElement('i');
-
-      const x = Math.random()*580-290;
-
+      const colors = [
+        '#ffbe2e',
+        '#da2c83',
+        '#18bada',
+        '#8751f1'
+      ];
 
       bit.style.cssText =
 
         'position:fixed;' +
-
-        'z-index:5;' +
-
+        'z-index:9;' +
         'pointer-events:none;' +
-
         'width:7px;' +
-
         'height:13px;' +
 
-        'left:'+
+        'left:' +
+        (rect.left + rect.width / 2) +
+        'px;' +
 
-        (r.left+r.width/2)+'px;' +
+        'top:' +
+        (rect.top + rect.height / 2) +
+        'px;' +
 
-        'top:'+
-
-        (r.top+r.height/2)+'px;' +
-
-        'background:'+
-
-        [
-
-          '#ffca36',
-
-          '#2674ff',
-
-          '#fc4870',
-
-          '#0cc497'
-
-        ][i%4];
-
+        'background:' +
+        colors[i % 4];
 
       document.body.append(bit);
 
+      const x = Math.random() * 510 - 255;
 
-      bit.animate([
+      bit.animate(
+
+        [
+
+          {
+            transform:'scale(.3)'
+          },
+
+          {
+            transform:
+              'translate(' +
+              x +
+              'px,-170px) rotate(290deg)',
+
+            offset:.43
+          },
+
+          {
+            transform:
+              'translate(' +
+              (x * 1.4) +
+              'px,260px) rotate(680deg)',
+
+            opacity:0
+          }
+
+        ],
 
         {
-
-          transform:'translate(0,0)'
-
-        },
-
-        {
-
-          transform:
-
-            'translate('+x+'px,-'+
-
-            (90+Math.random()*220)+
-
-            'px) rotate(260deg)',
-
-          offset:.4
-
-        },
-
-        {
-
-          transform:
-
-            'translate('+x*1.25+
-
-            'px,380px) rotate(760deg)',
-
-          opacity:0
-
+          duration:1050 + Math.random() * 750,
+          easing:'ease-out'
         }
 
-      ],1150+Math.random()*700)
-
-      .onfinish = ()=>bit.remove();
-
+      ).onfinish = () => bit.remove();
     }
-
   }
+}
 
+// ================= RETURN HOME =================
 
-  if(!ctx || reduced){
+function home(){
 
-    return done();
+  try {
 
-  }
+    sessionStorage.removeItem(KEY);
 
+  } catch {}
 
-  // GOLDEN SCRATCH FOIL
+  history.scrollRestoration = 'manual';
 
-  c.hidden = false;
+  window.scrollTo(0,0);
 
-
-  const g = ctx.createLinearGradient(
-
-    0,0,720,480
-
+  history.replaceState(
+    null,
+    '',
+    location.pathname + location.search
   );
 
+  location.reload();
+}
+
+// ================= 15 SECOND TIMER =================
+
+function countdown(){
+
+  $('download').disabled = true;
+
+  $('saved').hidden = true;
+
+  const left = Math.ceil(
+    (state.until - Date.now()) / 1000
+  );
+
+  if(left <= 0){
+    return home();
+  }
+
+  $('info').textContent =
+    'Returning to the home page in ' +
+    left +
+    's…';
+
+  timer = setTimeout(
+
+    countdown,
+
+    Math.min(
+      1000,
+      state.until - Date.now()
+    )
+
+  );
+}
+
+function finished(){
+
+  if(state.until) return;
+
+  state.until = Date.now() + 15000;
+
+  remember();
+
+  countdown();
+}
+
+$('saved').onclick = finished;
+
+// ================= DOWNLOAD PNG =================
+
+$('download').onclick = async () => {
+
+  const button = $('download');
+
+  const info = $('info');
+
+  if(button.disabled) return;
+
+  button.disabled = true;
+
+  const filename =
+    'SIVMOR-' +
+    state.coupon.code +
+    '.png';
+
+  const png = () =>
+
+    new Promise((resolve,reject) => {
+
+      $('ticket').toBlob(
+
+        blob =>
+          blob
+            ? resolve(blob)
+            : reject(Error()),
+
+        'image/png'
+
+      );
+
+    });
+
+  try {
+
+    // Supported desktop browsers
+
+    if(
+      typeof window.showSaveFilePicker === 'function'
+    ){
+
+      const handle =
+        await window.showSaveFilePicker({
+
+          suggestedName: filename,
+
+          types: [
+
+            {
+              description:'PNG image',
+
+              accept:{
+                'image/png':['.png']
+              }
+            }
+
+          ]
+
+        });
+
+      const blob = await png();
+
+      const file = await handle.createWritable();
+
+      await file.write(blob);
+
+      await file.close();
+
+      // Start timer only after successful save
+
+      finished();
+
+    } else {
+
+      // Mobile and other browsers
+
+      const link = document.createElement('a');
+
+      link.href = $('ticket')
+        .toDataURL('image/png');
+
+      link.download = filename;
+
+      document.body.append(link);
+
+      link.click();
+
+      link.remove();
+
+      $('saved').hidden = false;
+
+      info.textContent =
+        'Once the PNG is saved, tap “I’ve saved my coupon”.';
+    }
+
+  } catch(error){
+
+    info.textContent =
+      error.name === 'AbortError'
+
+      ? 'Save cancelled. Your coupon is still here.'
+
+      : 'Could not save. Please try again.';
+
+  } finally {
+
+    if(!state.until){
+
+      button.disabled = false;
+    }
+  }
+};
+
+// ================= RESTORE PAGE =================
+
+if(state.coupon){
+
+  reveal(state.coupon, false);
+
+} else {
+
+  const draft = state.draft || [];
 
   [
+    'customer',
+    'mobile',
+    'city'
+  ].forEach((id,i) => {
 
-    '#e69415',
-
-    '#fff3b7',
-
-    '#ffc235',
-
-    '#ffeeb0',
-
-    '#d99722'
-
-  ].forEach((v,i)=>{
-
-    g.addColorStop(i/4,v);
+    $(id).value = draft[i] || '';
 
   });
 
-
-  ctx.fillStyle = g;
-
-  ctx.fillRect(0,0,720,480);
-
-  ctx.fillStyle = '#0a2454';
-
-  ctx.font = 'bold 45px system-ui';
-
-  ctx.textAlign = 'center';
-
-  ctx.fillText('✦ SIVMOR ✦',360,255);
-
-
-  ctx.globalCompositeOperation =
-    'destination-out';
-
-  ctx.lineWidth = 120;
-
-  ctx.lineCap = 'round';
-
-
-  // TOUCH SCRATCH
-
-  c.onpointermove = e=>{
-
-    if(!e.buttons) return;
-
-
-    const r = c.getBoundingClientRect();
-
-
-    ctx.beginPath();
-
-
-    ctx.arc(
-
-      (e.clientX-r.left)*720/r.width,
-
-      (e.clientY-r.top)*480/r.height,
-
-      60,
-
-      0,
-
-      Math.PI*2
-
-    );
-
-
-    ctx.fill();
-
-  };
-
-
-  // AUTOMATIC SCRATCH
-
-  let x = -20;
-
-  let y = 0;
-
-
-  const start = performance.now();
-
-
-  function scratch(now){
-
-    const t = Math.max(
-
-      0,
-
-      (now-start)/850
-
-    );
-
-
-    if(t>=1){
-
-      return done();
-
-    }
-
-
-    ctx.beginPath();
-
-    ctx.moveTo(x,y);
-
-
-    x = 360 -
-
-      390*Math.cos(t*10*Math.PI);
-
-
-    y = 510*t;
-
-
-    ctx.lineTo(x,y);
-
-    ctx.stroke();
-
-
-    requestAnimationFrame(scratch);
-
-  }
-
-
-  requestAnimationFrame(scratch);
-
+  schedule();
 }
-
-
-// ========================================
-// INITIAL PAGE LOAD
-// ========================================
-
-if(
-
-  draft.mobile ||
-
-  draft.name ||
-
-  draft.city
-
-){
-
-  nameBox.value = draft.name || '';
-
-  phone.value = draft.mobile || '';
-
-  city.value = draft.city || '';
-
-  jump();
-
-}
-
-check();
 
 </script>
 
 </body>
+
 </html>
