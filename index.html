@@ -1,16 +1,16 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 
 <head>
 
-<meta charset="utf-8">
+<meta charset="UTF-8">
 
 <meta name="viewport"
 content="width=device-width,initial-scale=1">
 
 <meta name="theme-color" content="#071b43">
 
-<title>SIVMOR | Advance Cashback 2027</title>
+<title>SIVMOR GADGETS | Advance Cashback 2027</title>
 
 <link rel="preconnect"
 href="https://cdn.jsdelivr.net"
@@ -32,6 +32,7 @@ body{
   font:15px/1.45 system-ui,sans-serif;
 
   background:
+
     linear-gradient(
       173deg,
       transparent 58%,
@@ -39,6 +40,7 @@ body{
       #c38319 58.6%,
       transparent 59%
     ),
+
     radial-gradient(
       ellipse at 65% 18%,
       #2375c2,
@@ -47,11 +49,19 @@ body{
     ) fixed;
 }
 
+body.waiting{
+  overflow:hidden;
+}
+
 main{
   display:grid;
   grid-template-columns:56% 44%;
   min-height:100svh;
 }
+
+/* =================================
+   POSTER
+================================= */
 
 #art{
   position:relative;
@@ -73,6 +83,10 @@ main{
   pointer-events:none;
 }
 
+/* =================================
+   RIGHT SIDE PANEL
+================================= */
+
 aside{
   align-self:start;
   position:sticky;
@@ -90,6 +104,9 @@ aside{
   min-width:0;
   margin:auto;
   padding:clamp(20px,2.3vw,34px);
+
+  container-type:inline-size;
+
   border-radius:25px;
 
   background:linear-gradient(
@@ -116,34 +133,51 @@ nav{
 }
 
 header{
+  gap:10px;
   padding-bottom:15px;
   border-bottom:1px solid #cfdeea;
 }
 
 header b{
-  font-size:clamp(21px,2vw,26px);
+  font-size:20px;
+  font-size:clamp(15px,5cqi,23px);
   font-weight:950;
-  letter-spacing:-1px;
+  letter-spacing:-.8px;
   color:#092f65;
+  white-space:nowrap;
 }
 
 header small{
-  font-size:clamp(9px,1vw,11px);
+  font-size:10px;
+  font-size:clamp(8px,2.4cqi,11px);
   font-weight:900;
   color:#865601;
-  letter-spacing:.55px;
+  letter-spacing:.3px;
+  text-align:right;
+  line-height:1.4;
 }
 
 h1{
   margin:19px 0;
-  font:italic 950 clamp(28px,3vw,41px)/1.08 system-ui;
+  font-size:clamp(26px,3vw,39px);
+  font-weight:950;
+  font-style:italic;
+  line-height:1.1;
   letter-spacing:-1.4px;
 }
 
 h1 span{
   display:block;
   color:#105db0;
+  font-size:26px;
+  font-size:clamp(18px,6.75cqi,32px);
+  letter-spacing:-.9px;
+  margin-top:4px;
 }
+
+/* =================================
+   FORM
+================================= */
 
 fieldset{
   border:0;
@@ -169,6 +203,7 @@ label{
   background:white;
   color:#155795;
   padding:0 13px;
+  transition:.2s;
 }
 
 .field:focus-within{
@@ -212,7 +247,7 @@ button:enabled:hover,
 .ig:hover,
 .pick:hover{
   filter:brightness(1.07);
-  transform:translateY(-1px);
+  transform:translateY(-2px);
 }
 
 button:focus-visible,
@@ -227,13 +262,16 @@ button:disabled{
   cursor:not-allowed;
 }
 
-/* INSTAGRAM */
+/* =================================
+   INSTAGRAM
+================================= */
 
 .proof{
   margin-top:17px;
   padding:14px;
   border-radius:17px;
   border:1px solid #dfd9f4;
+
   background:linear-gradient(
     120deg,
     #fff7fa,
@@ -315,7 +353,9 @@ button:disabled{
   color:#067152;
 }
 
-/* BUTTONS */
+/* =================================
+   GOLD BUTTONS
+================================= */
 
 .gold,
 nav a{
@@ -345,7 +385,9 @@ nav a{
   padding:8px 18px;
 }
 
-/* COUPON */
+/* =================================
+   COUPON
+================================= */
 
 .stub{
   position:relative;
@@ -366,11 +408,17 @@ canvas{
 
 #info{
   font-size:14px;
-  color:#475974;
-  margin:14px 0 0;
+  color:#af1637;
+  margin:12px 0 0;
 }
 
-/* ANIMATION */
+#info:empty{
+  display:none;
+}
+
+/* =================================
+   COUPON REVEAL ANIMATION
+================================= */
 
 .animated .stub{
   animation:pop .65s ease-out both;
@@ -420,7 +468,171 @@ canvas{
   }
 }
 
-/* MOBILE */
+/* =================================
+   PREMIUM GIFT LOADING ANIMATION
+================================= */
+
+#loading{
+  position:fixed;
+  inset:0;
+  z-index:9999;
+  display:grid;
+  place-items:center;
+  text-align:center;
+  color:white;
+
+  background:radial-gradient(
+    ellipse at center,
+    #123e80f7,
+    #030c23fa
+  );
+
+  backdrop-filter:blur(12px);
+
+  animation:loaderFade .3s ease-out both;
+}
+
+#loading b{
+  font-size:clamp(20px,5vw,27px);
+  font-weight:950;
+  letter-spacing:1px;
+}
+
+#loading svg{
+  display:block;
+  margin:16px auto;
+  width:min(65vw,37dvh,260px);
+  height:auto;
+
+  filter:drop-shadow(
+    0 0 19px #247fff80
+  );
+}
+
+#loading strong{
+  display:block;
+  font-size:18px;
+  font-weight:700;
+  color:#fff1c4;
+}
+
+.orbit{
+  transform-origin:120px 120px;
+  animation:spin 2.1s linear infinite;
+}
+
+.gift{
+  animation:float 1.65s ease-in-out infinite;
+}
+
+.lid{
+  transform-origin:120px 110px;
+  animation:lift 1.65s ease-in-out infinite;
+}
+
+.twinkle{
+  animation:twinkle 1.1s ease-in-out
+  infinite alternate;
+}
+
+.track{
+  width:185px;
+  height:4px;
+  background:#ffffff25;
+  overflow:hidden;
+  border-radius:8px;
+  margin:20px auto 0;
+}
+
+.track:before{
+  display:block;
+  content:"";
+  height:100%;
+  width:48%;
+
+  background:linear-gradient(
+    90deg,
+    #ffa822,
+    #fff4b7,
+    #ffbc28
+  );
+
+  border-radius:8px;
+
+  animation:sweep 1.15s ease-in-out
+  infinite alternate;
+}
+
+@keyframes loaderFade{
+
+  from{opacity:0}
+
+  to{opacity:1}
+
+}
+
+@keyframes spin{
+
+  to{
+    transform:rotate(360deg);
+  }
+
+}
+
+@keyframes float{
+
+  50%{
+    transform:translateY(-7px);
+  }
+
+}
+
+@keyframes lift{
+
+  0%,30%,85%,100%{
+    transform:none;
+  }
+
+  54%{
+    transform:
+      translateY(-16px)
+      rotate(-7deg);
+  }
+
+  69%{
+    transform:
+      translateY(-8px)
+      rotate(4deg);
+  }
+}
+
+@keyframes twinkle{
+
+  from{
+    opacity:.2;
+  }
+
+  to{
+    opacity:1;
+  }
+
+}
+
+@keyframes sweep{
+
+  from{
+    transform:translateX(-15%);
+  }
+
+  to{
+    transform:translateX(125%);
+  }
+
+}
+
+/* =================================
+   MOBILE RESPONSIVE
+================================= */
 
 @media(max-width:820px){
 
@@ -432,7 +644,9 @@ canvas{
     display:flex;
     padding:9px 16px;
     color:white;
+    font-size:16px;
     font-weight:900;
+    gap:8px;
   }
 
   nav a{
@@ -454,7 +668,7 @@ canvas{
   }
 
   h1{
-    font-size:clamp(27px,7.5vw,36px);
+    font-size:clamp(26px,7.5vw,36px);
   }
 
   .won #art,
@@ -469,15 +683,33 @@ canvas{
 
 @media(max-width:370px){
 
-  aside{padding:9px}
+  aside{
+    padding:9px;
+  }
 
-  #panel{padding:14px}
+  #panel{
+    padding:14px;
+  }
 
-  .proof{padding:10px}
+  .proof{
+    padding:10px;
+  }
 
-  .ig{padding:8px}
+  .ig{
+    padding:8px;
+  }
 
-  .ig span{font-size:14px}
+  .ig span{
+    font-size:14px;
+  }
+
+  nav{
+    font-size:14px;
+  }
+
+  nav a{
+    padding:0 10px;
+  }
 }
 
 @media(prefers-reduced-motion:reduce){
@@ -498,9 +730,11 @@ canvas{
 
 <body>
 
+<div id="app">
+
 <nav>
 
-  SIVMOR
+  SIVMOR GADGETS
 
   <a href="#panel">
     Fill details ↓
@@ -510,7 +744,9 @@ canvas{
 
 <main>
 
-<!-- POSTER -->
+<!-- =================================
+     POSTER
+================================= -->
 
 <div id="art">
 
@@ -518,60 +754,161 @@ canvas{
     src="./Sivmor%20cashback.webp.jpeg"
     width="900"
     height="1600"
-    alt="SIVMOR Advance Cashback 2027"
+    alt="SIVMOR GADGETS Advance Cashback 2027"
     draggable="false"
     fetchpriority="high"
   >
 
-  <svg viewBox="0 0 900 1600" aria-hidden="true">
+  <svg
+    viewBox="0 0 900 1600"
+    xmlns="http://www.w3.org/2000/svg"
+    aria-hidden="true"
+  >
+
+    <defs>
+
+      <linearGradient id="foil">
+
+        <stop stop-color="#c68b26"/>
+
+        <stop offset=".3" stop-color="#fff4ad"/>
+
+        <stop offset=".65" stop-color="#ffd65b"/>
+
+        <stop offset="1" stop-color="#ce8921"/>
+
+      </linearGradient>
+
+      <linearGradient id="frost" x2="0" y2="1">
+
+        <stop stop-color="#adcbef"/>
+
+        <stop offset=".6" stop-color="#d5e4fc"/>
+
+        <stop offset="1" stop-color="#b7cae9"/>
+
+      </linearGradient>
+
+    </defs>
 
     <g
-      transform="translate(652 650) rotate(-5.25)"
       font-family="Arial,sans-serif"
       font-weight="900"
       text-anchor="middle"
     >
 
+      <!-- STORE SIGN -->
+
+      <text
+        transform="translate(342 255) skewY(-12.5)"
+        fill="#fff"
+        font-size="29"
+        letter-spacing="19"
+      >GADGETS</text>
+
+      <!-- MOBILE SCREEN -->
+
+      <text
+        transform="translate(388 595) rotate(-4)"
+        fill="#fff"
+        font-size="9"
+        letter-spacing="1.1"
+      >GADGETS</text>
+
+      <!-- HIDE CASHBACK VALUE -->
+
+      <g transform="translate(652 650) rotate(-5.25)">
+
+        <rect
+          x="-182"
+          y="-101"
+          width="364"
+          height="202"
+          rx="17"
+          fill="#fff8e5"
+          stroke="#ffc954"
+          stroke-width="5"
+        />
+
+        <rect
+          x="-169"
+          y="-88"
+          width="338"
+          height="176"
+          rx="12"
+          fill="none"
+          stroke="#173667"
+          stroke-width="2"
+          stroke-dasharray="9 5"
+        />
+
+        <text
+          y="-41"
+          font-size="28"
+          fill="#092855"
+        >YOUR</text>
+
+        <text
+          y="15"
+          font-size="55"
+          fill="#c40013"
+        >SURPRISE</text>
+
+        <text
+          y="60"
+          font-size="30"
+          fill="#092855"
+        >CASHBACK</text>
+
+      </g>
+
+      <!-- INSTAGRAM POSTER TEXT -->
+
       <rect
-        x="-182"
-        y="-101"
-        width="364"
-        height="202"
-        rx="17"
-        fill="#fff8e5"
-        stroke="#ffc954"
-        stroke-width="5"
+        x="720"
+        y="1000"
+        width="177"
+        height="81"
+        rx="11"
+        fill="url(#frost)"
       />
 
-      <rect
-        x="-169"
-        y="-88"
-        width="338"
-        height="176"
-        rx="12"
-        fill="none"
-        stroke="#173667"
-        stroke-width="2"
-        stroke-dasharray="9 5"
+      <g fill="#071e48">
+
+        <text x="808" y="1021" font-size="21">
+          Follow
+        </text>
+
+        <text x="808" y="1046" font-size="17">
+          SIVMOR GADGETS
+        </text>
+
+        <text x="808" y="1071" font-size="20">
+          on Instagram
+        </text>
+
+      </g>
+
+      <!-- GOLD RIBBON -->
+
+      <path
+        d="M459 1111Q550 1098 690 1106T825 1104L807 1145L824 1183Q729 1196 596 1186T449 1186L469 1145Z"
+        fill="url(#foil)"
+        stroke="#ffe192"
+        stroke-width="3"
       />
 
-      <text
-        y="-41"
-        font-size="28"
-        fill="#092855"
-      >YOUR</text>
+      <g fill="#321500" font-style="italic">
 
-      <text
-        y="15"
-        font-size="55"
-        fill="#c40013"
-      >SURPRISE</text>
+        <text x="638" y="1139" font-size="27">
+          REDEEM AT ANY
+        </text>
 
-      <text
-        y="60"
-        font-size="30"
-        fill="#092855"
-      >CASHBACK</text>
+        <text x="638" y="1171" font-size="24">
+          SIVMOR GADGETS STORE
+        </text>
+
+      </g>
 
     </g>
 
@@ -579,7 +916,9 @@ canvas{
 
 </div>
 
-<!-- FORM -->
+<!-- =================================
+     CUSTOMER FORM
+================================= -->
 
 <aside>
 
@@ -587,7 +926,7 @@ canvas{
 
 <header>
 
-  <b>SIVMOR</b>
+  <b>SIVMOR GADGETS</b>
 
   <small>
     ADVANCE CASHBACK · 2027
@@ -601,14 +940,16 @@ canvas{
 
   Redeem at any
 
-  <span>SIVMOR store.</span>
+  <span>SIVMOR GADGETS store.</span>
 
 </h1>
 
 <fieldset id="fields">
 
 <label for="customer">
+
   Customer name
+
 </label>
 
 <div class="field">
@@ -640,7 +981,9 @@ canvas{
 </div>
 
 <label for="mobile">
+
   Mobile number
+
 </label>
 
 <div class="field">
@@ -665,7 +1008,9 @@ canvas{
 ></div>
 
 <label for="city">
+
   City
+
 </label>
 
 <div class="field">
@@ -741,9 +1086,7 @@ canvas{
 
     <span>
 
-      <small>
-        Follow on Instagram
-      </small>
+      <small>Follow on Instagram</small>
 
       @sivmorgadgets
 
@@ -780,7 +1123,9 @@ canvas{
     </svg>
 
     <span id="pick">
+
       Upload screenshot
+
     </span>
 
     <input
@@ -832,7 +1177,9 @@ canvas{
 
 </form>
 
-<!-- RESULT -->
+<!-- =================================
+     COUPON RESULT
+================================= -->
 
 <div id="result" hidden>
 
@@ -877,12 +1224,7 @@ canvas{
 
   </button>
 
-  <p id="info" role="status">
-
-    Show this coupon and your registered mobile
-    number at the billing counter.
-
-  </p>
+  <p id="info" role="status"></p>
 
 </div>
 
@@ -892,11 +1234,191 @@ canvas{
 
 </main>
 
+</div>
+
+<!-- =================================
+     PREMIUM LOADING SCREEN
+================================= -->
+
+<div
+  id="loading"
+  hidden
+  role="status"
+  aria-live="polite"
+>
+
+  <div>
+
+    <b>SIVMOR GADGETS</b>
+
+    <svg
+      viewBox="0 0 240 240"
+      width="240"
+      height="240"
+      xmlns="http://www.w3.org/2000/svg"
+      aria-hidden="true"
+    >
+
+      <defs>
+
+        <linearGradient id="gold">
+
+          <stop stop-color="#e79b17"/>
+
+          <stop offset=".42" stop-color="#fff4be"/>
+
+          <stop offset=".75" stop-color="#ffd064"/>
+
+          <stop offset="1" stop-color="#f59c1a"/>
+
+        </linearGradient>
+
+        <linearGradient id="blue" x2="1" y2="1">
+
+          <stop stop-color="#368bff"/>
+
+          <stop offset=".55" stop-color="#1351c7"/>
+
+          <stop offset="1" stop-color="#052365"/>
+
+        </linearGradient>
+
+        <path
+          id="star"
+          d="M0-12Q1-1 10 0Q1 1 0 12Q-1 1-10 0Q-1-1 0-12"
+          fill="#ffdc79"
+        />
+
+      </defs>
+
+      <circle
+        cx="120"
+        cy="120"
+        r="99"
+        stroke="#aacfff"
+        stroke-opacity=".24"
+        fill="none"
+      />
+
+      <!-- ROTATING GOLDEN RING -->
+
+      <g class="orbit">
+
+        <circle
+          cx="120"
+          cy="120"
+          r="99"
+          stroke="url(#gold)"
+          stroke-width="3"
+          fill="none"
+          stroke-dasharray="77 234"
+          stroke-linecap="round"
+        />
+
+        <circle
+          cx="219"
+          cy="120"
+          r="5"
+          fill="#fff2ba"
+        />
+
+        <circle
+          cx="21"
+          cy="120"
+          r="5"
+          fill="#fff2ba"
+        />
+
+      </g>
+
+      <!-- SPARKLING STARS -->
+
+      <g class="twinkle">
+
+        <use href="#star" x="58" y="83"/>
+
+        <use href="#star" x="182" y="63"/>
+
+        <use href="#star" x="188" y="161"/>
+
+        <use href="#star" x="53" y="175"/>
+
+      </g>
+
+      <!-- ANIMATED GIFT BOX -->
+
+      <g class="gift">
+
+        <rect
+          x="73"
+          y="116"
+          width="94"
+          height="60"
+          rx="8"
+          fill="url(#blue)"
+          stroke="#6caaff"
+          stroke-width="1.5"
+        />
+
+        <rect
+          x="110"
+          y="116"
+          width="20"
+          height="60"
+          fill="url(#gold)"
+        />
+
+        <g class="lid">
+
+          <path
+            d="M120 102C76 104 80 65 100 77Q113 84 120 102C164 104 160 65 140 77Q127 84 120 102Z"
+            fill="none"
+            stroke="url(#gold)"
+            stroke-width="8"
+          />
+
+          <rect
+            x="64"
+            y="98"
+            width="112"
+            height="24"
+            rx="6"
+            fill="url(#gold)"
+          />
+
+          <rect
+            x="110"
+            y="98"
+            width="20"
+            height="24"
+            fill="#fff0b7"
+          />
+
+        </g>
+
+      </g>
+
+    </svg>
+
+    <strong>
+
+      Preparing your coupon…
+
+    </strong>
+
+    <div class="track"></div>
+
+  </div>
+
+</div>
+
 <script>
 
 // =============================================
 // CONFIGURATION
 // =============================================
+
+const BRAND = 'SIVMOR GADGETS';
 
 const API =
 'https://script.google.com/macros/s/AKfycbwy4001gSWTkgdg9Tf_bor4jb7G6290udiGPNEEAKaZhNtY0OU2yQOXq7GWZukY7rYaZw/exec';
@@ -921,6 +1443,8 @@ let busy = false;
 
 let timer;
 
+let homeTimer;
+
 let lastFile;
 
 let prepared;
@@ -934,6 +1458,10 @@ try{
 }catch{}
 
 state.id ||= crypto.randomUUID();
+
+// =============================================
+// SESSION
+// =============================================
 
 function save(){
 
@@ -1038,7 +1566,35 @@ function refresh(){
 }
 
 // =============================================
-// API
+// LOADING ANIMATION CONTROL
+// =============================================
+
+function loading(on){
+
+  busy = on;
+
+  $('loading').hidden = !on;
+
+  $('app').inert = on;
+
+  $('fields').disabled = on;
+
+  form.setAttribute(
+    'aria-busy',
+    String(on)
+  );
+
+  document.body.classList.toggle(
+    'waiting',
+    on
+  );
+
+  refresh();
+
+}
+
+// =============================================
+// GOOGLE API
 // =============================================
 
 async function api(action,mobile,extra = {}){
@@ -1100,7 +1656,7 @@ async function api(action,mobile,extra = {}){
 }
 
 // =============================================
-// BACKGROUND OCR ENGINE
+// OCR PRELOAD
 // =============================================
 
 const reader = new Promise(resolve => {
@@ -1151,7 +1707,7 @@ const reader = new Promise(resolve => {
 });
 
 // =============================================
-// FAST SCREENSHOT VERIFICATION
+// QUICK SCREENSHOT VERIFICATION
 // =============================================
 
 let queue = Promise.resolve();
@@ -1220,7 +1776,7 @@ function quick(item,canvas){
 }
 
 // =============================================
-// SILENT IMAGE COMPRESSION
+// SILENT COMPRESSION
 // =============================================
 
 async function prepare(file){
@@ -1329,10 +1885,7 @@ async function prepare(file){
 
       const data = render(size,false)
 
-        .toDataURL(
-          'image/jpeg',
-          quality
-        )
+        .toDataURL('image/jpeg',quality)
 
         .split(',')[1];
 
@@ -1393,7 +1946,7 @@ function fail(status){
       'Select a JPG, PNG or WebP screenshot under 20 MB.',
 
     update:
-      'Please contact SIVMOR. The website needs an update.',
+      'Please contact SIVMOR GADGETS. The website needs an update.',
 
     error:
       'Could not complete the check. Please retry.'
@@ -1445,7 +1998,7 @@ function fail(status){
 }
 
 // =============================================
-// AUTOMATIC CHECK
+// AUTOMATIC VERIFICATION
 // =============================================
 
 function schedule(){
@@ -1533,8 +2086,11 @@ function schedule(){
     free = '';
 
     note(
+
       'numberNote',
+
       'Checking mobile number…'
+
     );
 
   }
@@ -1542,8 +2098,11 @@ function schedule(){
   if(file){
 
     note(
+
       'message',
+
       'Checking screenshot…'
+
     );
 
     prepared.then(img => {
@@ -1687,26 +2246,24 @@ upload.onchange = schedule;
 $('retry').onclick = schedule;
 
 // =============================================
-// CLAIM COUPON
+// UNLOCK COUPON WITH ANIMATION
 // =============================================
 
 form.onsubmit = async event => {
 
   event.preventDefault();
 
+  if(busy || state.coupon) return;
+
   refresh();
 
-  if(send.disabled || state.coupon) return;
+  if(send.disabled) return;
 
   const item = job;
 
-  busy = true;
+  // Start gift animation immediately
 
-  $('fields').disabled = true;
-
-  send.disabled = true;
-
-  send.textContent = 'Please wait…';
+  loading(true);
 
   let result;
 
@@ -1742,15 +2299,33 @@ form.onsubmit = async event => {
 
     );
 
+    // Recover an issued coupon after a network error
+
+    if(result.status === 'error'){
+
+      result = await api(
+
+        'check',
+
+        item.mobile
+
+      );
+
+    }
+
+  }catch{
+
+    result = {
+
+      status:'error'
+
+    };
+
   }finally{
 
-    busy = false;
+    // Stop the animation on success or failure
 
-    $('fields').disabled = false;
-
-    send.textContent = 'Unlock coupon →';
-
-    refresh();
+    loading(false);
 
   }
 
@@ -1760,25 +2335,21 @@ form.onsubmit = async event => {
 
   }
 
-  if(result.status === 'error'){
-
-    free = '';
-
-  }
-
-  if(
-
-    result.status === 'recheck' ||
-
-    result.status === 'error'
-
-  ){
+  if(result.status === 'recheck'){
 
     return schedule();
 
   }
 
-  fail(result.status);
+  fail(
+
+    result.status === 'free'
+
+      ? 'error'
+
+      : result.status
+
+  );
 
 };
 
@@ -1788,15 +2359,13 @@ form.onsubmit = async event => {
 
 function draw(canvas,result){
 
-  const ctx = canvas.getContext('2d');
-
-  const design = Number(result.design) || 1;
-
-  // High resolution PNG
-
   canvas.width = 2400;
 
   canvas.height = 1520;
+
+  const ctx = canvas.getContext('2d');
+
+  const design = Number(result.design) || 1;
 
   ctx.scale(2,2);
 
@@ -1830,8 +2399,6 @@ function draw(canvas,result){
 
     : '#fffdf6';
 
-  // Gradient helper
-
   function grad(x,y,a,b,...colors){
 
     const paint = ctx.createLinearGradient(
@@ -1854,8 +2421,6 @@ function draw(canvas,result){
 
   }
 
-  // Rectangle helper
-
   function rect(x,y,w,h,color){
 
     ctx.fillStyle = color;
@@ -1864,11 +2429,7 @@ function draw(canvas,result){
 
   }
 
-  // Line helper
-
-  function line(
-    x,y,a,b,color,width = 2
-  ){
+  function line(x,y,a,b,color,width = 2){
 
     ctx.beginPath();
 
@@ -1883,8 +2444,6 @@ function draw(canvas,result){
     ctx.stroke();
 
   }
-
-  // Oval helper
 
   function oval(
     x,y,a,b,color,width = 2,angle = 0
@@ -1909,8 +2468,6 @@ function draw(canvas,result){
     ctx.stroke();
 
   }
-
-  // Text helper
 
   function txt(
 
@@ -1950,8 +2507,6 @@ function draw(canvas,result){
 
   }
 
-  // Star helper
-
   function star(x,y,r,color){
 
     ctx.fillStyle = color;
@@ -1985,7 +2540,7 @@ function draw(canvas,result){
   }
 
   // ===========================================
-  // DESIGN 1 - ROYAL BLUE AND GOLD
+  // DESIGN 1 - ROYAL BLUE & GOLD
   // ===========================================
 
   if(design === 1){
@@ -2014,9 +2569,7 @@ function draw(canvas,result){
 
       oval(
 
-        -165,
-
-        350,
+        -165,350,
 
         325 + i * 5,
 
@@ -2032,9 +2585,7 @@ function draw(canvas,result){
 
       oval(
 
-        1365,
-
-        350,
+        1365,350,
 
         325 + i * 5,
 
@@ -2085,7 +2636,7 @@ function draw(canvas,result){
   }
 
   // ===========================================
-  // DESIGN 2 - EMERALD AND IVORY
+  // DESIGN 2 - EMERALD & IVORY
   // ===========================================
 
   else if(design === 2){
@@ -2128,10 +2679,6 @@ function draw(canvas,result){
 
       );
 
-    }
-
-    for(let i = 0; i < 28; i++){
-
       oval(
 
         40,
@@ -2152,30 +2699,23 @@ function draw(canvas,result){
 
     }
 
-    for(const [x,y] of [
-
-      [177,332],
-
-      [1023,332]
-
-    ]){
+    for(const x of [177,1023]){
 
       oval(
-        x,y,55,55,
-        '#ad8129',
-        2
+        x,332,55,55,
+        '#ad8129',2
       );
 
-      star(x,y,38,'#ad8129');
+      star(x,332,38,'#ad8129');
 
-      star(x,y,17,'#fffcf4');
+      star(x,332,17,'#fffcf4');
 
     }
 
   }
 
   // ===========================================
-  // DESIGN 3 - BLACK AND GOLD
+  // DESIGN 3 - BLACK & GOLD
   // ===========================================
 
   else{
@@ -2274,7 +2814,7 @@ function draw(canvas,result){
   }
 
   // ===========================================
-  // COMMON COUPON HEADER AND FOOTER
+  // HEADER AND FOOTER
   // ===========================================
 
   rect(0,0,1200,119,dark);
@@ -2301,23 +2841,25 @@ function draw(canvas,result){
 
   rect(0,750,1200,10,gold);
 
-  // BRAND
+  // BRAND NAME
 
   txt(
 
-    'SIVMOR',
+    BRAND,
 
-    48,
+    44,
 
-    79,
+    77,
 
-    53,
+    46,
 
     '#ffffff',
 
     'left',
 
-    900
+    900,
+
+    536
 
   );
 
@@ -2327,25 +2869,23 @@ function draw(canvas,result){
 
     'Expires on ' + result.expires,
 
-    1152,
+    1156,
 
     76,
 
-    39,
+    37,
 
     accent,
 
     'right',
 
-    700
+    700,
+
+    520
 
   );
 
-  const x = design === 3
-
-    ? 60
-
-    : 600;
+  const x = design === 3 ? 60 : 600;
 
   const align = design === 3
 
@@ -2375,7 +2915,7 @@ function draw(canvas,result){
 
   );
 
-  // REWARD AMOUNT
+  // AMOUNT
 
   const amountColor = design === 2
 
@@ -2413,25 +2953,25 @@ function draw(canvas,result){
 
   );
 
-  // REDEEM TEXT
+  // STORE TEXT
 
   txt(
 
-    'Redeem at any SIVMOR store.',
+    'Redeem at any ' + BRAND + ' store.',
 
     x,
 
     design === 1 ? 504 : 490,
 
-    38,
+    36,
 
     ink,
 
     align,
 
-    600,
+    700,
 
-    686
+    design === 3 ? 700 : 970
 
   );
 
@@ -2440,13 +2980,18 @@ function draw(canvas,result){
   ctx.setLineDash([14,10]);
 
   line(
+
     0,550,1200,550,
-    accent,2.5
+
+    accent,
+
+    2.5
+
   );
 
   ctx.setLineDash([]);
 
-  // UNIQUE COUPON CODE
+  // UNIQUE CODE
 
   txt(
 
@@ -2489,7 +3034,7 @@ function draw(canvas,result){
 }
 
 // =============================================
-// COUPON REVEAL AND CELEBRATION
+// COUPON REVEAL
 // =============================================
 
 function reveal(result,animate = true){
@@ -2532,7 +3077,9 @@ function reveal(result,animate = true){
 
     'aria-label',
 
-    'SIVMOR ₹' +
+    BRAND +
+
+    ' ₹' +
 
     result.amount +
 
@@ -2548,12 +3095,18 @@ function reveal(result,animate = true){
 
   );
 
+  $('info').textContent = '';
+
   document.querySelector('aside')
     .scrollTop = 0;
 
   window.scrollTo(0,0);
 
-  if(state.until) return countdown();
+  if(state.until){
+
+    return returnHomeLater();
+
+  }
 
   $('download').focus({
 
@@ -2577,6 +3130,8 @@ function reveal(result,animate = true){
 
   const rect = $('ticket')
     .getBoundingClientRect();
+
+  // CONFETTI CELEBRATION
 
   for(let i = 0; i < 42; i++){
 
@@ -2616,6 +3171,8 @@ function reveal(result,animate = true){
 
     });
 
+    bit.animate;
+
     document.body.append(bit);
 
     bit.animate(
@@ -2623,10 +3180,13 @@ function reveal(result,animate = true){
       [
 
         {
+
           transform:'scale(.3)'
+
         },
 
         {
+
           transform:
 
             'translate(' +
@@ -2672,79 +3232,107 @@ function reveal(result,animate = true){
 }
 
 // =============================================
-// 15 SECOND RETURN TIMER
+// INVISIBLE 15 SECOND AUTO RETURN
 // =============================================
 
-function countdown(){
+function returnHomeLater(){
+
+  if(!state.until) return;
+
+  clearTimeout(homeTimer);
 
   $('download').disabled = true;
 
   $('saved').hidden = true;
 
-  const ms = state.until - Date.now();
+  $('info').textContent = '';
 
-  if(ms <= 0){
+  const remaining =
 
-    try{
+    state.until - Date.now();
 
-      sessionStorage.removeItem(KEY);
+  if(remaining > 0){
 
-    }catch{}
+    homeTimer = setTimeout(
 
-    history.scrollRestoration = 'manual';
+      returnHomeLater,
 
-    history.replaceState(
-
-      null,
-
-      '',
-
-      location.pathname + location.search
+      remaining
 
     );
-
-    window.scrollTo(0,0);
-
-    location.reload();
 
     return;
 
   }
 
-  $('info').textContent =
+  try{
 
-    'Returning to the home page in ' +
+    sessionStorage.removeItem(KEY);
 
-    Math.ceil(ms / 1000) +
+  }catch{}
 
-    's…';
+  history.scrollRestoration = 'manual';
 
-  timer = setTimeout(
+  history.replaceState(
 
-    countdown,
+    null,
 
-    Math.min(1000,ms)
+    '',
+
+    location.pathname + location.search
 
   );
+
+  window.scrollTo(0,0);
+
+  location.reload();
 
 }
 
 function finished(){
 
-  if(state.until) return;
+  if(
+
+    !state.coupon ||
+
+    state.until
+
+  ) return;
 
   state.until = Date.now() + 15000;
 
   save();
 
-  countdown();
+  returnHomeLater();
 
 }
+
+document.addEventListener(
+
+  'visibilitychange',
+
+  () => {
+
+    if(
+
+      !document.hidden &&
+
+      state.until
+
+    ){
+
+      returnHomeLater();
+
+    }
+
+  }
+
+);
 
 $('saved').onclick = finished;
 
 // =============================================
-// DOWNLOAD HIGH RESOLUTION PNG
+// DOWNLOAD COUPON PNG
 // =============================================
 
 $('download').onclick = async () => {
@@ -2759,9 +3347,11 @@ $('download').onclick = async () => {
 
   button.disabled = true;
 
+  info.textContent = '';
+
   const filename =
 
-    'SIVMOR-' +
+    'SIVMOR-GADGETS-' +
 
     state.coupon.code +
 
@@ -2777,6 +3367,7 @@ $('download').onclick = async () => {
     ){
 
       const handle =
+
         await window.showSaveFilePicker({
 
           suggestedName:filename,
@@ -2814,6 +3405,7 @@ $('download').onclick = async () => {
       if(!blob) throw Error();
 
       const stream =
+
         await handle.createWritable();
 
       await stream.write(blob);
@@ -2825,9 +3417,11 @@ $('download').onclick = async () => {
     }else{
 
       const link =
+
         document.createElement('a');
 
       link.href =
+
         canvas.toDataURL('image/png');
 
       link.download = filename;
@@ -2840,21 +3434,17 @@ $('download').onclick = async () => {
 
       $('saved').hidden = false;
 
-      info.textContent =
-
-        'After saving the PNG, tap “I’ve saved my coupon”.';
-
     }
 
   }catch(error){
 
-    info.textContent =
+    if(error.name !== 'AbortError'){
 
-      error.name === 'AbortError'
+      info.textContent =
 
-        ? 'Save cancelled. Your coupon is still here.'
+        'Could not save. Please try again.';
 
-        : 'Could not save. Please try again.';
+    }
 
   }finally{
 
@@ -2869,7 +3459,7 @@ $('download').onclick = async () => {
 };
 
 // =============================================
-// RESTORE SESSION
+// RESTORE CUSTOMER SESSION
 // =============================================
 
 if(state.coupon){
