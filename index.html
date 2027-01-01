@@ -7,6 +7,7 @@
 <title>SIVMOR GADGETS | Advance Cashback 2027</title>
 <script>
 const API = 'https://script.google.com/macros/s/AKfycbwy4001gSWTkgdg9Tf_bor4jb7G6290udiGPNEEAKaZhNtY0OU2yQOXq7GWZukY7rYaZw/exec';
+const TERMS_VERSION = 'sv27-terms-v2'; // Keep this value in sync with Code.gs.
 const COUPON_IMAGE = './coupon.png';  // Replace this PNG, keep the filename.
 const ANIMATION = './orbit.mp4';      // Older browser fallback for the full-screen Gadget Orbit.
 </script>
@@ -97,7 +98,7 @@ main{position:relative;isolation:isolate;min-height:100vh;min-height:100svh;disp
  .pick{padding:8px 12px}
  button{padding:11px;margin-top:11px}
 }
-@media(min-width:900px) and (max-height:630px){
+@media(min-width:900px) and (max-height:745px){
  body:not(.won) #details{position:static}
 }
 @media(max-width:899.99px) and (orientation:landscape), (max-height:500.99px) and (orientation:landscape){
@@ -203,6 +204,24 @@ body.working,html.working{overflow:hidden;overscroll-behavior:none}
   text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px;
 }
 #policyLink svg{width:15px;height:15px;flex:none}
+#acceptRow{
+  display:flex;align-items:center;justify-content:space-between;gap:6px;
+  margin:10px 0 0;padding:0 6px 0 11px;background:#f1f6ff;border:1px solid #ccdbf0;
+  border-radius:12px;color:#0b305e;
+}
+#acceptRow label{
+  display:flex;align-items:center;gap:10px;flex:1;min-width:0;margin:0;
+  min-height:46px;padding:6px 0;font-size:14px;line-height:1.4;font-weight:600;cursor:pointer
+}
+#acceptTerms{width:20px;height:20px;margin:0;padding:0;flex:none;accent-color:#0b57b6;cursor:pointer}
+#reviewTerms{
+  width:auto;flex:none;min-height:44px;margin:0;background:none;box-shadow:none;
+  color:#0b4d99;font-weight:700;font-size:14px;padding:7px 8px;
+  text-decoration:underline;text-underline-offset:3px
+}
+#acceptRow:has(:checked){background:#ecf5ff;border-color:#94b8e4}
+#acceptRow,#unlock{scroll-margin-bottom:calc(14px + env(safe-area-inset-bottom,0px))}
+#acceptRow + #unlock{margin-top:10px}
 body.won #policyLink{color:#ffe193;margin-bottom:-5px}
 body.won #policyLink:focus-visible{outline-color:#ffdf89}
 #artwork{position:relative}
@@ -229,22 +248,16 @@ html.termsOpen,html.termsOpen body{overflow:hidden;overscroll-behavior:none}
 #termsClose:hover{background:#ffffff32}
 #termsBody{overflow-y:auto;overscroll-behavior:contain;min-height:0;padding:0 clamp(14px,4vw,26px) 22px;scrollbar-color:#86a6cf transparent}
 #termsBody:focus-visible{outline:2px solid #4874bd;outline-offset:-2px}
-#termsBody ol{list-style:none;padding:0;margin:0;counter-reset:clause}
-#termsBody li{counter-increment:clause;padding:18px 0;border-bottom:1px solid #dce6f2}
-#termsBody h3{display:flex;align-items:center;gap:10px;color:#0a3175;font-size:16px;line-height:1.35;margin:0 0 8px}
-#termsBody h3:before{content:counter(clause,decimal-leading-zero);display:grid;place-items:center;font-size:12px;font-weight:850;width:29px;height:29px;flex:none;border-radius:50%;background:#e1eeff;color:#024798}
-#termsBody p{font-size:15px;line-height:1.58;margin:0;overflow-wrap:anywhere}
-#termsBody table{width:100%;border-spacing:0;background:#eaf3ff;border-radius:12px;overflow:hidden;margin-top:13px;font-size:14px;font-variant-numeric:tabular-nums}
-#termsBody th,#termsBody td{padding:9px 12px;text-align:left}
-#termsBody thead{background:#0b3a84;color:white}
-#termsBody tbody tr:nth-child(even){background:#f6f9ff}
-#termsBody tbody th{color:#053b8c}
-#termsBody tr>:last-child{text-align:right}
+#termsBody ol{padding:0 0 0 1.65em;margin:18px 0;font-size:15px;line-height:1.58}
+#termsBody li{margin:0 0 15px;overflow-wrap:anywhere}
+#termsBody li::marker,#termsBody h3{font-weight:650}
+#termsBody h3{font-size:inherit;line-height:1.4;margin:0 0 3px}
+#termsBody p{font:inherit;margin:0;color:inherit}
 #termsDone{margin:17px auto 0;max-width:280px}
 @media(max-width:430px){
   .termsHead{padding:13px 15px}
-  #termsBody table{font-size:13px}
-  #termsBody th,#termsBody td{padding:9px 6px}
+  #acceptRow label{font-size:13px;gap:8px}
+  #termsBody ol{padding-left:1.5em}
 }
 @media(orientation:landscape) and (max-height:500.99px){
   body.won #panel{width:min(100%,max(224px,calc(150vh - 220px)));width:min(100%,max(224px,calc(150dvh - 220px - 1.5 * (env(safe-area-inset-top,0px) + env(safe-area-inset-bottom,0px)))))}
@@ -286,7 +299,14 @@ html.termsOpen,html.termsOpen body{overflow:hidden;overscroll-behavior:none}
 <label class="pick"><span id="pickText">Choose screenshot</span><input type="file" id="file" accept="image/png,image/jpeg,image/webp" required></label>
 <span id="photoNote" class="note" role="status"></span>
 </div>
-<button id="unlock" disabled>Unlock Coupon →</button>
+<div id="acceptRow" hidden>
+  <label for="acceptTerms">
+    <input id="acceptTerms" type="checkbox" autocomplete="off" disabled required>
+    <span>I accept the Terms &amp; Conditions</span>
+  </label>
+  <button type="button" id="reviewTerms" aria-label="Read Terms &amp; Conditions" aria-haspopup="dialog" aria-controls="termsDialog">Read</button>
+</div>
+<button id="unlock" type="submit" hidden disabled>Unlock Coupon →</button>
 <span id="notice" class="note bad" role="alert"></span>
 </form>
 <div id="result" hidden tabindex="-1">
@@ -327,7 +347,7 @@ html.termsOpen,html.termsOpen body{overflow:hidden;overscroll-behavior:none}
         <p>Welcome to SiVMOR Gadgets, your trusted destination for the latest smartphones, tablets, and premium electronics across our retail stores. We are committed to delivering authentic products, competitive pricing, and a seamless shopping experience to all our customers.</p>
       </li>
       <li><h3>Eligibility &amp; Registration</h3>
-        <p>This exclusive cashback coupon is issued to participants who successfully register their details (name, mobile number, and city) through our official campaign form and submit a valid, genuine screenshot verifying that they follow the official SiVMOR Gadgets Instagram page (<strong>@sivmorgadgets</strong>).</p>
+        <p>This exclusive cashback coupon is issued to participants who successfully register their details (name, mobile number, and city) through our official campaign form and submit a valid, genuine screenshot verifying that they follow the official SiVMOR Gadgets Instagram page (@sivmorgadgets).</p>
       </li>
       <li><h3>Offline Redemption Only</h3>
         <p>Once generated upon form submission, the cashback coupon can only be redeemed offline by visiting any authorized SiVMOR Gadgets retail store in person.</p>
@@ -336,21 +356,10 @@ html.termsOpen,html.termsOpen body{overflow:hidden;overscroll-behavior:none}
         <p>At the billing counter, customers must present both the valid coupon code and the exact registered mobile number used while listing/submitting the coupon so that the store executive can verify the details prior to generating the final invoice.</p>
       </li>
       <li><h3>Minimum Purchase Value Criteria</h3>
-        <p>Each cashback coupon is applicable strictly on the purchase of any electronics item, mobile phone, or tablet meeting the minimum invoice value criteria.</p>
-        <table aria-label="Minimum invoice value by cashback coupon">
-          <thead><tr><th scope="col">Cashback coupon</th><th scope="col">Minimum invoice</th></tr></thead>
-          <tbody>
-            <tr><th scope="row">₹500</th><td>₹20,000 or above</td></tr>
-            <tr><th scope="row">₹1,000</th><td>₹30,000 or above</td></tr>
-            <tr><th scope="row">₹1,500</th><td>₹35,000 or above</td></tr>
-            <tr><th scope="row">₹2,000</th><td>₹40,000 or above</td></tr>
-            <tr><th scope="row">₹2,500</th><td>₹50,000 or above</td></tr>
-            <tr><th scope="row">₹3,000</th><td>₹60,000 or above</td></tr>
-          </tbody>
-        </table>
+        <p>Each cashback coupon is applicable strictly on the purchase of any electronics item, mobile phone, or tablet meeting the minimum invoice value criteria. The ₹500 cashback coupon is valid on purchases of ₹20,000 or above. The ₹1,000 cashback coupon is valid on purchases of ₹30,000 or above. The ₹1,500 cashback coupon is valid on purchases of ₹35,000 or above. The ₹2,000 cashback coupon is valid on purchases of ₹40,000 or above. The ₹2,500 cashback coupon is valid on purchases of ₹50,000 or above. The ₹3,000 cashback coupon is valid on purchases of ₹60,000 or above.</p>
       </li>
       <li><h3>Half-Amount Cashback Option</h3>
-        <p>A special half-amount cashback option is available for customers making smaller purchases. For example, if a customer wins a ₹3,000 coupon and chooses to make a purchase worth ₹3,000, they will be eligible to receive a <strong>₹1,500 (50%) cashback benefit</strong> on that transaction.</p>
+        <p>A special half-amount cashback option is available for customers making smaller purchases. For example, if a customer wins a ₹3,000 coupon and chooses to make a purchase worth ₹3,000, they will be eligible to receive a ₹1,500 (50%) cashback benefit on that transaction.</p>
       </li>
       <li><h3>Coupon Expiry &amp; Validity</h3>
         <p>The expiry date is clearly mentioned on each coupon. Once the mentioned expiry date has passed, the coupon will automatically become invalid and cannot be redeemed, extended, or replaced under any circumstances.</p>
@@ -358,8 +367,8 @@ html.termsOpen,html.termsOpen body{overflow:hidden;overscroll-behavior:none}
       <li><h3>Instagram Verification</h3>
         <p>Customers must ensure that the submitted Instagram follow screenshot is genuine, clear, and belongs to an active account. Our store team reserves the right to verify the live follow status along with the registered mobile number before applying the discount.</p>
       </li>
-      <li><h3>General Usage Rules</h3>
-        <p>Each coupon is non-transferable, cannot be exchanged for cash, and is limited to one redemption per customer per single invoice. It cannot be clubbed with any other ongoing promotional discount or voucher unless explicitly stated by store management.</p>
+      <li><h3>General Usage Rules &amp; Non-Clubbing of Offers</h3>
+        <p>Each coupon is non-transferable, cannot be exchanged for cash, and is limited to one redemption per customer per single invoice. Any other ongoing scheme or Free of Cost (FOC) item scheme running at the store will not be valid when you avail this cashback scheme, and it cannot be clubbed with any other promotional discount or voucher unless explicitly stated by store management.</p>
       </li>
       <li><h3>Rights &amp; Jurisdiction</h3>
         <p>SiVMOR Gadgets reserves the right to modify, extend, or withdraw this offer and its terms at any time without prior notice.</p>
@@ -378,9 +387,11 @@ html.termsOpen,html.termsOpen body{overflow:hidden;overscroll-behavior:none}
 'use strict';
 const $=id=>document.getElementById(id);
 const form=$('claim'), mobile=$('mobile'), file=$('file'), video=$('orbit');
+const consent=$('acceptTerms'), unlock=$('unlock');
 const art=new Image();
 let available='', proof='', submitting=false, issued=false, ready=false;
 let phoneSeq=0, photoSeq=0, timer, homeTimer, requestId='', verification;
+let acceptedFor=null;
 const note=(id,s,kind='')=>{ $(id).textContent=s; $(id).className='note '+kind; };
 const number=()=>mobile.value.replace(/[\s()+-]/g,'').replace(/^(91|0)(?=[6-9]\d{9}$)/,'');
 const valid=id=>{const t=$(id).value.trim();return t.length>=2&&!/^[=+@-]/.test(t)};
@@ -393,10 +404,43 @@ function lastReceipt(){
 function remember(id){
   try{localStorage.setItem(RECEIPT_KEY,id)}catch{}
 }
-function refresh(){
-  const validDetails=available && available===number() && valid('customer') && valid('city');
-  $('unlock').disabled=!!(issued || submitting || !ready || !validDetails || (!returning && !proof));
+function validDetails(){
+  return !!available && available===number() && valid('customer') && valid('city');
 }
+// Acceptance lives only in this page and belongs to this exact registration.
+function registrationKey(){
+  return JSON.stringify([$('customer').value,number(),$('city').value,photoSeq,TERMS_VERSION]);
+}
+function canAccept(){
+  return !issued && !returning && validDetails() && !!proof;
+}
+function accepted(){
+  return canAccept() && consent.checked && acceptedFor===registrationKey();
+}
+function resetConsent(){
+  acceptedFor=null;
+  consent.checked=false;
+}
+function refresh(){
+  const eligible=canAccept();
+  if(!eligible || acceptedFor!==registrationKey())resetConsent();
+  $('acceptRow').hidden=!eligible;
+  consent.disabled=!eligible || submitting;
+  consent.required=eligible;
+  // The Read button opens the same dialog while the acceptance row is visible.
+  $('policyLink').hidden=eligible;
+  unlock.hidden=issued || (!returning && !accepted());
+  unlock.disabled=unlock.hidden || submitting || !ready || !validDetails();
+}
+function revealControl(control){
+  if(control.hidden || issued || submitting || $('termsDialog').hasAttribute('open'))return;
+  control.scrollIntoView({block:'nearest',inline:'nearest',behavior:'auto'});
+}
+consent.onchange=()=>{
+  acceptedFor=consent.checked && canAccept() ? registrationKey() : null;
+  refresh();
+  if(accepted())revealControl(unlock);
+};
 function switchFlow(previous){
   returning=previous;
   $('proofBox').hidden=previous;
@@ -690,8 +734,18 @@ function checkPhone(){
 }
 mobile.oninput=checkPhone;
 mobile.onfocus=()=>{if(!available && $('phoneNote').classList.contains('bad'))checkPhone()};
-form.oninput=refresh;
-window.addEventListener('pageshow',()=>{if(!issued && mobile.value && number()!==available)checkPhone()});
+form.oninput=e=>{
+  if(e?.target===consent)return;
+  resetConsent();
+  refresh();
+};
+window.addEventListener('pageshow',()=>{
+  if(issued)return;
+  resetConsent();
+  if(mobile.value && number()!==available)checkPhone();
+  else refresh();
+});
+refresh();
 async function compress(f){
   if(!f || f.size>25*1024*1024 || !/^image\/(png|jpeg|webp)$/.test(f.type))throw Error();
   const img=new Image(),url=URL.createObjectURL(f);
@@ -754,13 +808,16 @@ file.onchange=async()=>{
   verification=send('verify',{photo}).catch(()=>({status:'error'}));
   let pending=true;
   quickCheck(photo).then(ok=>{
-    if(ok&&pending&&seq===photoSeq){proof=photo;note('photoNote','✓ Screenshot received','good');refresh()}
+    if(ok && pending && seq===photoSeq)note('photoNote','Screenshot received. Verifying…');
   });
   const {status}=await verification;pending=false;
   if(seq!==photoSeq)return;
   if(status==='verified'){proof=photo;note('photoNote','✓ Screenshot verified','good')}
   else{proof='';file.value='';note('photoNote',errors[status]||errors.error,'bad')}
   refresh();
+  if(canAccept() && !['customer','mobile','city'].includes(document.activeElement?.id)){
+    revealControl($('acceptRow'));
+  }
   if(status==='used' && !submitting && !returning && available===number())checkPhone();
 };
 // The three editable text areas on the 1536 × 1024 White & Blue PNG.
@@ -947,7 +1004,7 @@ function showCoupon(v){
 }
 form.onsubmit=async e=>{
   e.preventDefault();refresh();
-  if($('unlock').disabled)return;
+  if(unlock.disabled || (!returning && !accepted()))return;
   const posterY=desktopView.matches ? window.scrollY : 0;
   const details={name:$('customer').value.trim(),mobile:number(),city:$('city').value.trim()};
   const lookup=returning;
@@ -958,9 +1015,10 @@ form.onsubmit=async e=>{
     if(lookup){
       v=await send('lookup',{...details,receipt:lastReceipt()});
     }else{
-      if((await verification)?.status!=='verified')return;
+      if((await verification)?.status!=='verified' || !accepted())return;
       if(!requestId)requestId=Array.from(crypto.getRandomValues(new Uint8Array(16)),b=>b.toString(16).padStart(2,'0')).join('');
-      v=await send('issue',{...details,photo:proof,id:requestId});
+      v=await send('issue',{...details,photo:proof,id:requestId,
+        termsAccepted:consent.checked,termsVersion:TERMS_VERSION});
     }
     if(validCoupon(v)){
       if(!lookup && !v.repeat)remember(requestId);
@@ -972,6 +1030,9 @@ form.onsubmit=async e=>{
         'Use your registered name and city to view your coupon.','bad');
     }else if(v.status==='not_found'){
       available='';note('phoneNote','No coupon found. Tap the mobile field to check again.','bad');switchFlow(false);
+    }else if(v.status==='terms_required'){
+      resetConsent();
+      note('notice','Please refresh this page and accept the current Terms & Conditions.','bad');
     }else if(v.status==='id_conflict'){
       requestId='';note('notice','Please tap Unlock Coupon again.','bad');
     }else if(!lookup && ['mismatch','used','invalid'].includes(v.status)){
@@ -1001,6 +1062,7 @@ function readTerms(e){
 function termsClosed(){
   document.documentElement.classList.remove('termsOpen');
   document.querySelector('main').inert=false;
+  if(opener===$('policyLink') && opener.hidden && !issued)opener=$('reviewTerms');
   opener?.focus({preventScroll:true});opener=null;
   if(returnAfterTerms)return returnHome();
   openSavedCoupon();
@@ -1009,7 +1071,7 @@ function closeTerms(){
   if(typeof terms.close==='function')terms.close();
   else{terms.removeAttribute('open');termsClosed()}
 }
-$('policyLink').onclick=$('finePrint').onclick=readTerms;
+$('policyLink').onclick=$('reviewTerms').onclick=$('finePrint').onclick=readTerms;
 $('termsClose').onclick=$('termsDone').onclick=closeTerms;
 terms.addEventListener('close',termsClosed);
 terms.addEventListener('click',e=>{
