@@ -64,19 +64,19 @@ main{position:relative;isolation:isolate;min-height:100vh;min-height:100svh;disp
 @media(min-width:601px){
  #panel{margin:18px 0}
 }
-@media(min-width:900px) and (min-aspect-ratio:6/5){
- body:not(.won) main{--picture:min(57.5%,calc(100% - 385px),109vh);display:grid;grid-template-columns:var(--picture) minmax(0,1fr);align-items:start;min-height:100vh;min-height:100dvh}
- @supports(height:100svh){body:not(.won) main{--picture:min(57.5%,calc(100% - 385px),109svh)}}
- body:not(.won) #details{position:sticky;top:0;min-height:100vh;min-height:100dvh;padding:clamp(12px,2.7vh,32px) clamp(16px,2.5vw,74px)}
+@media(min-width:900px) and (orientation:landscape) and (min-height:501px){
+ body main{--picture:min(57.5%,calc(100% - 385px),109vh);display:grid;grid-template-columns:var(--picture) minmax(0,1fr);align-items:start;min-height:100vh;min-height:100dvh}
+ @supports(height:100svh){body main{--picture:min(57.5%,calc(100% - 385px),109svh)}}
+ body #details{position:sticky;top:0;min-height:100vh;min-height:100dvh;padding:clamp(12px,2.7vh,32px) clamp(16px,2.5vw,74px)}
  body:not(.won) #panel{width:100%;max-width:550px;padding:clamp(20px,2.1vw,34px);margin:0}
- body:not(.won) #poster{min-width:0;align-self:start;box-shadow:0 0 38px #04286626}
- body:not(.won) #scenery:before{inset:-12px -32px -12px calc(var(--picture) - 6px);background:var(--poster-back) right top/cover;transform:scaleX(-1);filter:blur(17px)}
- body:not(.won) #scenery:after{content:"";position:absolute;inset:0 0 0 var(--picture);background:linear-gradient(100deg,#00236330,#0834789c 28%,#02143fbb)}
+ body #poster{min-width:0;align-self:start;box-shadow:0 0 38px #04286626}
+ body #scenery:before{inset:-12px -32px -12px calc(var(--picture) - 6px);background:var(--poster-back) right top/cover;transform:scaleX(-1);filter:blur(17px)}
+ body #scenery:after{content:"";position:absolute;inset:0 0 0 var(--picture);background:linear-gradient(100deg,#00236330,#0834789c 28%,#02143fbb)}
  h1{font-size:clamp(24px,2.24vw,34px)}
  header b{font-size:clamp(15px,1.57vw,22px)}
  header small{font-size:clamp(8px,.77vw,11px)}
 }
-@media(min-width:900px) and (min-aspect-ratio:6/5) and (max-height:795px){
+@media(min-width:900px) and (orientation:landscape) and (min-height:501px) and (max-height:795px){
  body:not(.won) #panel{padding:clamp(17px,2.7vh,24px) clamp(18px,2.1vw,32px)}
  header{padding-bottom:12px}
  h1{margin:15px 0;font-size:clamp(23px,2.26vw,32px)}
@@ -87,7 +87,7 @@ main{position:relative;isolation:isolate;min-height:100vh;min-height:100svh;disp
  #proofBox p{margin:4px 0 10px}
  button,.btn{padding:13px;margin-top:14px}
 }
-@media(min-width:900px) and (min-aspect-ratio:6/5) and (max-height:665px){
+@media(min-width:900px) and (orientation:landscape) and (min-height:501px) and (max-height:665px){
  body:not(.won) #panel{padding-block:14px}
  header{padding-bottom:9px}
  h1{margin:11px 0;font-size:24px}
@@ -100,7 +100,7 @@ main{position:relative;isolation:isolate;min-height:100vh;min-height:100svh;disp
 @media(min-width:900px) and (max-height:630px){
  body:not(.won) #details{position:static}
 }
-@media(max-width:899px) and (orientation:landscape), (min-width:900px) and (orientation:landscape) and (max-aspect-ratio:1199/1000){
+@media(max-width:899.99px) and (orientation:landscape), (max-height:500.99px) and (orientation:landscape){
  body:not(.won) main{flex-direction:row;align-items:flex-start;justify-content:space-evenly;gap:14px;padding-right:max(12px,env(safe-area-inset-right))}
  body:not(.won) #poster{position:sticky;top:0;width:min(44vw,56.25vh);width:min(44vw,56.25dvh);min-width:0;flex-shrink:1}
  body:not(.won) #poster img{width:100%}
@@ -110,27 +110,80 @@ main{position:relative;isolation:isolate;min-height:100vh;min-height:100svh;disp
  header small{font-size:8.5px;letter-spacing:0}
  h1{font-size:24px}
 }
-/* Result order is identical on phones and computers. */
-body.won main{display:flex;flex-direction:column;align-items:center;justify-content:flex-start;min-height:100svh;padding-top:env(safe-area-inset-top);gap:0}
-body.won #details{order:1}
-body.won #panel{width:min(100%,680px);margin:0;padding:clamp(10px,2vw,18px);background:transparent;box-shadow:none;border:0;border-radius:0}
-@media(orientation:landscape) and (max-height:535px){
- body.won #panel{width:min(100%,max(316px,calc(149vh - 130px)));padding:8px 10px}
- body.won #save{padding:10px}
-}
-body.won #scenery{display:block}
-body.won #scenery:before{background:linear-gradient(#00194385,#021641db),var(--poster-back) 50% 25%/cover;filter:blur(35px)}
+/* Same coupon artwork and download on both layouts. */
 body.won header{display:none}
-body.won #result{margin:0;outline:none}
-body.won #poster{order:2;display:block;width:min(100%,644px);pointer-events:none;cursor:default}
-body.won #poster img{width:100%;max-height:none}
-body.won #coupon{display:block;width:100%;height:auto;border-radius:12px;box-shadow:0 10px 26px #06153833}
-body.won #save{margin-top:12px;min-height:50px}
-@media(min-width:645px){body.won #poster{border-radius:16px;margin-bottom:20px}}
-@media(prefers-reduced-motion:no-preference){
- #result{animation:reveal .5s cubic-bezier(.22,.8,.25,1.06)}
- @keyframes reveal{from{opacity:0;transform:translateY(12px) scale(.97)}}
+body.won #poster{pointer-events:none;cursor:default}
+body.won #panel{
+  position:relative;isolation:isolate;margin:0;min-width:0;
+  border:1.5px solid transparent;border-radius:23px;
+  padding:clamp(9px,1.1vw,17px);
+  background:linear-gradient(151deg,#0b408e,#041d57 64%,#082a71) padding-box,
+    linear-gradient(129deg,#fff4bc,#ecae3c 23%,#ffefac 42%,#a97225 67%,#ffe78d 90%,#fff6d1) border-box;
+  box-shadow:0 18px 48px #000f3c66,0 0 22px #3a84ff45,inset 0 0 0 3px #76baff36;
 }
+body.won #result{position:relative;margin:0;outline:0}
+body:not(.won) #crown{display:none}
+#crown{position:absolute;width:36%;height:auto;top:0;left:50%;transform:translate(-50%,calc(-50% - 1px));pointer-events:none}
+#coupon{display:block;width:100%;height:auto;border-radius:13px;background:#fff;box-shadow:0 6px 14px #010c403d}
+#save{gap:.55em;min-height:49px;padding:13px 10px;margin-top:13px;border:1px solid #ffed99;border-radius:12px}
+#save svg{width:1.16em;height:1.16em}
+#save:active{transform:translateY(1px)}
+#save:focus-visible{outline-color:#fff}
+#save:hover{background:linear-gradient(112deg,#ffd359,#fff2ae,#ffce50)}
+body.won #panel{padding-top:clamp(20px,1.8vw,29px)}
+/* On wide screens the poster and details keep their original grid positions. */
+@media(min-width:900px) and (orientation:landscape) and (min-height:501px){
+  body.won #panel{width:100%;max-width:550px}
+}
+/* On phones the entire first screen is reserved for the coupon. */
+@media(max-width:899.99px),(orientation:portrait),(max-height:500.99px){
+  body.won main{display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:0;overflow-anchor:none}
+  body.won #scenery{display:none}
+  body.won #details{
+    order:1;position:relative;isolation:isolate;overflow:hidden;
+    display:flex;justify-content:center;align-items:center;width:100%;
+    min-height:100vh;min-height:100dvh;
+    padding:calc(24px + env(safe-area-inset-top,0px)) max(9px,env(safe-area-inset-right,0px)) calc(6vh + env(safe-area-inset-bottom,0px)) max(9px,env(safe-area-inset-left,0px));
+    background:
+      radial-gradient(ellipse 100% 66% at 28% 40%,#1762cd 0%,#0c409300 77%),
+      linear-gradient(155deg,#06183e 0%,#0c3788 49%,#041942 85%,#031333);
+  }
+  body.won #details:before,body.won #details:after{
+    content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;
+  }
+  body.won #details:before{
+    background:
+      radial-gradient(ellipse 112% 45% at 0% -22%,transparent 97%,#75b3ff44 97.5%,transparent 98%,#f9cf7377 98.35%,transparent 98.85%),
+      radial-gradient(ellipse 115% 48% at 100% 124%,transparent 97%,#75b3ff5c 97.5%,transparent 98%,#f9cf73aa 98.35%,transparent 98.85%),
+      radial-gradient(ellipse 115% 46% at 100% 125%,#327aea4d,transparent 96%,#6cb4ff55 98%,transparent 100%);
+  }
+  body.won #details:after{
+    background:
+      radial-gradient(circle,#ffdc88 0 1px,transparent 1.6px) 17px 17px/168px 169px,
+      radial-gradient(circle,#a9dfff 0 .8px,transparent 1.4px) 34px 4px/87px 106px,
+      radial-gradient(circle,#fff 0 .7px,transparent 1.2px) 7px 19px/127px 76px;
+    opacity:.52;
+  }
+  body.won #panel{width:100%;max-width:590px}
+  body.won #poster{order:2;display:block;width:100%;max-width:900px;margin:0}
+  body.won #poster img{width:100%;height:auto}
+  body.won #save{margin-top:11px}
+}
+@media(max-height:500.99px) and (orientation:landscape){
+  body.won #details{padding-top:calc(16px + env(safe-area-inset-top,0px));padding-bottom:calc(8px + env(safe-area-inset-bottom,0px))}
+  body.won #panel{width:min(100%,max(280px,calc(150vh - 162px)));width:min(100%,max(280px,calc(150dvh - 162px - 1.5 * (env(safe-area-inset-top,0px) + env(safe-area-inset-bottom,0px)))));padding:15px 8px 8px}
+  body.won #save{margin-top:8px;padding:9px;min-height:44px}
+}
+@media(prefers-reduced-motion:no-preference){
+  body.won #panel{animation:couponIn .62s cubic-bezier(.2,.86,.33,1.08) both}
+  @keyframes couponIn{
+    from{opacity:0;transform:translateY(14px) scale(.9)}
+    62%{opacity:1;transform:translateY(-2px) scale(1.015)}
+    to{opacity:1;transform:none}
+  }
+}
+/* This layer never intercepts taps or becomes part of the downloaded PNG. */
+#fireworks{position:fixed;inset:0;width:100%;height:100%;z-index:101;pointer-events:none;user-select:none;display:block}
 /* Full viewport loader, with no fixed video ratio. */
 #busy{position:fixed;inset:0;isolation:isolate;z-index:99;overflow:hidden;background:radial-gradient(ellipse at 50% 45%,#165ccc,#0b3282 49%,#03123b 100%);color:white;display:grid;place-items:center;overscroll-behavior:none;touch-action:none}
 #busy:before{content:"";position:absolute;inset:0;background-image:linear-gradient(90deg,#84bbff0e 1px,transparent 1px),linear-gradient(#84bbff0e 1px,transparent 1px);background-size:clamp(28px,4vmax,80px) clamp(28px,4vmax,80px);pointer-events:none}
@@ -175,10 +228,21 @@ body.working,html.working{overflow:hidden;overscroll-behavior:none}
 </form>
 <div id="result" hidden tabindex="-1">
 <canvas id="coupon" width="1536" height="1024" role="img"></canvas>
-<a class="btn" id="save">Download coupon ↓</a>
+<a class="btn" id="save">Download coupon
+<svg viewBox="0 0 24 24" fill="none" aria-hidden="true" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m-5-5 5 5 5-5M4 16v3q0 2 2 2h12q2 0 2-2v-3"/></svg>
+</a>
 </div>
+<svg id="crown" viewBox="0 0 180 32" fill="none" aria-hidden="true" focusable="false">
+ <defs>
+  <linearGradient id="foil" x2="1" y2="1"><stop stop-color="#fff4b7"/><stop offset=".46" stop-color="#ffc751"/><stop offset=".74" stop-color="#fff3b4"/><stop offset="1" stop-color="#de9023"/></linearGradient>
+ </defs>
+ <path d="M0 16H45Q51 16 57 11L63 6Q66 4 70 4H110Q114 4 117 6L123 11Q129 16 135 16H180" fill="#093174" stroke="url(#foil)" stroke-width="1.8"/>
+ <path d="M89.9 6C92 14 92 14 101 16C92 18 92 18 90 26C88 18 88 18 79 16C88 14 88 14 89.9 6Z" fill="url(#foil)"/>
+ <path d="M70 10L72 14L76 16L72 18L70 22L68 18L64 16L68 14ZM110 10L112 14L116 16L112 18L110 22L108 18L104 16L108 14Z" fill="#ffd76e"/>
+</svg>
 </section></div>
 </main>
+<canvas id="fireworks" aria-hidden="true" hidden></canvas>
 <div id="busy" role="status" aria-label="Preparing your coupon" hidden>
 <div class="fallback"><b>SIVMOR GADGETS</b><p>Preparing your coupon…</p></div>
 <canvas id="sky" aria-hidden="true"></canvas>
@@ -543,6 +607,155 @@ function paint(canvas,background,v){
   fit('₹'+Number(v.amount).toLocaleString('en-IN'),31,382,592,211,'#020eb4',3);
   fit(v.code,43,921,1000,65,'#ffffff',4);
 }
+// Blue and gold fireworks play once, after successful issuance.
+function startFireworks(){
+  const canvas=$('fireworks');
+  if(!canvas || document.hidden || matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+  let g,w,h,dpr,scale,bursts=[],raf=0,closed=false;
+  const begin=performance.now(), random=Math.random, tau=2*Math.PI;
+  const colors=[
+    ['#ffac28','#ffe16b','#fff3b0','#fffdf2'],
+    ['#428bff','#32d3ff','#beeaff','#ffffff'],
+    ['#ff903e','#ffbf54','#fff3a0','#fffcf5']
+  ];
+  // Each row gives the centre, burst time in seconds, radius and colour family.
+  const mobile=[
+    [.19,.17,.08,.258,0],[.79,.15,.33,.276,1],[.12,.77,.55,.271,1],
+    [.83,.81,.75,.29,0],[.49,.105,1.05,.2,2],[.045,.45,1.26,.20,0],
+    [.95,.37,1.46,.21,1],[.47,.845,1.68,.272,0]
+  ];
+  const wide=[
+    [.13,.22,.09,.211,0],[.85,.16,.28,.195,1],[.45,.21,.51,.255,2],
+    [.66,.75,.69,.225,0],[.18,.75,.87,.214,1],[.954,.58,1.1,.194,0],
+    [.56,.33,1.32,.236,1],[.34,.65,1.48,.244,0],[.71,.13,1.69,.179,2]
+  ];
+  function resize(){
+    w=canvas.clientWidth;h=canvas.clientHeight;
+    if(!w||!h){stop();return}
+    dpr=Math.min(window.devicePixelRatio||1,2,Math.sqrt(3000000/(w*h)));
+    canvas.width=Math.round(w*dpr);canvas.height=Math.round(h*dpr);
+    g=canvas.getContext('2d');if(!g){stop();return}
+    g.setTransform(canvas.width/w,0,0,canvas.height/h,0,0);
+    g.lineCap='round';
+    const side=Math.min(w,h);
+    scale=Math.min(1.65,Math.max(.83,side/430));
+    const count=side<550?43:66;
+    bursts=(w<h?mobile:wide).map(([px,py,at,size,family],j)=>{
+      const radius=side*size;
+      const sparks=Array.from({length:count},(_,i)=>{
+        const a=tau*(i+random()*.68)/count;
+        const distance=radius*(i%3===0?.36+random()*.32:.75+random()*.39);
+        return {dx:distance*Math.cos(a),dy:distance*Math.sin(a),
+          color:colors[family][i%4],age:.79+random()*.49,weight:.65+random()*.85,
+          glint:i%7===0,phase:random()*tau};
+      });
+      return {x:px*w,y:py*h,radius,at,sparks,pal:colors[family],drift:(j%2?1:-1)*radius*.29};
+    });
+  }
+  function line(x,y,X,Y,c,width,alpha){
+    g.globalAlpha=alpha;g.strokeStyle=c;g.lineWidth=width*scale;
+    g.beginPath();g.moveTo(x,y);g.lineTo(X,Y);g.stroke();
+  }
+  function glow(x,y,r,c,opacity){
+    const grad=g.createRadialGradient(x,y,0,x,y,r);
+    grad.addColorStop(0,c);grad.addColorStop(1,c+'00');
+    g.globalAlpha=opacity;g.fillStyle=grad;g.fillRect(x-r,y-r,r*2,r*2);
+  }
+  function star(x,y,r,c,alpha){
+    g.fillStyle=c;g.globalAlpha=alpha;g.beginPath();
+    g.moveTo(x,y-r);g.lineTo(x+r*.17,y-r*.17);g.lineTo(x+r*.82,y);
+    g.lineTo(x+r*.17,y+r*.17);g.lineTo(x,y+r);g.lineTo(x-r*.17,y+r*.17);
+    g.lineTo(x-r*.82,y);g.lineTo(x-r*.17,y-r*.17);g.closePath();g.fill();
+  }
+  function draw(b,t){
+    if(t<-.40 || t>1.29)return;
+    const {x,y,pal,radius}=b;
+    if(t<0){
+      const p=-t/.40;
+      const rocketY=k=>y+(h-y+12)*k*(.68+.32*k);
+      const rocketX=k=>x+b.drift*k;
+      for(let i=0;i<10;i++){
+        const k=p+.021*i;
+        line(rocketX(k),rocketY(k),rocketX(k+.021),rocketY(k+.021),pal[1],1.9-.13*i,.8-.075*i);
+      }
+      glow(rocketX(p),rocketY(p),10*scale,pal[1],.6);
+      star(rocketX(p),rocketY(p),4.5*scale,pal[3],.95);
+      return;
+    }
+    const R=radius,gravity=.44*R*t*t;
+    if(t<.44){
+      const f=1-t/.44;
+      glow(x,y,R*(.28+.51*t),pal[1],.48*f*f);
+      star(x,y,11*scale*f,pal[3],.96*f);
+    }
+    const progress=1-Math.exp(-3.28*t);
+    const prev=Math.max(0,t-.071),trail=1-Math.exp(-3.28*prev);
+    const pastGravity=.44*R*prev*prev;
+    for(const s of b.sparks){
+      const life=t/s.age;
+      if(life>=1)continue;
+      const X=x+s.dx*progress,Y=y+s.dy*progress+gravity;
+      const tx=x+s.dx*trail,ty=y+s.dy*trail+pastGravity;
+      const shine=.77+.23*Math.sin(t*18+s.phase);
+      const alpha=Math.min(1,1.54*(1-life))*shine;
+      const weight=s.weight*(1.13-life*.55);
+      line(tx,ty,X,Y,s.color,weight*3.15,alpha*.17);
+      line(tx,ty,X,Y,s.color,weight,alpha);
+      line(X,Y,X+.15,Y+.15,pal[3],weight*1.8,alpha);
+      if(s.glint && t>.10){
+        star(X,Y,scale*(1+shine*3.9),s.color,alpha);
+        const j=Math.max(0,t-.16),q=1-Math.exp(-3.28*j);
+        star(x+s.dx*q,y+s.dy*q+.44*R*j*j,scale*2.1,pal[2],alpha*.76);
+      }
+    }
+  }
+  function stop(){
+    if(closed)return;
+    closed=true;cancelAnimationFrame(raf);
+    window.removeEventListener('resize',resize);
+    document.removeEventListener('visibilitychange',onVisibility);
+    canvas.hidden=true;canvas.width=canvas.height=1;
+    bursts=[];
+  }
+  function onVisibility(){if(document.hidden)stop()}
+  function frame(now){
+    if(closed)return;
+    const t=(now-begin)/1000;
+    if(t>3){stop();return}
+    g.clearRect(0,0,w,h);
+    g.globalCompositeOperation='lighter';
+    for(const b of bursts)draw(b,t-b.at);
+    raf=requestAnimationFrame(frame);
+  }
+  try{
+    canvas.hidden=false;resize();if(closed)return;
+    window.addEventListener('resize',resize);
+    document.addEventListener('visibilitychange',onVisibility);
+    raf=requestAnimationFrame(frame);
+  }catch{stop()}
+}
+
+const desktopView=matchMedia('(min-width:900px) and (orientation:landscape) and (min-height:501px)');
+// Keep the customer's place on desktop. Phones start at the coupon every time.
+function revealCoupon(posterY){
+  if(location.hash){
+    try{history.replaceState(null,'',location.pathname+location.search)}catch{}
+  }
+  $('result').focus({preventScroll:true});
+  const y=desktopView.matches ? posterY : 0;
+  window.scrollTo(0,y);
+  requestAnimationFrame(()=>{
+    if(Math.abs(window.scrollY-y)>1)window.scrollTo(0,y);
+    startFireworks();
+  });
+}
+// Rotation or window resizing can change which element is first on the page.
+function layoutChanged(){
+  if(issued)window.scrollTo(0,0);
+}
+if(desktopView.addEventListener)desktopView.addEventListener('change',layoutChanged);
+else desktopView.addListener?.(layoutChanged);
+
 function showCoupon(v){
   const c=$('coupon');
   paint(c,art,v);
@@ -557,6 +770,7 @@ function showCoupon(v){
 form.onsubmit=async e=>{
   e.preventDefault();refresh();
   if($('unlock').disabled)return;
+  const posterY=desktopView.matches ? window.scrollY : 0;
   submitting=true;refresh();note('notice','');loading(true);
   try{
     if((await verification).status!=='verified')return;
@@ -569,12 +783,7 @@ form.onsubmit=async e=>{
   }catch{note('notice','Please tap Unlock Coupon again with the same details.','bad')}
   finally{
     loading(false);submitting=false;refresh();
-    if(issued){
-      if(location.hash){try{history.replaceState(null,'',location.pathname+location.search)}catch{}}
-      $('result').focus({preventScroll:true});
-      window.scrollTo(0,0);
-      requestAnimationFrame(()=>window.scrollTo(0,0));
-    }
+    if(issued)revealCoupon(posterY);
   }
 };
 $('save').onclick=()=>{
