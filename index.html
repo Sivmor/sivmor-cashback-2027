@@ -1,0 +1,1095 @@
+<!doctype html>
+<html lang="en-IN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#061c4d">
+<title>SIVMOR GADGETS | Advance Cashback 2027</title>
+<script>
+const API = 'https://script.google.com/macros/s/AKfycbwy4001gSWTkgdg9Tf_bor4jb7G6290udiGPNEEAKaZhNtY0OU2yQOXq7GWZukY7rYaZw/exec';
+const TERMS_VERSION = 'sv27-terms-v2'; // Keep this value in sync with Code.gs.
+const COUPON_IMAGE = './coupon.png';  // Replace this PNG, keep the filename.
+const ANIMATION = './orbit.mp4';      // Older browser fallback for the full-screen Gadget Orbit.
+</script>
+<script async src="https://cdn.jsdelivr.net/npm/tesseract.js@7.0.0/dist/tesseract.min.js" crossorigin="anonymous"
+ integrity="sha384-2BQ3U3OdKOb0Uczxqr41I9UvZkzr4V9Hv8uSzMMZAlmhsFClvdZX5wi5fDCzG+tM"></script>
+<style>
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+:root{font:16px/1.4 system-ui,-apple-system,"Segoe UI",sans-serif;color:#0a244d}
+header{display:flex;align-items:center;justify-content:space-between;gap:8px;padding-bottom:16px;border-bottom:1px solid #d0daeb}
+header b{font-size:clamp(16px,1.65vw,21px);letter-spacing:-.9px;color:#092f68;font-weight:950}
+header small{font-size:10px;letter-spacing:.6px;color:#815601;font-weight:900;text-align:right}
+h1{font-size:clamp(25px,2.35vw,34px);font-style:italic;line-height:1.1;letter-spacing:-1.2px;font-weight:950;margin:20px 0}
+h1 span{color:#0c58ae}
+label{display:block;font-weight:750;font-size:14px;margin:13px 0 5px}
+input,button,.btn{font:inherit}
+input{display:block;width:100%;height:46px;border:1px solid #b8cbe1;border-radius:11px;background:#ffffffd9;color:#10294c;padding:0 13px}
+input:focus-visible,button:focus-visible,a:focus-visible,.pick:focus-within{outline:3px solid #4285ed;outline-offset:2px}
+.tel{position:relative}
+.tel b{position:absolute;left:13px;top:12px;font-size:15px;color:#145290}
+#mobile{padding-left:53px}
+#proofBox{background:#f0f5ff;border:1px dashed #91aace;padding:14px;margin-top:17px;border-radius:14px}
+#ig{display:inline-flex;align-items:center;gap:9px;color:#942366;font-weight:800;text-decoration:none}
+#ig svg{width:29px;height:29px;border-radius:8px;background:radial-gradient(circle at 26% 106%,#ffd25e,#fc284d 46%,#922cbf 76%,#515bd4);padding:4px}
+p{font-size:13px;margin:7px 0 12px;line-height:1.5}
+button,.btn,.pick{display:flex;align-items:center;justify-content:center;cursor:pointer;font-weight:800;border:0;border-radius:12px}
+button,.btn{padding:14px 8px;text-decoration:none;width:100%;margin-top:17px;color:#051f48;background:linear-gradient(105deg,#ffb71e,#ffe68b,#ffc131);box-shadow:0 6px 14px #eab02526}
+button:disabled{cursor:not-allowed;opacity:.55}
+.pick{position:relative;overflow:hidden;width:fit-content;margin:0;padding:11px 16px;border-radius:9px;color:white;font-size:13px;background:linear-gradient(120deg,#1468be,#0a3378)}
+#file{position:absolute;inset:0;opacity:0;cursor:pointer;height:100%}
+.note{display:block;font-size:13px;font-weight:650;color:#5b677e;overflow-wrap:anywhere}
+.note:not(:empty){margin-top:7px}
+.note.good{color:#007048}
+.note.bad{color:#af192d}
+/* Responsive campaign poster and customer card */
+html,body{margin:0;min-height:100%;background:#061c4d}
+body{background:radial-gradient(ellipse at top,#1558b9 0,#0a326e 50%,#051639 100%);-webkit-text-size-adjust:100%}
+main{position:relative;isolation:isolate;min-height:100vh;min-height:100svh;display:flex;flex-direction:column;align-items:center}
+/* The same GitHub image is reused behind the form and below the coupon. */
+:root{--poster-back:none}
+#scenery{position:absolute;inset:0;z-index:-1;overflow:hidden;background:#052965;pointer-events:none}
+#scenery:before{content:"";position:absolute;inset:-32px;background:linear-gradient(140deg,#02247388 16%,#041a4dcb 76%),var(--poster-back) center 34% / cover;filter:blur(28px)}
+#details{width:100%;min-width:0;display:flex;align-items:center;justify-content:center}
+#poster{display:block;position:relative;width:100%;margin:0;line-height:0;overflow:hidden}
+#poster img{display:block;width:100%;height:auto;aspect-ratio:9/16}
+#poster:focus-visible{outline-offset:-4px}
+#panel{width:min(100%,570px);border:1px solid #fff;border-radius:22px;padding:clamp(18px,4vw,30px);box-shadow:0 14px 46px #02144342;background:linear-gradient(137deg,#eff7ff 0%,#fff 44%,#f5f9ff);scroll-margin-top:8px}
+@media(max-width:600px){
+ #panel{width:100%;border-radius:0;border:0;box-shadow:none;scroll-margin-top:0;padding:22px max(17px,env(safe-area-inset-left)) calc(22px + env(safe-area-inset-bottom)) max(17px,env(safe-area-inset-right))}
+ header b{font-size:clamp(14px,4.45vw,19px)}
+ header small{font-size:clamp(8px,2.35vw,10px);letter-spacing:.15px}
+ h1{font-size:clamp(22px,6.4vw,32px)}
+ #ig{font-size:15px}
+}
+@media(min-width:601px){
+ #panel{margin:18px 0}
+}
+@media(min-width:900px) and (orientation:landscape) and (min-height:501px){
+ body main{--picture:min(57.5%,calc(100% - 385px),109vh);display:grid;grid-template-columns:var(--picture) minmax(0,1fr);align-items:start;min-height:100vh;min-height:100dvh}
+ @supports(height:100svh){body main{--picture:min(57.5%,calc(100% - 385px),109svh)}}
+ body #details{position:sticky;top:0;min-height:100vh;min-height:100dvh;padding:clamp(12px,2.7vh,32px) clamp(16px,2.5vw,74px)}
+ body:not(.won) #panel{width:100%;max-width:550px;padding:clamp(20px,2.1vw,34px);margin:0}
+ body #poster{min-width:0;align-self:start;box-shadow:0 0 38px #04286626}
+ body #scenery:before{inset:-12px -32px -12px calc(var(--picture) - 6px);background:var(--poster-back) right top/cover;transform:scaleX(-1);filter:blur(17px)}
+ body #scenery:after{content:"";position:absolute;inset:0 0 0 var(--picture);background:linear-gradient(100deg,#00236330,#0834789c 28%,#02143fbb)}
+ h1{font-size:clamp(24px,2.24vw,34px)}
+ header b{font-size:clamp(15px,1.57vw,22px)}
+ header small{font-size:clamp(8px,.77vw,11px)}
+}
+@media(min-width:900px) and (orientation:landscape) and (min-height:501px) and (max-height:795px){
+ body:not(.won) #panel{padding:clamp(17px,2.7vh,24px) clamp(18px,2.1vw,32px)}
+ header{padding-bottom:12px}
+ h1{margin:15px 0;font-size:clamp(23px,2.26vw,32px)}
+ label{margin:10px 0 4px}
+ input{height:43px}
+ .tel b{top:10px}
+ #proofBox{padding:12px 14px;margin-top:14px}
+ #proofBox p{margin:4px 0 10px}
+ button,.btn{padding:13px;margin-top:14px}
+}
+@media(min-width:900px) and (orientation:landscape) and (min-height:501px) and (max-height:665px){
+ body:not(.won) #panel{padding-block:14px}
+ header{padding-bottom:9px}
+ h1{margin:11px 0;font-size:24px}
+ label{margin-top:8px;font-size:13px}
+ input{height:39px}
+ #proofBox{padding:9px 12px;margin-top:10px}
+ .pick{padding:8px 12px}
+ button{padding:11px;margin-top:11px}
+}
+@media(min-width:900px) and (max-height:745px){
+ body:not(.won) #details{position:static}
+}
+@media(max-width:899.99px) and (orientation:landscape), (max-height:500.99px) and (orientation:landscape){
+ body:not(.won) main{flex-direction:row;align-items:flex-start;justify-content:space-evenly;gap:14px;padding-right:max(12px,env(safe-area-inset-right))}
+ body:not(.won) #poster{position:sticky;top:0;width:min(44vw,56.25vh);width:min(44vw,56.25dvh);min-width:0;flex-shrink:1}
+ body:not(.won) #poster img{width:100%}
+ body:not(.won) #details{flex:1;min-width:min(290px,63vw);max-width:570px}
+ body:not(.won) #panel{margin:12px 0;border-radius:18px;padding:18px}
+ header b{font-size:15px}
+ header small{font-size:8.5px;letter-spacing:0}
+ h1{font-size:24px}
+}
+/* Same coupon artwork and download on both layouts. */
+body.won header{display:none}
+body.won #poster{pointer-events:none;cursor:default}
+body.won #panel{
+  position:relative;isolation:isolate;margin:0;min-width:0;
+  border:1.5px solid transparent;border-radius:23px;
+  padding:clamp(9px,1.1vw,17px);
+  background:linear-gradient(151deg,#0b408e,#041d57 64%,#082a71) padding-box,
+    linear-gradient(129deg,#fff4bc,#ecae3c 23%,#ffefac 42%,#a97225 67%,#ffe78d 90%,#fff6d1) border-box;
+  box-shadow:0 18px 48px #000f3c66,0 0 22px #3a84ff45,inset 0 0 0 3px #76baff36;
+}
+body.won #result{position:relative;margin:0;outline:0}
+body:not(.won) #crown{display:none}
+#crown{position:absolute;width:36%;height:auto;top:0;left:50%;transform:translate(-50%,calc(-50% - 1px));pointer-events:none}
+#coupon{display:block;width:100%;height:auto;border-radius:13px;background:#fff;box-shadow:0 6px 14px #010c403d}
+#save{gap:.55em;min-height:49px;padding:13px 10px;margin-top:13px;border:1px solid #ffed99;border-radius:12px}
+#save svg{width:1.16em;height:1.16em}
+#save:active{transform:translateY(1px)}
+#save:focus-visible{outline-color:#fff}
+#save:hover{background:linear-gradient(112deg,#ffd359,#fff2ae,#ffce50)}
+body.won #panel{padding-top:clamp(20px,1.8vw,29px)}
+/* On wide screens the poster and details keep their original grid positions. */
+@media(min-width:900px) and (orientation:landscape) and (min-height:501px){
+  body.won #panel{width:100%;max-width:550px}
+}
+/* On phones the entire first screen is reserved for the coupon. */
+@media(max-width:899.99px),(orientation:portrait),(max-height:500.99px){
+  body.won main{display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:0;overflow-anchor:none}
+  body.won #scenery{display:none}
+  body.won #details{
+    order:1;position:relative;isolation:isolate;overflow:hidden;
+    display:flex;justify-content:center;align-items:center;width:100%;
+    min-height:100vh;min-height:100dvh;
+    padding:calc(24px + env(safe-area-inset-top,0px)) max(9px,env(safe-area-inset-right,0px)) calc(6vh + env(safe-area-inset-bottom,0px)) max(9px,env(safe-area-inset-left,0px));
+    background:
+      radial-gradient(ellipse 100% 66% at 28% 40%,#1762cd 0%,#0c409300 77%),
+      linear-gradient(155deg,#06183e 0%,#0c3788 49%,#041942 85%,#031333);
+  }
+  body.won #details:before,body.won #details:after{
+    content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;
+  }
+  body.won #details:before{
+    background:
+      radial-gradient(ellipse 112% 45% at 0% -22%,transparent 97%,#75b3ff44 97.5%,transparent 98%,#f9cf7377 98.35%,transparent 98.85%),
+      radial-gradient(ellipse 115% 48% at 100% 124%,transparent 97%,#75b3ff5c 97.5%,transparent 98%,#f9cf73aa 98.35%,transparent 98.85%),
+      radial-gradient(ellipse 115% 46% at 100% 125%,#327aea4d,transparent 96%,#6cb4ff55 98%,transparent 100%);
+  }
+  body.won #details:after{
+    background:
+      radial-gradient(circle,#ffdc88 0 1px,transparent 1.6px) 17px 17px/168px 169px,
+      radial-gradient(circle,#a9dfff 0 .8px,transparent 1.4px) 34px 4px/87px 106px,
+      radial-gradient(circle,#fff 0 .7px,transparent 1.2px) 7px 19px/127px 76px;
+    opacity:.52;
+  }
+  body.won #panel{width:100%;max-width:590px}
+  body.won #poster{order:2;display:block;width:100%;max-width:900px;margin:0}
+  body.won #poster img{width:100%;height:auto}
+  body.won #save{margin-top:11px}
+}
+@media(max-height:500.99px) and (orientation:landscape){
+  body.won #details{padding-top:calc(16px + env(safe-area-inset-top,0px));padding-bottom:calc(8px + env(safe-area-inset-bottom,0px))}
+  body.won #panel{width:min(100%,max(280px,calc(150vh - 162px)));width:min(100%,max(280px,calc(150dvh - 162px - 1.5 * (env(safe-area-inset-top,0px) + env(safe-area-inset-bottom,0px)))));padding:15px 8px 8px}
+  body.won #save{margin-top:8px;padding:9px;min-height:44px}
+}
+@media(prefers-reduced-motion:no-preference){
+  body.won #panel{animation:couponIn .62s cubic-bezier(.2,.86,.33,1.08) both}
+  @keyframes couponIn{
+    from{opacity:0;transform:translateY(14px) scale(.9)}
+    62%{opacity:1;transform:translateY(-2px) scale(1.015)}
+    to{opacity:1;transform:none}
+  }
+}
+/* This layer never intercepts taps or becomes part of the downloaded PNG. */
+#fireworks{position:fixed;inset:0;width:100%;height:100%;z-index:101;pointer-events:none;user-select:none;display:block}
+/* Full viewport loader, with no fixed video ratio. */
+#busy{position:fixed;inset:0;isolation:isolate;z-index:99;overflow:hidden;background:radial-gradient(ellipse at 50% 45%,#165ccc,#0b3282 49%,#03123b 100%);color:white;display:grid;place-items:center;overscroll-behavior:none;touch-action:none}
+#busy:before{content:"";position:absolute;inset:0;background-image:linear-gradient(90deg,#84bbff0e 1px,transparent 1px),linear-gradient(#84bbff0e 1px,transparent 1px);background-size:clamp(28px,4vmax,80px) clamp(28px,4vmax,80px);pointer-events:none}
+#sky{position:absolute;inset:0;display:block;width:100%;height:100%}
+#orbit{display:none;position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
+#busy .fallback{text-align:center;border-radius:20px;padding:30px}
+#busy .fallback b{font-size:clamp(21px,5vw,52px)}
+#busy .fallback p{font-size:clamp(16px,3vw,24px)}
+#busy.drawing .fallback,#busy.playing .fallback{display:none}
+#busy.playing #orbit{display:block}
+body.working,html.working{overflow:hidden;overscroll-behavior:none}
+/* A single policy is available from the form, the result and the printed footer. */
+#policyLink{
+  display:flex;width:fit-content;max-width:100%;gap:6px;margin:5px auto -4px;
+  background:transparent;box-shadow:none;border:0;color:#133f82;
+  min-height:35px;padding:6px 9px;font-size:13px;font-weight:750;
+  text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px;
+}
+#policyLink svg{width:15px;height:15px;flex:none}
+#acceptRow{
+  display:flex;align-items:center;justify-content:space-between;gap:6px;
+  margin:10px 0 0;padding:0 6px 0 11px;background:#f1f6ff;border:1px solid #ccdbf0;
+  border-radius:12px;color:#0b305e;
+}
+#acceptRow label{
+  display:flex;align-items:center;gap:10px;flex:1;min-width:0;margin:0;
+  min-height:46px;padding:6px 0;font-size:14px;line-height:1.4;font-weight:600;cursor:pointer
+}
+#acceptTerms{width:20px;height:20px;margin:0;padding:0;flex:none;accent-color:#0b57b6;cursor:pointer}
+#reviewTerms{
+  width:auto;flex:none;min-height:44px;margin:0;background:none;box-shadow:none;
+  color:#0b4d99;font-weight:700;font-size:14px;padding:7px 8px;
+  text-decoration:underline;text-underline-offset:3px
+}
+#acceptRow:has(:checked){background:#ecf5ff;border-color:#94b8e4}
+#acceptRow,#unlock{scroll-margin-bottom:calc(14px + env(safe-area-inset-bottom,0px))}
+#acceptRow + #unlock{margin-top:10px}
+body.won #policyLink{color:#ffe193;margin-bottom:-5px}
+body.won #policyLink:focus-visible{outline-color:#ffdf89}
+#artwork{position:relative}
+#finePrint{position:absolute;bottom:0;right:0;width:29.5%;height:13.4%;padding:0;margin:0;border:0;min-height:25px;background:transparent;box-shadow:none;border-radius:5px}
+#finePrint:focus-visible,#finePrint:hover{outline:1px solid #ffebaa;outline-offset:-3px}
+#couponState{color:#ffe49e;font-weight:750;margin:12px auto 4px;text-align:center;font-size:15px}
+#couponState:empty{display:none}
+#again{display:block;width:fit-content;margin:8px auto;color:white;font-weight:650;font-size:14px}
+html.termsOpen,html.termsOpen body{overflow:hidden;overscroll-behavior:none}
+#termsDialog{
+  padding:0;margin:auto;width:min(620px,calc(100% - 26px));max-width:100%;
+  max-height:88vh;max-height:min(88dvh,calc(100dvh - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px) - 20px));
+  border-radius:22px;border:1px solid #e9c97b;background:#fbfdff;color:#19314f;
+  box-shadow:0 25px 90px #000d3980;overflow:hidden;
+}
+#termsDialog[open]{display:flex;flex-direction:column;position:fixed;inset:0;z-index:180}
+#termsDialog:not([open]){display:none}
+#termsDialog::backdrop{background:#001337bd;backdrop-filter:blur(5px)}
+.termsHead{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:18px 22px;background:linear-gradient(117deg,#061947,#0a449f);color:#fff;border-bottom:3px solid #f8cc5c;flex:none}
+.termsHead span{font-size:11px;font-weight:850;color:#ffdc87;letter-spacing:1.3px}
+#termsTitle{font-size:clamp(19px,5vw,26px);margin:3px 0 0;line-height:1.18;letter-spacing:-.45px}
+#termsClose{box-shadow:none;background:#ffffff17;color:#fff;min-width:42px;width:42px;height:42px;padding:10px;border:1px solid #ffffff61;border-radius:50%;margin:0}
+#termsClose:focus-visible{outline-color:#ffdc87}
+#termsClose:hover{background:#ffffff32}
+#termsBody{overflow-y:auto;overscroll-behavior:contain;min-height:0;padding:0 clamp(14px,4vw,26px) 22px;scrollbar-color:#86a6cf transparent}
+#termsBody:focus-visible{outline:2px solid #4874bd;outline-offset:-2px}
+#termsBody ol{padding:0 0 0 1.65em;margin:18px 0;font-size:15px;line-height:1.58}
+#termsBody li{margin:0 0 15px;overflow-wrap:anywhere}
+#termsBody li::marker,#termsBody h3{font-weight:650}
+#termsBody h3{font-size:inherit;line-height:1.4;margin:0 0 3px}
+#termsBody p{font:inherit;margin:0;color:inherit}
+#termsDone{margin:17px auto 0;max-width:280px}
+@media(max-width:430px){
+  .termsHead{padding:13px 15px}
+  #acceptRow label{font-size:13px;gap:8px}
+  #termsBody ol{padding-left:1.5em}
+}
+@media(orientation:landscape) and (max-height:500.99px){
+  body.won #panel{width:min(100%,max(224px,calc(150vh - 220px)));width:min(100%,max(224px,calc(150dvh - 220px - 1.5 * (env(safe-area-inset-top,0px) + env(safe-area-inset-bottom,0px)))))}
+  body.won #policyLink{margin-top:0;min-height:31px}
+  .termsHead{padding:8px 14px}
+}
+@media(min-width:900px) and (orientation:landscape) and (max-height:840px){
+  body:not(.won) #details{padding-block:9px}
+  body:not(.won) #panel{padding-block:14px}
+  body:not(.won) #policyLink{margin-top:2px;min-height:30px}
+  body:not(.won) #proofBox{margin-top:10px;padding:10px 12px}
+  body:not(.won) #unlock{margin-top:10px;padding-block:11px}
+}
+</style>
+</head>
+<body>
+<main>
+<div id="scenery" aria-hidden="true"></div>
+<!-- Campaign poster. Keep the exact filename including both extensions. -->
+<a id="poster" href="#panel" aria-label="Go to the SIVMOR GADGETS coupon form">
+<img id="posterImage" width="900" height="1600" src="./Sivmor cashback.webp.jpeg" fetchpriority="high" onerror="this.onerror=null;this.src='./Sivmor%20cashback.webp'" alt="SIVMOR GADGETS 2027 Advance Cashback. Up to ₹3,000 at any store.">
+</a>
+<div id="details"><section id="panel">
+<header><b>SIVMOR GADGETS</b><small>ADVANCE CASHBACK · 2027</small></header>
+<form id="claim">
+<h1>Redeem at any<br><span>SIVMOR GADGETS store.</span></h1>
+<label for="customer">Customer name</label>
+<input id="customer" autocomplete="name" minlength="2" maxlength="70" placeholder="Enter full name" required>
+<label for="mobile">Mobile number</label>
+<div class="tel"><b>+91</b><input id="mobile" type="tel" inputmode="numeric" autocomplete="tel-national" maxlength="18" placeholder="10-digit mobile number" required></div>
+<span id="phoneNote" class="note" role="status"></span>
+<label for="city">City</label>
+<input id="city" autocomplete="address-level2" minlength="2" maxlength="55" placeholder="Enter your city" required>
+<div id="proofBox">
+<a id="ig" href="https://www.instagram.com/sivmorgadgets/" target="_blank" rel="noopener noreferrer">
+<svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="6"/><circle cx="12" cy="12" r="4.5"/><circle cx="18" cy="6" r="1" fill="white"/></svg>
+@sivmorgadgets ↗</a>
+<p>Follow us on Instagram. Upload a screenshot showing <b>@sivmorgadgets</b> and <b>Following</b> to unlock your coupon.</p>
+<label class="pick"><span id="pickText">Choose screenshot</span><input type="file" id="file" accept="image/png,image/jpeg,image/webp" required></label>
+<span id="photoNote" class="note" role="status"></span>
+</div>
+<div id="acceptRow" hidden>
+  <label for="acceptTerms">
+    <input id="acceptTerms" type="checkbox" autocomplete="off" disabled required>
+    <span>I accept the Terms &amp; Conditions</span>
+  </label>
+  <button type="button" id="reviewTerms" aria-label="Read Terms &amp; Conditions" aria-haspopup="dialog" aria-controls="termsDialog">Read</button>
+</div>
+<button id="unlock" type="submit" hidden disabled>Unlock Coupon →</button>
+<span id="notice" class="note bad" role="alert"></span>
+</form>
+<div id="result" hidden tabindex="-1">
+<div id="artwork">
+  <canvas id="coupon" width="1536" height="1024" role="img"></canvas>
+  <button id="finePrint" type="button" aria-label="Terms &amp; Conditions Apply*" aria-haspopup="dialog" aria-controls="termsDialog"></button>
+</div>
+<div id="couponState" role="status"></div>
+<a id="again" href="./" hidden>Back to home</a>
+<a class="btn" id="save">Download coupon
+<svg viewBox="0 0 24 24" fill="none" aria-hidden="true" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m-5-5 5 5 5-5M4 16v3q0 2 2 2h12q2 0 2-2v-3"/></svg>
+</a>
+</div>
+<button type="button" id="policyLink" aria-haspopup="dialog" aria-controls="termsDialog">
+  <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.65" aria-hidden="true"><circle cx="10" cy="10" r="8.1"/><path d="M10 9v5M10 5.8v1.7"/></svg>
+  Terms &amp; Conditions Apply*
+</button>
+<svg id="crown" viewBox="0 0 180 32" fill="none" aria-hidden="true" focusable="false">
+ <defs>
+  <linearGradient id="foil" x2="1" y2="1"><stop stop-color="#fff4b7"/><stop offset=".46" stop-color="#ffc751"/><stop offset=".74" stop-color="#fff3b4"/><stop offset="1" stop-color="#de9023"/></linearGradient>
+ </defs>
+ <path d="M0 16H45Q51 16 57 11L63 6Q66 4 70 4H110Q114 4 117 6L123 11Q129 16 135 16H180" fill="#093174" stroke="url(#foil)" stroke-width="1.8"/>
+ <path d="M89.9 6C92 14 92 14 101 16C92 18 92 18 90 26C88 18 88 18 79 16C88 14 88 14 89.9 6Z" fill="url(#foil)"/>
+ <path d="M70 10L72 14L76 16L72 18L70 22L68 18L64 16L68 14ZM110 10L112 14L116 16L112 18L110 22L108 18L104 16L108 14Z" fill="#ffd76e"/>
+</svg>
+</section></div>
+</main>
+<dialog id="termsDialog" aria-labelledby="termsTitle">
+  <div class="termsHead">
+    <div><span>SIVMOR GADGETS</span><h2 id="termsTitle">Terms &amp; Conditions</h2></div>
+    <button type="button" id="termsClose" aria-label="Close terms" autofocus>
+      <svg viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+    </button>
+  </div>
+  <div id="termsBody" tabindex="0" role="region" aria-label="Cashback terms">
+    <ol>
+      <li><h3>About SiVMOR Gadgets</h3>
+        <p>Welcome to SiVMOR Gadgets, your trusted destination for the latest smartphones, tablets, and premium electronics across our retail stores. We are committed to delivering authentic products, competitive pricing, and a seamless shopping experience to all our customers.</p>
+      </li>
+      <li><h3>Eligibility &amp; Registration</h3>
+        <p>This exclusive cashback coupon is issued to participants who successfully register their details (name, mobile number, and city) through our official campaign form and submit a valid, genuine screenshot verifying that they follow the official SiVMOR Gadgets Instagram page (@sivmorgadgets).</p>
+      </li>
+      <li><h3>Offline Redemption Only</h3>
+        <p>Once generated upon form submission, the cashback coupon can only be redeemed offline by visiting any authorized SiVMOR Gadgets retail store in person.</p>
+      </li>
+      <li><h3>Billing Counter Verification</h3>
+        <p>At the billing counter, customers must present both the valid coupon code and the exact registered mobile number used while listing/submitting the coupon so that the store executive can verify the details prior to generating the final invoice.</p>
+      </li>
+      <li><h3>Minimum Purchase Value Criteria</h3>
+        <p>Each cashback coupon is applicable strictly on the purchase of any electronics item, mobile phone, or tablet meeting the minimum invoice value criteria. The ₹500 cashback coupon is valid on purchases of ₹20,000 or above. The ₹1,000 cashback coupon is valid on purchases of ₹30,000 or above. The ₹1,500 cashback coupon is valid on purchases of ₹35,000 or above. The ₹2,000 cashback coupon is valid on purchases of ₹40,000 or above. The ₹2,500 cashback coupon is valid on purchases of ₹50,000 or above. The ₹3,000 cashback coupon is valid on purchases of ₹60,000 or above.</p>
+      </li>
+      <li><h3>Half-Amount Cashback Option</h3>
+        <p>A special half-amount cashback option is available for customers making smaller purchases. For example, if a customer wins a ₹3,000 coupon and chooses to make a purchase worth ₹3,000, they will be eligible to receive a ₹1,500 (50%) cashback benefit on that transaction.</p>
+      </li>
+      <li><h3>Coupon Expiry &amp; Validity</h3>
+        <p>The expiry date is clearly mentioned on each coupon. Once the mentioned expiry date has passed, the coupon will automatically become invalid and cannot be redeemed, extended, or replaced under any circumstances.</p>
+      </li>
+      <li><h3>Instagram Verification</h3>
+        <p>Customers must ensure that the submitted Instagram follow screenshot is genuine, clear, and belongs to an active account. Our store team reserves the right to verify the live follow status along with the registered mobile number before applying the discount.</p>
+      </li>
+      <li><h3>General Usage Rules &amp; Non-Clubbing of Offers</h3>
+        <p>Each coupon is non-transferable, cannot be exchanged for cash, and is limited to one redemption per customer per single invoice. Any other ongoing scheme or Free of Cost (FOC) item scheme running at the store will not be valid when you avail this cashback scheme, and it cannot be clubbed with any other promotional discount or voucher unless explicitly stated by store management.</p>
+      </li>
+      <li><h3>Rights &amp; Jurisdiction</h3>
+        <p>SiVMOR Gadgets reserves the right to modify, extend, or withdraw this offer and its terms at any time without prior notice.</p>
+      </li>
+    </ol>
+    <button type="button" id="termsDone">Close</button>
+  </div>
+</dialog>
+<canvas id="fireworks" aria-hidden="true" hidden></canvas>
+<div id="busy" role="status" aria-label="Preparing your coupon" hidden>
+<div class="fallback"><b>SIVMOR GADGETS</b><p>Preparing your coupon…</p></div>
+<canvas id="sky" aria-hidden="true"></canvas>
+<video id="orbit" muted loop playsinline preload="none" aria-hidden="true"></video>
+</div>
+<script>
+'use strict';
+const $=id=>document.getElementById(id);
+const form=$('claim'), mobile=$('mobile'), file=$('file'), video=$('orbit');
+const consent=$('acceptTerms'), unlock=$('unlock');
+const art=new Image();
+let available='', proof='', submitting=false, issued=false, ready=false;
+let phoneSeq=0, photoSeq=0, timer, homeTimer, requestId='', verification;
+let acceptedFor=null;
+const note=(id,s,kind='')=>{ $(id).textContent=s; $(id).className='note '+kind; };
+const number=()=>mobile.value.replace(/[\s()+-]/g,'').replace(/^(91|0)(?=[6-9]\d{9}$)/,'');
+const valid=id=>{const t=$(id).value.trim();return t.length>=2&&!/^[=+@-]/.test(t)};
+// Remember only the most recent random receipt on this browser, never the name, phone or coupon.
+const RECEIPT_KEY='sv27:last-receipt';
+let returning=false, waitingCoupon=null;
+function lastReceipt(){
+  try{return localStorage.getItem(RECEIPT_KEY)||''}catch{return ''}
+}
+function remember(id){
+  try{localStorage.setItem(RECEIPT_KEY,id)}catch{}
+}
+function validDetails(){
+  return !!available && available===number() && valid('customer') && valid('city');
+}
+// Acceptance lives only in this page and belongs to this exact registration.
+function registrationKey(){
+  return JSON.stringify([$('customer').value,number(),$('city').value,photoSeq,TERMS_VERSION]);
+}
+function canAccept(){
+  return !issued && !returning && validDetails() && !!proof;
+}
+function accepted(){
+  return canAccept() && consent.checked && acceptedFor===registrationKey();
+}
+function resetConsent(){
+  acceptedFor=null;
+  consent.checked=false;
+}
+function refresh(){
+  const eligible=canAccept();
+  if(!eligible || acceptedFor!==registrationKey())resetConsent();
+  $('acceptRow').hidden=!eligible;
+  consent.disabled=!eligible || submitting;
+  consent.required=eligible;
+  // The Read button opens the same dialog while the acceptance row is visible.
+  $('policyLink').hidden=eligible;
+  unlock.hidden=issued || (!returning && !accepted());
+  unlock.disabled=unlock.hidden || submitting || !ready || !validDetails();
+}
+function revealControl(control){
+  if(control.hidden || issued || submitting || $('termsDialog').hasAttribute('open'))return;
+  control.scrollIntoView({block:'nearest',inline:'nearest',behavior:'auto'});
+}
+consent.onchange=()=>{
+  acceptedFor=consent.checked && canAccept() ? registrationKey() : null;
+  refresh();
+  if(accepted())revealControl(unlock);
+};
+function switchFlow(previous){
+  returning=previous;
+  $('proofBox').hidden=previous;
+  file.disabled=previous;file.required=!previous;
+  $('unlock').textContent=previous?'View my coupon →':'Unlock Coupon →';
+  if(previous){
+    ++photoSeq;verification=null;proof='';file.value='';
+    $('pickText').textContent='Choose screenshot';note('photoNote','');
+    note('phoneNote','Coupon found. Enter your registered name and city to view it.','good');
+  }
+  refresh();
+}
+function validCoupon(v){
+  return v && v.status==='ok' && /^(?:SIV|SVM)(?:-[A-Z0-9]{4}){3}$/.test(v.code)
+    && Number(v.amount)>0 && /^\d{2}\/\d{2}\/\d{4}$/.test(v.expires);
+}
+function openSavedCoupon(){
+  if(!waitingCoupon || !ready || submitting || issued || $('termsDialog').hasAttribute('open'))return;
+  const {coupon,m}=waitingCoupon;
+  waitingCoupon=null;
+  if(m!==number() || !validCoupon(coupon))return;
+  const posterY=desktopView.matches?window.scrollY:0;
+  showCoupon(coupon);
+  revealCoupon(posterY);
+}
+art.onload=()=>{ready=true;refresh();openSavedCoupon()};
+art.onerror=()=>note('notice','Coupon artwork could not load. Please refresh.','bad');
+art.src=COUPON_IMAGE;
+function posterLoaded(){
+  const src=$('posterImage').currentSrc || $('posterImage').src;
+  if(src)document.documentElement.style.setProperty('--poster-back','url('+JSON.stringify(src)+')');
+}
+$('posterImage').addEventListener('load',posterLoaded);
+if($('posterImage').complete)posterLoaded();
+// The approved four gadgets use a viewport-sized path, not a scaled video frame.
+const orbitMotion=(()=>{
+ const {sin,cos,max,min,PI}=Math, TAU=2*PI, clamp=n=>min(1,max(0,n));
+ const canvas=$('sky');
+ let g,icons,letters,run=false,raf=0,t0=0,stamp=0,width=0,height=0;
+ const markData=[["M313 12Q229 12 152.0 -10.5Q75 -33 28 -69L83 -191Q128 -159 189.5 -138.5Q251 -118 314 -118Q362 -118 391.5 -127.5Q421 -137 435.0 -154.0Q449 -171 449 -193Q449 -221 427.0 -237.5Q405 -254 369.0 -264.5Q333 -275 289.5 -284.5Q246 -294 202.5 -308.0Q159 -322 123.0 -344.0Q87 -366 64.5 -402.0Q42 -438 42 -494Q42 -554 74.5 -603.5Q107 -653 172.5 -682.5Q238 -712 337 -712Q403 -712 467.0 -696.5Q531 -681 580 -650L530 -527Q481 -555 432.0 -568.5Q383 -582 336 -582Q289 -582 259.0 -571.0Q229 -560 216.0 -542.5Q203 -525 203 -502Q203 -475 225.0 -458.5Q247 -442 283.0 -432.0Q319 -422 362.5 -412.0Q406 -402 449.5 -389.0Q493 -376 529.0 -354.0Q565 -332 587.5 -296.0Q610 -260 610 -205Q610 -146 577.0 -97.0Q544 -48 478.5 -18.0Q413 12 313 12ZM729 0V-700H891V0ZM1275 0 973 -700H1148L1412 -80H1309L1577 -700H1738L1435 0ZM1819 0V-700H1953L2251 -206H2180L2473 -700H2606L2608 0H2456L2455 -467H2483L2249 -74H2176L1937 -467H1971V0ZM3122 12Q3039 12 2968.5 -15.0Q2898 -42 2846.5 -91.0Q2795 -140 2766.5 -206.0Q2738 -272 2738 -350Q2738 -428 2766.5 -494.0Q2795 -560 2847.0 -609.0Q2899 -658 2969.0 -685.0Q3039 -712 3121 -712Q3204 -712 3273.5 -685.0Q3343 -658 3394.5 -609.0Q3446 -560 3475.0 -494.5Q3504 -429 3504 -350Q3504 -272 3475.0 -205.5Q3446 -139 3394.5 -90.5Q3343 -42 3273.5 -15.0Q3204 12 3122 12ZM3121 -126Q3168 -126 3207.5 -142.0Q3247 -158 3277.0 -188.0Q3307 -218 3323.5 -259.0Q3340 -300 3340 -350Q3340 -400 3323.5 -441.0Q3307 -482 3277.5 -512.0Q3248 -542 3208.0 -558.0Q3168 -574 3121 -574Q3074 -574 3034.5 -558.0Q2995 -542 2965.0 -512.0Q2935 -482 2918.5 -441.0Q2902 -400 2902 -350Q2902 -301 2918.5 -259.5Q2935 -218 2964.5 -188.0Q2994 -158 3034.0 -142.0Q3074 -126 3121 -126ZM3634 0V-700H3933Q4079 -700 4160.0 -632.5Q4241 -565 4241 -446Q4241 -368 4204.0 -311.5Q4167 -255 4099.0 -225.0Q4031 -195 3937 -195H3724L3796 -266V0ZM4079 0 3904 -254H4077L4254 0ZM3796 -248 3724 -324H3928Q4003 -324 4040.0 -356.5Q4077 -389 4077 -446Q4077 -504 4040.0 -536.0Q4003 -568 3928 -568H3724L3796 -645Z", 4226, 2141.0, -350.0], ["M421 12Q338 12 268.5 -14.5Q199 -41 147.5 -90.0Q96 -139 67.5 -205.0Q39 -271 39 -350Q39 -429 67.5 -495.0Q96 -561 148.0 -610.0Q200 -659 270.0 -685.5Q340 -712 424 -712Q517 -712 591.5 -681.0Q666 -650 717 -591L613 -495Q575 -535 530.0 -554.5Q485 -574 432 -574Q381 -574 339.0 -558.0Q297 -542 266.5 -512.0Q236 -482 219.5 -441.0Q203 -400 203 -350Q203 -301 219.5 -260.0Q236 -219 266.5 -188.5Q297 -158 338.5 -142.0Q380 -126 430 -126Q478 -126 523.5 -141.5Q569 -157 612 -194L704 -77Q647 -34 571.5 -11.0Q496 12 421 12ZM704 -77 556 -98V-361H704ZM1132 0 1444 -700H1604L1917 0H1747L1491 -618H1555L1298 0ZM1288 -150 1331 -273H1691L1735 -150ZM2360 0V-700H2678Q2792 -700 2879.0 -656.5Q2966 -613 3015.0 -535.0Q3064 -457 3064 -350Q3064 -244 3015.0 -165.5Q2966 -87 2879.0 -43.5Q2792 0 2678 0ZM2522 -133H2670Q2740 -133 2791.5 -159.5Q2843 -186 2871.5 -235.0Q2900 -284 2900 -350Q2900 -417 2871.5 -465.5Q2843 -514 2791.5 -540.5Q2740 -567 2670 -567H2522ZM3894 12Q3811 12 3741.5 -14.5Q3672 -41 3620.5 -90.0Q3569 -139 3540.5 -205.0Q3512 -271 3512 -350Q3512 -429 3540.5 -495.0Q3569 -561 3621.0 -610.0Q3673 -659 3743.0 -685.5Q3813 -712 3897 -712Q3990 -712 4064.5 -681.0Q4139 -650 4190 -591L4086 -495Q4048 -535 4003.0 -554.5Q3958 -574 3905 -574Q3854 -574 3812.0 -558.0Q3770 -542 3739.5 -512.0Q3709 -482 3692.5 -441.0Q3676 -400 3676 -350Q3676 -301 3692.5 -260.0Q3709 -219 3739.5 -188.5Q3770 -158 3811.5 -142.0Q3853 -126 3903 -126Q3951 -126 3996.5 -141.5Q4042 -157 4085 -194L4177 -77Q4120 -34 4044.5 -11.0Q3969 12 3894 12ZM4177 -77 4029 -98V-361H4177ZM4697 0V-700H5226V-570H4858V-130H5239V0ZM4846 -292V-418H5183V-292ZM5883 0V-568H5659V-700H6269V-568H6045V0ZM6956 12Q6872 12 6795.0 -10.5Q6718 -33 6671 -69L6726 -191Q6771 -159 6832.5 -138.5Q6894 -118 6957 -118Q7005 -118 7034.5 -127.5Q7064 -137 7078.0 -154.0Q7092 -171 7092 -193Q7092 -221 7070.0 -237.5Q7048 -254 7012.0 -264.5Q6976 -275 6932.5 -284.5Q6889 -294 6845.5 -308.0Q6802 -322 6766.0 -344.0Q6730 -366 6707.5 -402.0Q6685 -438 6685 -494Q6685 -554 6717.5 -603.5Q6750 -653 6815.5 -682.5Q6881 -712 6980 -712Q7046 -712 7110.0 -696.5Q7174 -681 7223 -650L7173 -527Q7124 -555 7075.0 -568.5Q7026 -582 6979 -582Q6932 -582 6902.0 -571.0Q6872 -560 6859.0 -542.5Q6846 -525 6846 -502Q6846 -475 6868.0 -458.5Q6890 -442 6926.0 -432.0Q6962 -422 7005.5 -412.0Q7049 -402 7092.5 -389.0Q7136 -376 7172.0 -354.0Q7208 -332 7230.5 -296.0Q7253 -260 7253 -205Q7253 -146 7220.0 -97.0Q7187 -48 7121.5 -18.0Q7056 12 6956 12Z", 7214, 3646.0, -350.0]];
+ function stops(gs,s){s.forEach((v,i)=>Array.isArray(v)?gs.addColorStop(v[0],v[1]):gs.addColorStop(i/(s.length-1),v));return gs}
+function grad(x,y,x1,y1,...s){return stops(g.createLinearGradient(x,y,x1,y1),s)}
+function radial(x,y,r,...s){return stops(g.createRadialGradient(x,y,0,x,y,r),s)}
+function opacity(o){g.globalAlpha*=clamp(o)}
+function local(x,y,ang,fn){g.save();g.translate(x,y);g.rotate(ang);fn();g.restore()}
+function shape(fill,edge,l=1){
+ if(fill){g.fillStyle=fill;g.fill()}
+ if(edge){g.strokeStyle=edge;g.lineWidth=l;g.stroke()}
+}
+function rect(x,y,w,h,r,fill,edge,l){g.beginPath();if(r && g.roundRect)g.roundRect(x,y,w,h,r);else g.rect(x,y,w,h);shape(fill,edge,l)}
+function oval(x,y,rx,ry,c,b,l){g.beginPath();g.ellipse(x,y,max(.001,rx),max(.001,ry),0,0,TAU);shape(c,b,l)}
+function dot(x,y,r,c,b,l){oval(x,y,r,r,c,b,l)}
+function stroke(points,c,l=1){g.beginPath();points.forEach(([x,y],i)=>i?g.lineTo(x,y):g.moveTo(x,y));shape(null,c,l)}
+function path(s,c,b,l=1){const p=new Path2D(s);if(c){g.fillStyle=c;g.fill(p)}if(b){g.strokeStyle=b;g.lineWidth=l;g.stroke(p)}}
+function shine(x,y,w,h,c){
+ local(x,y,0,()=>{g.scale(w,h);rect(-1,-1,2,2,0,radial(0,0,1,c,c.slice(0,7)+'00'))})
+}
+function display(x,y,w,h,r,key){
+ g.save();rect(x,y,w,h,r,'#031933');g.clip();
+ rect(x,y,w,h,0,grad(x,y,x+w,y+h,...key))
+ for(let a=0;a<4;a++){
+  const s=w*(.4+.18*a)
+  oval(x+w*.06,y+h*.9,s,s*1.3,grad(x,y,x+s,y+h,'#ffffff00','#ffffff03','#ffffff24'),a===1?'#c0e5ffa5':'#b3d9ff50',.9,-.45)
+ }
+ shine(x+w*.8,y+h*.7,w*.85,h*.65,'#1956ff89')
+ g.restore()
+}
+function phone(){
+ const shell=grad(-22,-32,20,28,'#d7edff','#587a96','#9bbdca','#476583','#f8fffb')
+ rect(-21,-36,43,76,9,'#1c395a','#82bbcf',.8)
+ rect(-23,-38,44,76,9,'#030d1c',shell,2.2)
+ display(-20.5,-35,39,70,7,['#14d6ff','#3762ef','#210a84','#e4acff'])
+ rect(-9,-33,15,4.7,2.5,'#040719')
+ dot(2.8,-30.5,.7,'#3d4d67')
+ rect(-7,31,12,1.25,.6,'#e6e6ff')
+}
+function laptop(){
+ const shell=grad(-37,-36,35,22,'#ffffff','#517887','#b6cedd','#345771')
+ rect(-39,-28,78,52,5,'#101a26',shell,2)
+ display(-36.3,-25,72.6,45.6,2,['#071882','#37a9fa','#1d4fd6','#10104d'])
+ path('M-38 23L38 23L47 30Q47 33 43 33H-43Q-47 33 -47 30Z',grad(0,23,0,33,'#aac5da','#7691a0','#cce3ed','#4c7490'))
+ path('M-32 24H32L35 27H-35Z','#1a3248')
+ rect(-8,28,16,1.7,1,'#ccedee')
+ dot(0,-23.5,1,'#162833')
+}
+function watch(){
+ const band=grad(-15,0,15,0,'#1d3043','#415779','#162b45')
+ rect(-14,-40,28,80,8,band,'#95c3dc',1)
+ rect(21,-10,5,13,2.5,'#c1ecf4')
+ rect(-22,-25,45,51,13,'#000713',grad(-20,-12,24,12,'#f8f8ff','#43657d','#98c9e5','#edf9fd'),2.6)
+ ;['#fe4774','#ffdd39','#18bde9'].forEach((co,i)=>{
+  g.beginPath();g.arc(.6,0,15-i*4.1,-PI/2,PI*(1.23-i*.32));shape(null,co,3.1);
+ })
+}
+function headphones(){
+ const metal=grad(-32,-28,29,35,'#f0fdff','#94b3be','#314259','#97c9d8')
+ path('M-31 7C-40 -48 38 -48 31 7',null,metal,8.1)
+ path('M-31 4C-35 -38 35 -38 31 4',null,'#182d3c',4)
+ for(let i of [-1,1])local(27*i,15,i*.27,()=>{
+  rect(-11,-17,22,36,10,grad(-9,-11,9,14,'#d5f4f7','#618eaf','#1b364e'),'#c3f3ff',1.3)
+  rect(i>0?-12:1,-17,11,36,5,'#0a1a29','#6d9ba7',1)
+  lineMark(i)
+ })
+ function lineMark(i){rect(i*6-1,-7,2,13,1,'#81cfff')}
+}
+
+ function sprites(){
+   letters=markData.map(([outline,...metrics])=>[new Path2D(outline),...metrics]);
+   icons=[phone,laptop,watch,headphones].map((draw,i)=>{
+     const s=document.createElement('canvas');s.width=480;s.height=480;
+     g=s.getContext('2d');g.translate(240,240);g.scale(4,4);g.lineJoin=g.lineCap='round';
+     dot(0,2.6,48,'#00143e99');
+     dot(0,0,46,radial(-12,-15,68,'#225dc6','#031e57'),grad(-30,-35,30,35,'#cdf3ff','#6cabff','#4b97fe','#e6f7ff'),1.55);
+     const factor=[.99,.85,.91,.96][i];
+     g.scale(factor,factor);draw();return s;
+   });
+ }
+ function title(x,y,w){
+   local(x,y,0,()=>{
+     function word(i,y,width,colors,edge){
+       const [glyph,actual,mx,my]=letters[i];
+       local(0,y,0,()=>{
+         const scale=width/actual;
+         g.scale(scale,scale);g.translate(-mx,-my);
+         g.fillStyle=grad(0,my-350,0,my+350,...colors);
+         g.strokeStyle=g.fillStyle;g.lineWidth=edge;
+         g.stroke(glyph);g.fill(glyph);
+       });
+     }
+     word(0,-.045*w,w,['#002e80','#082771'],24);
+     word(0,-.058*w,w,['#fff','#f8fbff','#c5dfff'],20);
+     word(1,.102*w,w*.62,['#fffb9e','#ffdc48','#ffbb21'],12);
+     for(const sign of [-1,1])stroke([[sign*w*.35,w*.102],[sign*w*.47,w*.102]],'#ffdd60',max(1,w*.005));
+   })
+ }
+ function ring(cx,cy,rx,ry,r,t){
+   const a=t*TAU;
+   const size=max(1,min(3,r/43));
+   oval(cx,cy,rx,ry,null,'#8acbff9e',size);
+   oval(cx,cy,rx+r*.31,ry+r*.29,null,'#99caff36',.85*size);
+   g.setLineDash([1.2*size,7*size]);oval(cx,cy,rx-r*.32,ry-r*.32,null,'#92d0ff82',size);g.setLineDash([]);
+   for(let j=0;j<32;j++){
+     const b=j*TAU/32;
+     dot(cx+(rx+.31*r)*cos(b),cy+(ry+.29*r)*sin(b),j%4===0?.04*r:.017*r,'#b8dcffc9')
+   }
+   for(let i=0;i<4;i++){
+     const b=a+PI*.5*i+.27;
+     const x=cx+rx*cos(b),y=cy+ry*sin(b);
+     const radius=r*(.8+.15*Math.abs(sin(b))+.04*sin(b));
+     for(let n=0;n<26;n++){
+       const angle=b-n*.033;
+       opacity(1-n/26);
+       stroke([[cx+rx*cos(angle-.035),cy+ry*sin(angle-.035)],[cx+rx*cos(angle),cy+ry*sin(angle)]],
+         '#81cfff',size*(1.8-n/19));
+       g.globalAlpha=1;
+     }
+     local(x,y,sin(2*b+i)*.14+[ -.21,.025,-.08,-.08 ][i],()=>{
+       shine(0,0,radius*1.57,radius*1.57,'#51baff9e');
+       const wh=radius*120/46;
+       g.drawImage(icons[i],-wh/2,-wh/2,wh,wh)
+     })
+   }
+ }
+ function frame(t){
+   const w=width,h=height,m=min(w,h),cx=w/2,cy=h*.45;
+   const r=m*.111;
+   const rx=.5*w-.045*w-.84*r, ry=h*.381-r;
+   const logoW=min(w*.544,h*.81,2*(rx-1.02*r),3.8*(ry-r));
+   g.clearRect(0,0,w,h);
+   const a=t*TAU;
+   shine(cx,cy,rx,ry,'#4384ff36');
+   for(let j=0;j<72;j++){
+     const x=((j*71.958+.5)%1)*w+7*sin(a+j),y=((j*32.391+.3)%1)*h+8*cos(a+j);
+     g.globalAlpha=.45+.34*sin(2*a+j);
+     dot(x,y,(.65+Math.abs(sin(j*31)))*min(1.55,m/400),j%12===0?'#ffd874':'#bae4ff')
+   }
+   g.globalAlpha=1;
+   title(cx,cy,logoW);
+   ring(cx,cy,rx,ry,r,t);
+   const size=min(34,w*.047,h*.048);
+   g.font='500 '+size+'px system-ui, sans-serif';g.textAlign='left';g.textBaseline='middle';
+   const s='Preparing your coupon',len=g.measureText(s).width;
+   const tx=cx-len*.5-size*.61,ty=h*.91;
+   g.fillStyle='#f5f9ff';g.fillText(s,tx,ty);
+   for(let j=0;j<3;j++){
+     const wave=.5+.5*cos(3*a-j);
+     g.globalAlpha=.5+.5*wave;
+     dot(tx+len+size*(.35+.4*j),ty+size*(.19-.23*wave),size*.108,'#ffda45')
+   }
+   g.globalAlpha=1
+ }
+ function sizeToPage(){
+   if(!run)return;
+   const w=canvas.clientWidth,h=canvas.clientHeight;
+   if(!w||!h)return;
+   const ratio=min(2,window.devicePixelRatio||1,Math.sqrt(3560000/(w*h)));
+   width=w;height=h;
+   canvas.width=Math.round(w*ratio);canvas.height=Math.round(h*ratio);
+   g=canvas.getContext('2d');g.setTransform(canvas.width/w,0,0,canvas.height/h,0,0);
+   g.lineCap=g.lineJoin='round';
+   frame(((performance.now()-t0)/4800)%1);
+ }
+ function tick(now){
+   if(!run)return;
+   if(now-stamp>=1000/61){
+     frame(((now-t0)/4800)%1);stamp=now;
+   }
+   raf=requestAnimationFrame(tick);
+ }
+ function stop(){
+   run=false;cancelAnimationFrame(raf);
+   window.removeEventListener('resize',sizeToPage);
+   window.visualViewport?.removeEventListener('resize',sizeToPage);
+   $('busy').classList.remove('drawing');
+ }
+ function start(reduce){
+   if(!icons)sprites();
+   run=true;t0=performance.now();stamp=0;
+   sizeToPage();
+   if(!width||!height)throw Error('No drawing surface');
+   $('busy').classList.add('drawing');
+   window.addEventListener('resize',sizeToPage);
+   window.visualViewport?.addEventListener('resize',sizeToPage);
+   if(!reduce)raf=requestAnimationFrame(tick);
+ }
+ return {start,stop}
+})();
+function loading(on){
+  const busy=$('busy');
+  if(on)document.activeElement?.blur?.();
+  busy.hidden=!on;
+  document.querySelector('main').inert=on;
+  document.documentElement.classList.toggle('working',on);
+  document.body.classList.toggle('working',on);
+  if(on){
+    const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+    try{orbitMotion.start(reduce)}
+    catch{
+      orbitMotion.stop();
+      if(!reduce){
+        video.muted=true;video.src=ANIMATION;
+        video.onplaying=()=>{if(!busy.hidden)busy.classList.add('playing')};
+        video.onerror=()=>busy.classList.remove('playing');
+        video.play().catch(()=>busy.classList.remove('playing'))
+      }
+    }
+  }else{
+    orbitMotion.stop();video.pause();busy.classList.remove('playing');
+  }
+}
+
+async function send(action,data){
+  const controller=new AbortController(), alarm=setTimeout(()=>controller.abort(),65000);
+  try{
+    const r=await fetch(API,{method:'POST',headers:{'Content-Type':'text/plain;charset=UTF-8'},
+      body:JSON.stringify({action,...data}),signal:controller.signal,credentials:'omit'});
+    if(!r.ok)throw Error();
+    return await r.json();
+  }finally{clearTimeout(alarm)}
+}
+function checkPhone(){
+  if(issued || submitting)return;
+  const m=number(),seq=++phoneSeq;
+  clearTimeout(timer);
+  waitingCoupon=null;available='';requestId='';
+  note('phoneNote','');note('notice','');
+  switchFlow(false);
+  if(!/^[6-9]\d{9}$/.test(m)){
+    if(m.length>=10)note('phoneNote','Enter a valid 10-digit Indian mobile number.','bad');
+    return;
+  }
+  note('phoneNote','Checking number…');
+  timer=setTimeout(async()=>{
+    try{
+      const answer=await send('check',{mobile:m,receipt:lastReceipt()});
+      if(seq!==phoneSeq || m!==number() || issued)return;
+      if(validCoupon(answer) && answer.repeat){
+        available=m;switchFlow(true);
+        waitingCoupon={coupon:answer,m};
+        openSavedCoupon();
+      }else if(answer.status==='duplicate'){
+        available=m;switchFlow(true);
+      }else if(answer.status==='free'){
+        available=m;note('phoneNote','✓ Mobile number available','good');
+      }else throw Error();
+    }catch{
+      if(seq===phoneSeq && !issued)note('phoneNote','Unable to check. Tap the mobile field to retry.','bad');
+    }
+    refresh();
+  },280);
+}
+mobile.oninput=checkPhone;
+mobile.onfocus=()=>{if(!available && $('phoneNote').classList.contains('bad'))checkPhone()};
+form.oninput=e=>{
+  if(e?.target===consent)return;
+  resetConsent();
+  refresh();
+};
+window.addEventListener('pageshow',()=>{
+  if(issued)return;
+  resetConsent();
+  if(mobile.value && number()!==available)checkPhone();
+  else refresh();
+});
+refresh();
+async function compress(f){
+  if(!f || f.size>25*1024*1024 || !/^image\/(png|jpeg|webp)$/.test(f.type))throw Error();
+  const img=new Image(),url=URL.createObjectURL(f);
+  try{
+    img.src=url;await img.decode();
+    const c=document.createElement('canvas'),g=c.getContext('2d');
+    let scale=Math.min(1,1600/img.naturalHeight,1100/img.naturalWidth);
+    for(let i=0;i<5;i++,scale*=.82){
+      c.width=Math.round(img.naturalWidth*scale);c.height=Math.round(img.naturalHeight*scale);
+      g.fillStyle='#fff';g.fillRect(0,0,c.width,c.height);g.drawImage(img,0,0,c.width,c.height);
+      for(const q of [.86,.75,.63]){
+        const data=c.toDataURL('image/jpeg',q).split(',')[1];
+        if(data.length<=204800)return data;
+      }
+    }
+    throw Error();
+  }finally{URL.revokeObjectURL(url)}
+}
+const errors={
+  used:'This screenshot was already used. Upload your own screenshot.',
+  mismatch:'Show @sivmorgadgets and the Following button in one clear screenshot.',
+  invalid:'Please check your details and upload a valid screenshot.',
+  busy:'Please tap Unlock Coupon again.',
+  error:'Could not connect. Please try again.'
+};
+// Optional quick check on the phone. Apps Script always checks the screenshot itself.
+let workerPromise;
+function warmUp(){
+  if(!window.Tesseract)return null;
+  if(!workerPromise)workerPromise=Tesseract.createWorker('eng').then(async w=>{
+    await w.setParameters({tessedit_pageseg_mode:'11'});return w;
+  }).catch(()=>null);
+  return workerPromise;
+}
+$('ig').addEventListener('click',warmUp);
+file.addEventListener('click',warmUp);
+function matches_(text) {
+  const t=String(text).replace(/\s+/g,' ');
+  // Exclude the account's numeric "following" statistic.
+  const buttons=t.replace(/(?:\bfollowers\b[\s,|:]*|\b\d[\d,.]*\s*[KM]?\s*)following\b/gi,' ');
+  return /(?:^|[^a-z0-9._])@?sivmorgadgets(?![a-z0-9._])/i.test(t) && /\bfollowing\b/i.test(buttons);
+}
+
+async function quickCheck(photo){
+  try{
+    const w=await warmUp();if(!w)return false;
+    const r=await w.recognize('data:image/jpeg;base64,'+photo);
+    return matches_(r.data.text);
+  }catch{return false}
+}
+file.onchange=async()=>{
+  if(issued || returning || submitting)return;
+  const seq=++photoSeq, f=file.files[0];
+  proof='';refresh();note('notice','');note('photoNote','Checking screenshot…');
+  $('pickText').textContent='Change screenshot';
+  let photo;
+  try{photo=await compress(f)}
+  catch{if(seq===photoSeq){file.value='';note('photoNote','Choose a JPG, PNG or WebP screenshot under 25 MB.','bad')}return}
+  if(seq!==photoSeq)return;
+  verification=send('verify',{photo}).catch(()=>({status:'error'}));
+  let pending=true;
+  quickCheck(photo).then(ok=>{
+    if(ok && pending && seq===photoSeq)note('photoNote','Screenshot received. Verifying…');
+  });
+  const {status}=await verification;pending=false;
+  if(seq!==photoSeq)return;
+  if(status==='verified'){proof=photo;note('photoNote','✓ Screenshot verified','good')}
+  else{proof='';file.value='';note('photoNote',errors[status]||errors.error,'bad')}
+  refresh();
+  if(canAccept() && !['customer','mobile','city'].includes(document.activeElement?.id)){
+    revealControl($('acceptRow'));
+  }
+  if(status==='used' && !submitting && !returning && available===number())checkPhone();
+};
+// The three editable text areas on the 1536 × 1024 White & Blue PNG.
+function paint(canvas,background,v){
+  const g=canvas.getContext('2d');
+  g.drawImage(background,0,0,1536,1024);
+  function fit(str,x,y,w,h,ink,bold){
+    g.save();g.font='700 180px "Inter", "Roboto", "Segoe UI", "DejaVu Sans", Arial, sans-serif';g.textAlign='left';g.textBaseline='alphabetic';
+    const m=g.measureText(str), a=m.actualBoundingBoxAscent||134,d=m.actualBoundingBoxDescent||0;
+    const left=m.actualBoundingBoxLeft||0, right=m.actualBoundingBoxRight||m.width;
+    const sy=Math.min(h/(a+d+bold),1.45*w/(left+right+bold)), sx=Math.min(w/(left+right+bold),sy*1.12);
+    g.translate(x+w/2,y+h/2);g.scale(sx,sy);
+    g.fillStyle=g.strokeStyle=ink;g.lineJoin='round';g.lineWidth=bold;
+    const dx=(left-right)/2, dy=(a-d)/2;
+    g.strokeText(str,dx,dy);g.fillText(str,dx,dy);g.restore();
+  }
+  fit('Expires on '+v.expires,1030,48,456,36,'#041848',2);
+  fit('₹'+Number(v.amount).toLocaleString('en-IN'),31,382,592,211,'#020eb4',3);
+  fit(v.code,43,921,1000,65,'#ffffff',4);
+}
+// Blue and gold fireworks play once, after successful issuance.
+function startFireworks(){
+  const canvas=$('fireworks');
+  if(!canvas || document.hidden || matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+  let g,w,h,dpr,scale,bursts=[],raf=0,closed=false;
+  const begin=performance.now(), random=Math.random, tau=2*Math.PI;
+  const colors=[
+    ['#ffac28','#ffe16b','#fff3b0','#fffdf2'],
+    ['#428bff','#32d3ff','#beeaff','#ffffff'],
+    ['#ff903e','#ffbf54','#fff3a0','#fffcf5']
+  ];
+  // Each row gives the centre, burst time in seconds, radius and colour family.
+  const mobile=[
+    [.19,.17,.08,.258,0],[.79,.15,.33,.276,1],[.12,.77,.55,.271,1],
+    [.83,.81,.75,.29,0],[.49,.105,1.05,.2,2],[.045,.45,1.26,.20,0],
+    [.95,.37,1.46,.21,1],[.47,.845,1.68,.272,0]
+  ];
+  const wide=[
+    [.13,.22,.09,.211,0],[.85,.16,.28,.195,1],[.45,.21,.51,.255,2],
+    [.66,.75,.69,.225,0],[.18,.75,.87,.214,1],[.954,.58,1.1,.194,0],
+    [.56,.33,1.32,.236,1],[.34,.65,1.48,.244,0],[.71,.13,1.69,.179,2]
+  ];
+  function resize(){
+    w=canvas.clientWidth;h=canvas.clientHeight;
+    if(!w||!h){stop();return}
+    dpr=Math.min(window.devicePixelRatio||1,2,Math.sqrt(3000000/(w*h)));
+    canvas.width=Math.round(w*dpr);canvas.height=Math.round(h*dpr);
+    g=canvas.getContext('2d');if(!g){stop();return}
+    g.setTransform(canvas.width/w,0,0,canvas.height/h,0,0);
+    g.lineCap='round';
+    const side=Math.min(w,h);
+    scale=Math.min(1.65,Math.max(.83,side/430));
+    const count=side<550?43:66;
+    bursts=(w<h?mobile:wide).map(([px,py,at,size,family],j)=>{
+      const radius=side*size;
+      const sparks=Array.from({length:count},(_,i)=>{
+        const a=tau*(i+random()*.68)/count;
+        const distance=radius*(i%3===0?.36+random()*.32:.75+random()*.39);
+        return {dx:distance*Math.cos(a),dy:distance*Math.sin(a),
+          color:colors[family][i%4],age:.79+random()*.49,weight:.65+random()*.85,
+          glint:i%7===0,phase:random()*tau};
+      });
+      return {x:px*w,y:py*h,radius,at,sparks,pal:colors[family],drift:(j%2?1:-1)*radius*.29};
+    });
+  }
+  function line(x,y,X,Y,c,width,alpha){
+    g.globalAlpha=alpha;g.strokeStyle=c;g.lineWidth=width*scale;
+    g.beginPath();g.moveTo(x,y);g.lineTo(X,Y);g.stroke();
+  }
+  function glow(x,y,r,c,opacity){
+    const grad=g.createRadialGradient(x,y,0,x,y,r);
+    grad.addColorStop(0,c);grad.addColorStop(1,c+'00');
+    g.globalAlpha=opacity;g.fillStyle=grad;g.fillRect(x-r,y-r,r*2,r*2);
+  }
+  function star(x,y,r,c,alpha){
+    g.fillStyle=c;g.globalAlpha=alpha;g.beginPath();
+    g.moveTo(x,y-r);g.lineTo(x+r*.17,y-r*.17);g.lineTo(x+r*.82,y);
+    g.lineTo(x+r*.17,y+r*.17);g.lineTo(x,y+r);g.lineTo(x-r*.17,y+r*.17);
+    g.lineTo(x-r*.82,y);g.lineTo(x-r*.17,y-r*.17);g.closePath();g.fill();
+  }
+  function draw(b,t){
+    if(t<-.40 || t>1.29)return;
+    const {x,y,pal,radius}=b;
+    if(t<0){
+      const p=-t/.40;
+      const rocketY=k=>y+(h-y+12)*k*(.68+.32*k);
+      const rocketX=k=>x+b.drift*k;
+      for(let i=0;i<10;i++){
+        const k=p+.021*i;
+        line(rocketX(k),rocketY(k),rocketX(k+.021),rocketY(k+.021),pal[1],1.9-.13*i,.8-.075*i);
+      }
+      glow(rocketX(p),rocketY(p),10*scale,pal[1],.6);
+      star(rocketX(p),rocketY(p),4.5*scale,pal[3],.95);
+      return;
+    }
+    const R=radius,gravity=.44*R*t*t;
+    if(t<.44){
+      const f=1-t/.44;
+      glow(x,y,R*(.28+.51*t),pal[1],.48*f*f);
+      star(x,y,11*scale*f,pal[3],.96*f);
+    }
+    const progress=1-Math.exp(-3.28*t);
+    const prev=Math.max(0,t-.071),trail=1-Math.exp(-3.28*prev);
+    const pastGravity=.44*R*prev*prev;
+    for(const s of b.sparks){
+      const life=t/s.age;
+      if(life>=1)continue;
+      const X=x+s.dx*progress,Y=y+s.dy*progress+gravity;
+      const tx=x+s.dx*trail,ty=y+s.dy*trail+pastGravity;
+      const shine=.77+.23*Math.sin(t*18+s.phase);
+      const alpha=Math.min(1,1.54*(1-life))*shine;
+      const weight=s.weight*(1.13-life*.55);
+      line(tx,ty,X,Y,s.color,weight*3.15,alpha*.17);
+      line(tx,ty,X,Y,s.color,weight,alpha);
+      line(X,Y,X+.15,Y+.15,pal[3],weight*1.8,alpha);
+      if(s.glint && t>.10){
+        star(X,Y,scale*(1+shine*3.9),s.color,alpha);
+        const j=Math.max(0,t-.16),q=1-Math.exp(-3.28*j);
+        star(x+s.dx*q,y+s.dy*q+.44*R*j*j,scale*2.1,pal[2],alpha*.76);
+      }
+    }
+  }
+  function stop(){
+    if(closed)return;
+    closed=true;cancelAnimationFrame(raf);
+    window.removeEventListener('resize',resize);
+    document.removeEventListener('visibilitychange',onVisibility);
+    canvas.hidden=true;canvas.width=canvas.height=1;
+    bursts=[];
+  }
+  function onVisibility(){if(document.hidden)stop()}
+  function frame(now){
+    if(closed)return;
+    const t=(now-begin)/1000;
+    if(t>3){stop();return}
+    g.clearRect(0,0,w,h);
+    g.globalCompositeOperation='lighter';
+    for(const b of bursts)draw(b,t-b.at);
+    raf=requestAnimationFrame(frame);
+  }
+  try{
+    canvas.hidden=false;resize();if(closed)return;
+    window.addEventListener('resize',resize);
+    document.addEventListener('visibilitychange',onVisibility);
+    raf=requestAnimationFrame(frame);
+  }catch{stop()}
+}
+
+const desktopView=matchMedia('(min-width:900px) and (orientation:landscape) and (min-height:501px)');
+// Keep the customer's place on desktop. Phones start at the coupon every time.
+function revealCoupon(posterY){
+  if(location.hash){
+    try{history.replaceState(null,'',location.pathname+location.search)}catch{}
+  }
+  $('result').focus({preventScroll:true});
+  const y=desktopView.matches ? posterY : 0;
+  window.scrollTo(0,y);
+  requestAnimationFrame(()=>{
+    if(Math.abs(window.scrollY-y)>1)window.scrollTo(0,y);
+    if(!$('save').hidden)startFireworks();
+  });
+}
+// Rotation or window resizing can change which element is first on the page.
+function layoutChanged(){
+  if(issued)window.scrollTo(0,0);
+}
+if(desktopView.addEventListener)desktopView.addEventListener('change',layoutChanged);
+else desktopView.addListener?.(layoutChanged);
+
+function showCoupon(v){
+  const c=$('coupon');
+  paint(c,art,v);
+  const status={expired:'Expired',redeemed:'Already redeemed',inactive:'Inactive'}[v.state]||'';
+  $('couponState').textContent=status ? status+' · This coupon cannot be redeemed.' : '';
+  c.setAttribute('aria-label','SIVMOR GADGETS ₹'+v.amount+', '+v.code+', expires on '+v.expires+(status?', '+status:''));
+  const a=$('save');
+  a.hidden=!!status;
+  $('again').hidden=!status;
+  if(!status){a.href=c.toDataURL('image/png');a.download=v.code+'.png'}
+  issued=true;form.hidden=true;$('result').hidden=false;
+  $('poster').removeAttribute('href');
+  $('poster').removeAttribute('aria-label');
+  document.body.classList.add('won');
+}
+form.onsubmit=async e=>{
+  e.preventDefault();refresh();
+  if(unlock.disabled || (!returning && !accepted()))return;
+  const posterY=desktopView.matches ? window.scrollY : 0;
+  const details={name:$('customer').value.trim(),mobile:number(),city:$('city').value.trim()};
+  const lookup=returning;
+  let checkAfterSubmit=false;
+  submitting=true;refresh();note('notice','');loading(true);
+  try{
+    let v;
+    if(lookup){
+      v=await send('lookup',{...details,receipt:lastReceipt()});
+    }else{
+      if((await verification)?.status!=='verified' || !accepted())return;
+      if(!requestId)requestId=Array.from(crypto.getRandomValues(new Uint8Array(16)),b=>b.toString(16).padStart(2,'0')).join('');
+      v=await send('issue',{...details,photo:proof,id:requestId,
+        termsAccepted:consent.checked,termsVersion:TERMS_VERSION});
+    }
+    if(validCoupon(v)){
+      if(!lookup && !v.repeat)remember(requestId);
+      showCoupon(v);
+    }else if(['details','wait','duplicate'].includes(v.status)){
+      switchFlow(true);
+      note('notice',v.status==='wait'?'Please wait two minutes before trying again.':
+        v.status==='details'?'Please check the name, mobile number and city used at registration.':
+        'Use your registered name and city to view your coupon.','bad');
+    }else if(v.status==='not_found'){
+      available='';note('phoneNote','No coupon found. Tap the mobile field to check again.','bad');switchFlow(false);
+    }else if(v.status==='terms_required'){
+      resetConsent();
+      note('notice','Please refresh this page and accept the current Terms & Conditions.','bad');
+    }else if(v.status==='id_conflict'){
+      requestId='';note('notice','Please tap Unlock Coupon again.','bad');
+    }else if(!lookup && ['mismatch','used','invalid'].includes(v.status)){
+      proof='';file.value='';note('photoNote',errors[v.status],'bad');
+      if(v.status==='used')checkAfterSubmit=true;
+    }else note('notice',errors[v.status]||errors.error,'bad');
+  }catch{note('notice','Please try again with the same details.','bad')}
+  finally{
+    loading(false);submitting=false;refresh();
+    if(issued)revealCoupon(posterY);
+    else if(checkAfterSubmit)checkPhone();
+  }
+};
+
+// Both screens and the printed terms area use the same accessible dialog.
+const terms=$('termsDialog');
+let opener=null,returnAfterTerms=false;
+function readTerms(e){
+  if(submitting || terms.hasAttribute('open'))return;
+  opener=e.currentTarget;
+  if(typeof terms.showModal==='function')terms.showModal();
+  else{terms.setAttribute('open','');document.querySelector('main').inert=true}
+  document.documentElement.classList.add('termsOpen');
+  $('termsBody').scrollTop=0;
+  $('termsClose').focus({preventScroll:true});
+}
+function termsClosed(){
+  document.documentElement.classList.remove('termsOpen');
+  document.querySelector('main').inert=false;
+  if(opener===$('policyLink') && opener.hidden && !issued)opener=$('reviewTerms');
+  opener?.focus({preventScroll:true});opener=null;
+  if(returnAfterTerms)return returnHome();
+  openSavedCoupon();
+}
+function closeTerms(){
+  if(typeof terms.close==='function')terms.close();
+  else{terms.removeAttribute('open');termsClosed()}
+}
+$('policyLink').onclick=$('reviewTerms').onclick=$('finePrint').onclick=readTerms;
+$('termsClose').onclick=$('termsDone').onclick=closeTerms;
+terms.addEventListener('close',termsClosed);
+terms.addEventListener('click',e=>{
+  if(e.target!==terms)return;
+  const r=terms.getBoundingClientRect();
+  if(e.clientX<r.left || e.clientX>r.right || e.clientY<r.top || e.clientY>r.bottom)closeTerms();
+});
+terms.addEventListener('keydown',e=>{
+  if(e.key==='Escape' && !terms.close)closeTerms();
+});
+function returnHome(){
+  if(terms.hasAttribute('open')){returnAfterTerms=true;return}
+  form.reset();location.replace(location.pathname+'?new='+Date.now());
+}
+$('save').onclick=()=>{
+  if(!homeTimer)homeTimer=setTimeout(returnHome,15000);
+};
+</script>
+<script src="./showroom.js" data-mobile="./showroom.mp4" data-desktop="./showroom-wide.mp4"></script>
+</body>
+</html>
