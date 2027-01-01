@@ -1,37 +1,4 @@
-<!doctype html>
-<html lang="en-IN">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#061c4d">
-<title>SIVMOR GADGETS | Advance Cashback 2027</title>
-<script>
-const API = 'https://script.google.com/macros/s/AKfycbwy4001gSWTkgdg9Tf_bor4jb7G6290udiGPNEEAKaZhNtY0OU2yQOXq7GWZukY7rYaZw/exec';
-const COUPON_IMAGE = './coupon.png';  // Replace this PNG, keep the filename.
-const ANIMATION = './orbit.mp4';      // Older browser fallback for the full-screen Gadget Orbit.
-</script>
-<script async src="https://cdn.jsdelivr.net/npm/tesseract.js@7.0.0/dist/tesseract.min.js" crossorigin="anonymous"
- integrity="sha384-2BQ3U3OdKOb0Uczxqr41I9UvZkzr4V9Hv8uSzMMZAlmhsFClvdZX5wi5fDCzG+tM"></script>
-<style>
-*{box-sizing:border-box}
-[hidden]{display:none!important}
-:root{font:16px/1.4 system-ui,-apple-system,"Segoe UI",sans-serif;color:#0a244d}
-header{display:flex;align-items:center;justify-content:space-between;gap:8px;padding-bottom:16px;border-bottom:1px solid #d0daeb}
-header b{font-size:clamp(16px,1.65vw,21px);letter-spacing:-.9px;color:#092f68;font-weight:950}
-header small{font-size:10px;letter-spacing:.6px;color:#815601;font-weight:900;text-align:right}
-h1{font-size:clamp(25px,2.35vw,34px);font-style:italic;line-height:1.1;letter-spacing:-1.2px;font-weight:950;margin:20px 0}
-h1 span{color:#0c58ae}
-label{display:block;font-weight:750;font-size:14px;margin:13px 0 5px}
-input,button,.btn{font:inherit}
-input{display:block;width:100%;height:46px;border:1px solid #b8cbe1;border-radius:11px;background:#ffffffd9;color:#10294c;padding:0 13px}
-input:focus-visible,button:focus-visible,a:focus-visible,.pick:focus-within{outline:3px solid #4285ed;outline-offset:2px}
-.tel{position:relative}
-.tel b{position:absolute;left:13px;top:12px;font-size:15px;color:#145290}
-#mobile{padding-left:53px}
-#proofBox{background:#f0f5ff;border:1px dashed #91aace;padding:14px;margin-top:17px;border-radius:14px}
-#ig{display:inline-flex;align-items:center;gap:9px;color:#942366;font-weight:800;text-decoration:none}
-#ig svg{width:29px;height:29px;border-radius:8px;background:radial-gradient(circle at 26% 106%,#ffd25e,#fc284d 46%,#922cbf 76%,#515bd4);padding:4px}
-p{font-size:13px;margin:7px 0 12px;line-height:1.5}
+
 button,.btn,.pick{display:flex;align-items:center;justify-content:center;cursor:pointer;font-weight:800;border:0;border-radius:12px}
 button,.btn{padding:14px 8px;text-decoration:none;width:100%;margin-top:17px;color:#051f48;background:linear-gradient(105deg,#ffb71e,#ffe68b,#ffc131);box-shadow:0 6px 14px #eab02526}
 button:disabled{cursor:not-allowed;opacity:.55}
@@ -195,6 +162,69 @@ body.won #panel{padding-top:clamp(20px,1.8vw,29px)}
 #busy.drawing .fallback,#busy.playing .fallback{display:none}
 #busy.playing #orbit{display:block}
 body.working,html.working{overflow:hidden;overscroll-behavior:none}
+/* A single policy is available from the form, the result and the printed footer. */
+#policyLink{
+  display:flex;width:fit-content;max-width:100%;gap:6px;margin:5px auto -4px;
+  background:transparent;box-shadow:none;border:0;color:#133f82;
+  min-height:35px;padding:6px 9px;font-size:13px;font-weight:750;
+  text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px;
+}
+#policyLink svg{width:15px;height:15px;flex:none}
+body.won #policyLink{color:#ffe193;margin-bottom:-5px}
+body.won #policyLink:focus-visible{outline-color:#ffdf89}
+#artwork{position:relative}
+#finePrint{position:absolute;bottom:0;right:0;width:29.5%;height:13.4%;padding:0;margin:0;border:0;min-height:25px;background:transparent;box-shadow:none;border-radius:5px}
+#finePrint:focus-visible,#finePrint:hover{outline:1px solid #ffebaa;outline-offset:-3px}
+#couponState{color:#ffe49e;font-weight:750;margin:12px auto 4px;text-align:center;font-size:15px}
+#couponState:empty{display:none}
+#again{display:block;width:fit-content;margin:8px auto;color:white;font-weight:650;font-size:14px}
+html.termsOpen,html.termsOpen body{overflow:hidden;overscroll-behavior:none}
+#termsDialog{
+  padding:0;margin:auto;width:min(620px,calc(100% - 26px));max-width:100%;
+  max-height:88vh;max-height:min(88dvh,calc(100dvh - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px) - 20px));
+  border-radius:22px;border:1px solid #e9c97b;background:#fbfdff;color:#19314f;
+  box-shadow:0 25px 90px #000d3980;overflow:hidden;
+}
+#termsDialog[open]{display:flex;flex-direction:column;position:fixed;inset:0;z-index:180}
+#termsDialog:not([open]){display:none}
+#termsDialog::backdrop{background:#001337bd;backdrop-filter:blur(5px)}
+.termsHead{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:18px 22px;background:linear-gradient(117deg,#061947,#0a449f);color:#fff;border-bottom:3px solid #f8cc5c;flex:none}
+.termsHead span{font-size:11px;font-weight:850;color:#ffdc87;letter-spacing:1.3px}
+#termsTitle{font-size:clamp(19px,5vw,26px);margin:3px 0 0;line-height:1.18;letter-spacing:-.45px}
+#termsClose{box-shadow:none;background:#ffffff17;color:#fff;min-width:42px;width:42px;height:42px;padding:10px;border:1px solid #ffffff61;border-radius:50%;margin:0}
+#termsClose:focus-visible{outline-color:#ffdc87}
+#termsClose:hover{background:#ffffff32}
+#termsBody{overflow-y:auto;overscroll-behavior:contain;min-height:0;padding:0 clamp(14px,4vw,26px) 22px;scrollbar-color:#86a6cf transparent}
+#termsBody:focus-visible{outline:2px solid #4874bd;outline-offset:-2px}
+#termsBody ol{list-style:none;padding:0;margin:0;counter-reset:clause}
+#termsBody li{counter-increment:clause;padding:18px 0;border-bottom:1px solid #dce6f2}
+#termsBody h3{display:flex;align-items:center;gap:10px;color:#0a3175;font-size:16px;line-height:1.35;margin:0 0 8px}
+#termsBody h3:before{content:counter(clause,decimal-leading-zero);display:grid;place-items:center;font-size:12px;font-weight:850;width:29px;height:29px;flex:none;border-radius:50%;background:#e1eeff;color:#024798}
+#termsBody p{font-size:15px;line-height:1.58;margin:0;overflow-wrap:anywhere}
+#termsBody table{width:100%;border-spacing:0;background:#eaf3ff;border-radius:12px;overflow:hidden;margin-top:13px;font-size:14px;font-variant-numeric:tabular-nums}
+#termsBody th,#termsBody td{padding:9px 12px;text-align:left}
+#termsBody thead{background:#0b3a84;color:white}
+#termsBody tbody tr:nth-child(even){background:#f6f9ff}
+#termsBody tbody th{color:#053b8c}
+#termsBody tr>:last-child{text-align:right}
+#termsDone{margin:17px auto 0;max-width:280px}
+@media(max-width:430px){
+  .termsHead{padding:13px 15px}
+  #termsBody table{font-size:13px}
+  #termsBody th,#termsBody td{padding:9px 6px}
+}
+@media(orientation:landscape) and (max-height:500.99px){
+  body.won #panel{width:min(100%,max(224px,calc(150vh - 220px)));width:min(100%,max(224px,calc(150dvh - 220px - 1.5 * (env(safe-area-inset-top,0px) + env(safe-area-inset-bottom,0px)))))}
+  body.won #policyLink{margin-top:0;min-height:31px}
+  .termsHead{padding:8px 14px}
+}
+@media(min-width:900px) and (orientation:landscape) and (max-height:840px){
+  body:not(.won) #details{padding-block:9px}
+  body:not(.won) #panel{padding-block:14px}
+  body:not(.won) #policyLink{margin-top:2px;min-height:30px}
+  body:not(.won) #proofBox{margin-top:10px;padding:10px 12px}
+  body:not(.won) #unlock{margin-top:10px;padding-block:11px}
+}
 </style>
 </head>
 <body>
@@ -227,11 +257,20 @@ body.working,html.working{overflow:hidden;overscroll-behavior:none}
 <span id="notice" class="note bad" role="alert"></span>
 </form>
 <div id="result" hidden tabindex="-1">
-<canvas id="coupon" width="1536" height="1024" role="img"></canvas>
+<div id="artwork">
+  <canvas id="coupon" width="1536" height="1024" role="img"></canvas>
+  <button id="finePrint" type="button" aria-label="Terms &amp; Conditions Apply*" aria-haspopup="dialog" aria-controls="termsDialog"></button>
+</div>
+<div id="couponState" role="status"></div>
+<a id="again" href="./" hidden>Back to home</a>
 <a class="btn" id="save">Download coupon
 <svg viewBox="0 0 24 24" fill="none" aria-hidden="true" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m-5-5 5 5 5-5M4 16v3q0 2 2 2h12q2 0 2-2v-3"/></svg>
 </a>
 </div>
+<button type="button" id="policyLink" aria-haspopup="dialog" aria-controls="termsDialog">
+  <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.65" aria-hidden="true"><circle cx="10" cy="10" r="8.1"/><path d="M10 9v5M10 5.8v1.7"/></svg>
+  Terms &amp; Conditions Apply*
+</button>
 <svg id="crown" viewBox="0 0 180 32" fill="none" aria-hidden="true" focusable="false">
  <defs>
   <linearGradient id="foil" x2="1" y2="1"><stop stop-color="#fff4b7"/><stop offset=".46" stop-color="#ffc751"/><stop offset=".74" stop-color="#fff3b4"/><stop offset="1" stop-color="#de9023"/></linearGradient>
@@ -242,6 +281,60 @@ body.working,html.working{overflow:hidden;overscroll-behavior:none}
 </svg>
 </section></div>
 </main>
+<dialog id="termsDialog" aria-labelledby="termsTitle">
+  <div class="termsHead">
+    <div><span>SIVMOR GADGETS</span><h2 id="termsTitle">Terms &amp; Conditions</h2></div>
+    <button type="button" id="termsClose" aria-label="Close terms" autofocus>
+      <svg viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+    </button>
+  </div>
+  <div id="termsBody" tabindex="0" role="region" aria-label="Cashback terms">
+    <ol>
+      <li><h3>About SiVMOR Gadgets</h3>
+        <p>Welcome to SiVMOR Gadgets, your trusted destination for the latest smartphones, tablets, and premium electronics across our retail stores. We are committed to delivering authentic products, competitive pricing, and a seamless shopping experience to all our customers.</p>
+      </li>
+      <li><h3>Eligibility &amp; Registration</h3>
+        <p>This exclusive cashback coupon is issued to participants who successfully register their details (name, mobile number, and city) through our official campaign form and submit a valid, genuine screenshot verifying that they follow the official SiVMOR Gadgets Instagram page (<strong>@sivmorgadgets</strong>).</p>
+      </li>
+      <li><h3>Offline Redemption Only</h3>
+        <p>Once generated upon form submission, the cashback coupon can only be redeemed offline by visiting any authorized SiVMOR Gadgets retail store in person.</p>
+      </li>
+      <li><h3>Billing Counter Verification</h3>
+        <p>At the billing counter, customers must present both the valid coupon code and the exact registered mobile number used while listing/submitting the coupon so that the store executive can verify the details prior to generating the final invoice.</p>
+      </li>
+      <li><h3>Minimum Purchase Value Criteria</h3>
+        <p>Each cashback coupon is applicable strictly on the purchase of any electronics item, mobile phone, or tablet meeting the minimum invoice value criteria.</p>
+        <table aria-label="Minimum invoice value by cashback coupon">
+          <thead><tr><th scope="col">Cashback coupon</th><th scope="col">Minimum invoice</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">₹500</th><td>₹20,000 or above</td></tr>
+            <tr><th scope="row">₹1,000</th><td>₹30,000 or above</td></tr>
+            <tr><th scope="row">₹1,500</th><td>₹35,000 or above</td></tr>
+            <tr><th scope="row">₹2,000</th><td>₹40,000 or above</td></tr>
+            <tr><th scope="row">₹2,500</th><td>₹50,000 or above</td></tr>
+            <tr><th scope="row">₹3,000</th><td>₹60,000 or above</td></tr>
+          </tbody>
+        </table>
+      </li>
+      <li><h3>Half-Amount Cashback Option</h3>
+        <p>A special half-amount cashback option is available for customers making smaller purchases. For example, if a customer wins a ₹3,000 coupon and chooses to make a purchase worth ₹3,000, they will be eligible to receive a <strong>₹1,500 (50%) cashback benefit</strong> on that transaction.</p>
+      </li>
+      <li><h3>Coupon Expiry &amp; Validity</h3>
+        <p>The expiry date is clearly mentioned on each coupon. Once the mentioned expiry date has passed, the coupon will automatically become invalid and cannot be redeemed, extended, or replaced under any circumstances.</p>
+      </li>
+      <li><h3>Instagram Verification</h3>
+        <p>Customers must ensure that the submitted Instagram follow screenshot is genuine, clear, and belongs to an active account. Our store team reserves the right to verify the live follow status along with the registered mobile number before applying the discount.</p>
+      </li>
+      <li><h3>General Usage Rules</h3>
+        <p>Each coupon is non-transferable, cannot be exchanged for cash, and is limited to one redemption per customer per single invoice. It cannot be clubbed with any other ongoing promotional discount or voucher unless explicitly stated by store management.</p>
+      </li>
+      <li><h3>Rights &amp; Jurisdiction</h3>
+        <p>SiVMOR Gadgets reserves the right to modify, extend, or withdraw this offer and its terms at any time without prior notice.</p>
+      </li>
+    </ol>
+    <button type="button" id="termsDone">Close</button>
+  </div>
+</dialog>
 <canvas id="fireworks" aria-hidden="true" hidden></canvas>
 <div id="busy" role="status" aria-label="Preparing your coupon" hidden>
 <div class="fallback"><b>SIVMOR GADGETS</b><p>Preparing your coupon…</p></div>
@@ -258,12 +351,47 @@ let phoneSeq=0, photoSeq=0, timer, homeTimer, requestId='', verification;
 const note=(id,s,kind='')=>{ $(id).textContent=s; $(id).className='note '+kind; };
 const number=()=>mobile.value.replace(/[\s()+-]/g,'').replace(/^(91|0)(?=[6-9]\d{9}$)/,'');
 const valid=id=>{const t=$(id).value.trim();return t.length>=2&&!/^[=+@-]/.test(t)};
-function refresh(){
-  $('unlock').disabled=!!(issued||submitting||!ready||!proof||!available||available!==number()||!valid('customer')||!valid('city'));
+// Remember only the most recent random receipt on this browser, never the name, phone or coupon.
+const RECEIPT_KEY='sv27:last-receipt';
+let returning=false, waitingCoupon=null;
+function lastReceipt(){
+  try{return localStorage.getItem(RECEIPT_KEY)||''}catch{return ''}
 }
-art.onload=()=>{ready=true;refresh()};
+function remember(id){
+  try{localStorage.setItem(RECEIPT_KEY,id)}catch{}
+}
+function refresh(){
+  const validDetails=available && available===number() && valid('customer') && valid('city');
+  $('unlock').disabled=!!(issued || submitting || !ready || !validDetails || (!returning && !proof));
+}
+function switchFlow(previous){
+  returning=previous;
+  $('proofBox').hidden=previous;
+  file.disabled=previous;file.required=!previous;
+  $('unlock').textContent=previous?'View my coupon →':'Unlock Coupon →';
+  if(previous){
+    ++photoSeq;verification=null;proof='';file.value='';
+    $('pickText').textContent='Choose screenshot';note('photoNote','');
+    note('phoneNote','Coupon found. Enter your registered name and city to view it.','good');
+  }
+  refresh();
+}
+function validCoupon(v){
+  return v && v.status==='ok' && /^(?:SIV|SVM)(?:-[A-Z0-9]{4}){3}$/.test(v.code)
+    && Number(v.amount)>0 && /^\d{2}\/\d{2}\/\d{4}$/.test(v.expires);
+}
+function openSavedCoupon(){
+  if(!waitingCoupon || !ready || submitting || issued || $('termsDialog').hasAttribute('open'))return;
+  const {coupon,m}=waitingCoupon;
+  waitingCoupon=null;
+  if(m!==number() || !validCoupon(coupon))return;
+  const posterY=desktopView.matches?window.scrollY:0;
+  showCoupon(coupon);
+  revealCoupon(posterY);
+}
+art.onload=()=>{ready=true;refresh();openSavedCoupon()};
 art.onerror=()=>note('notice','Coupon artwork could not load. Please refresh.','bad');
-art.src=COUPON_IMAGE+'?v='+Date.now();
+art.src=COUPON_IMAGE;
 function posterLoaded(){
   const src=$('posterImage').currentSrc || $('posterImage').src;
   if(src)document.documentElement.style.setProperty('--poster-back','url('+JSON.stringify(src)+')');
@@ -497,8 +625,12 @@ async function send(action,data){
   }finally{clearTimeout(alarm)}
 }
 function checkPhone(){
-  const m=number(), seq=++phoneSeq;
-  clearTimeout(timer);available='';refresh();note('phoneNote','');
+  if(issued || submitting)return;
+  const m=number(),seq=++phoneSeq;
+  clearTimeout(timer);
+  waitingCoupon=null;available='';requestId='';
+  note('phoneNote','');note('notice','');
+  switchFlow(false);
   if(!/^[6-9]\d{9}$/.test(m)){
     if(m.length>=10)note('phoneNote','Enter a valid 10-digit Indian mobile number.','bad');
     return;
@@ -506,19 +638,27 @@ function checkPhone(){
   note('phoneNote','Checking number…');
   timer=setTimeout(async()=>{
     try{
-      const {status}=await send('check',{mobile:m});
-      if(seq!==phoneSeq)return;
-      if(status==='free'){available=m;note('phoneNote','✓ Mobile number available','good')}
-      else if(status==='duplicate')note('phoneNote','Duplicate mobile number. A coupon has already been issued.','bad');
-      else throw Error();
-    }catch{if(seq===phoneSeq)note('phoneNote','Unable to check. Tap the mobile field to retry.','bad')}
+      const answer=await send('check',{mobile:m,receipt:lastReceipt()});
+      if(seq!==phoneSeq || m!==number() || issued)return;
+      if(validCoupon(answer) && answer.repeat){
+        available=m;switchFlow(true);
+        waitingCoupon={coupon:answer,m};
+        openSavedCoupon();
+      }else if(answer.status==='duplicate'){
+        available=m;switchFlow(true);
+      }else if(answer.status==='free'){
+        available=m;note('phoneNote','✓ Mobile number available','good');
+      }else throw Error();
+    }catch{
+      if(seq===phoneSeq && !issued)note('phoneNote','Unable to check. Tap the mobile field to retry.','bad');
+    }
     refresh();
   },280);
 }
 mobile.oninput=checkPhone;
-mobile.onfocus=()=>{if(!available&&$('phoneNote').classList.contains('bad'))checkPhone()};
+mobile.onfocus=()=>{if(!available && $('phoneNote').classList.contains('bad'))checkPhone()};
 form.oninput=refresh;
-window.addEventListener('pageshow',()=>{if(!issued&&mobile.value&&number()!==available)checkPhone()});
+window.addEventListener('pageshow',()=>{if(!issued && mobile.value && number()!==available)checkPhone()});
 async function compress(f){
   if(!f || f.size>25*1024*1024 || !/^image\/(png|jpeg|webp)$/.test(f.type))throw Error();
   const img=new Image(),url=URL.createObjectURL(f);
@@ -541,7 +681,6 @@ const errors={
   used:'This screenshot was already used. Upload your own screenshot.',
   mismatch:'Show @sivmorgadgets and the Following button in one clear screenshot.',
   invalid:'Please check your details and upload a valid screenshot.',
-  duplicate:'Duplicate mobile number. A coupon has already been issued.',
   busy:'Please tap Unlock Coupon again.',
   error:'Could not connect. Please try again.'
 };
@@ -571,6 +710,7 @@ async function quickCheck(photo){
   }catch{return false}
 }
 file.onchange=async()=>{
+  if(issued || returning || submitting)return;
   const seq=++photoSeq, f=file.files[0];
   proof='';refresh();note('notice','');note('photoNote','Checking screenshot…');
   $('pickText').textContent='Change screenshot';
@@ -588,6 +728,7 @@ file.onchange=async()=>{
   if(status==='verified'){proof=photo;note('photoNote','✓ Screenshot verified','good')}
   else{proof='';file.value='';note('photoNote',errors[status]||errors.error,'bad')}
   refresh();
+  if(status==='used' && !submitting && !returning && available===number())checkPhone();
 };
 // The three editable text areas on the 1536 × 1024 White & Blue PNG.
 function paint(canvas,background,v){
@@ -746,7 +887,7 @@ function revealCoupon(posterY){
   window.scrollTo(0,y);
   requestAnimationFrame(()=>{
     if(Math.abs(window.scrollY-y)>1)window.scrollTo(0,y);
-    startFireworks();
+    if(!$('save').hidden)startFireworks();
   });
 }
 // Rotation or window resizing can change which element is first on the page.
@@ -759,9 +900,13 @@ else desktopView.addListener?.(layoutChanged);
 function showCoupon(v){
   const c=$('coupon');
   paint(c,art,v);
-  c.setAttribute('aria-label','SIVMOR GADGETS ₹'+v.amount+', '+v.code+', expires on '+v.expires);
+  const status={expired:'Expired',redeemed:'Already redeemed',inactive:'Inactive'}[v.state]||'';
+  $('couponState').textContent=status ? status+' · This coupon cannot be redeemed.' : '';
+  c.setAttribute('aria-label','SIVMOR GADGETS ₹'+v.amount+', '+v.code+', expires on '+v.expires+(status?', '+status:''));
   const a=$('save');
-  a.href=c.toDataURL('image/png');a.download=v.code+'.png';
+  a.hidden=!!status;
+  $('again').hidden=!status;
+  if(!status){a.href=c.toDataURL('image/png');a.download=v.code+'.png'}
   issued=true;form.hidden=true;$('result').hidden=false;
   $('poster').removeAttribute('href');
   $('poster').removeAttribute('aria-label');
@@ -771,23 +916,83 @@ form.onsubmit=async e=>{
   e.preventDefault();refresh();
   if($('unlock').disabled)return;
   const posterY=desktopView.matches ? window.scrollY : 0;
+  const details={name:$('customer').value.trim(),mobile:number(),city:$('city').value.trim()};
+  const lookup=returning;
+  let checkAfterSubmit=false;
   submitting=true;refresh();note('notice','');loading(true);
   try{
-    if((await verification).status!=='verified')return;
-    if(!requestId)requestId=Array.from(crypto.getRandomValues(new Uint8Array(16)),b=>b.toString(16).padStart(2,'0')).join('');
-    const v=await send('issue',{name:$('customer').value.trim(),mobile:number(),city:$('city').value.trim(),photo:proof,id:requestId});
-    if(v.status==='ok' && /^SIV(-[0-9A-F]{4}){3}$/.test(v.code) && v.amount && v.expires)showCoupon(v);
-    else if(v.status==='duplicate'){available='';note('phoneNote',errors.duplicate,'bad')}
-    else if(['mismatch','used','invalid'].includes(v.status)){proof='';file.value='';note('photoNote',errors[v.status],'bad')}
-    else note('notice',errors[v.status]||errors.error,'bad');
-  }catch{note('notice','Please tap Unlock Coupon again with the same details.','bad')}
+    let v;
+    if(lookup){
+      v=await send('lookup',{...details,receipt:lastReceipt()});
+    }else{
+      if((await verification)?.status!=='verified')return;
+      if(!requestId)requestId=Array.from(crypto.getRandomValues(new Uint8Array(16)),b=>b.toString(16).padStart(2,'0')).join('');
+      v=await send('issue',{...details,photo:proof,id:requestId});
+    }
+    if(validCoupon(v)){
+      if(!lookup && !v.repeat)remember(requestId);
+      showCoupon(v);
+    }else if(['details','wait','duplicate'].includes(v.status)){
+      switchFlow(true);
+      note('notice',v.status==='wait'?'Please wait two minutes before trying again.':
+        v.status==='details'?'Please check the name, mobile number and city used at registration.':
+        'Use your registered name and city to view your coupon.','bad');
+    }else if(v.status==='not_found'){
+      available='';note('phoneNote','No coupon found. Tap the mobile field to check again.','bad');switchFlow(false);
+    }else if(v.status==='id_conflict'){
+      requestId='';note('notice','Please tap Unlock Coupon again.','bad');
+    }else if(!lookup && ['mismatch','used','invalid'].includes(v.status)){
+      proof='';file.value='';note('photoNote',errors[v.status],'bad');
+      if(v.status==='used')checkAfterSubmit=true;
+    }else note('notice',errors[v.status]||errors.error,'bad');
+  }catch{note('notice','Please try again with the same details.','bad')}
   finally{
     loading(false);submitting=false;refresh();
     if(issued)revealCoupon(posterY);
+    else if(checkAfterSubmit)checkPhone();
   }
 };
+
+// Both screens and the printed terms area use the same accessible dialog.
+const terms=$('termsDialog');
+let opener=null,returnAfterTerms=false;
+function readTerms(e){
+  if(submitting || terms.hasAttribute('open'))return;
+  opener=e.currentTarget;
+  if(typeof terms.showModal==='function')terms.showModal();
+  else{terms.setAttribute('open','');document.querySelector('main').inert=true}
+  document.documentElement.classList.add('termsOpen');
+  $('termsBody').scrollTop=0;
+  $('termsClose').focus({preventScroll:true});
+}
+function termsClosed(){
+  document.documentElement.classList.remove('termsOpen');
+  document.querySelector('main').inert=false;
+  opener?.focus({preventScroll:true});opener=null;
+  if(returnAfterTerms)return returnHome();
+  openSavedCoupon();
+}
+function closeTerms(){
+  if(typeof terms.close==='function')terms.close();
+  else{terms.removeAttribute('open');termsClosed()}
+}
+$('policyLink').onclick=$('finePrint').onclick=readTerms;
+$('termsClose').onclick=$('termsDone').onclick=closeTerms;
+terms.addEventListener('close',termsClosed);
+terms.addEventListener('click',e=>{
+  if(e.target!==terms)return;
+  const r=terms.getBoundingClientRect();
+  if(e.clientX<r.left || e.clientX>r.right || e.clientY<r.top || e.clientY>r.bottom)closeTerms();
+});
+terms.addEventListener('keydown',e=>{
+  if(e.key==='Escape' && !terms.close)closeTerms();
+});
+function returnHome(){
+  if(terms.hasAttribute('open')){returnAfterTerms=true;return}
+  form.reset();location.replace(location.pathname+'?new='+Date.now());
+}
 $('save').onclick=()=>{
-  if(!homeTimer)homeTimer=setTimeout(()=>{form.reset();location.replace(location.pathname+'?new='+Date.now())},15000);
+  if(!homeTimer)homeTimer=setTimeout(returnHome,15000);
 };
 </script>
 </body>
