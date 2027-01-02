@@ -10,8 +10,6 @@ const API = 'https://script.google.com/macros/s/AKfycbwy4001gSWTkgdg9Tf_bor4jb7G
 const TERMS_VERSION = 'sv27-terms-v2'; // Keep this value in sync with Code.gs.
 const COUPON_IMAGE = './coupon.png';  // Replace this PNG, keep the filename.
 </script>
-<script async src="https://cdn.jsdelivr.net/npm/tesseract.js@7.0.0/dist/tesseract.min.js" crossorigin="anonymous"
- integrity="sha384-2BQ3U3OdKOb0Uczxqr41I9UvZkzr4V9Hv8uSzMMZAlmhsFClvdZX5wi5fDCzG+tM"></script>
 <style>
 *{box-sizing:border-box}
 [hidden]{display:none!important}
@@ -410,7 +408,7 @@ html.termsOpen,html.termsOpen body{overflow:hidden;overscroll-behavior:none}
     <path d="M5 19 19 5M6 5h13v13"/>
   </svg>
 </a>
-<p>Upload a screenshot showing <b>@sivmorgadgets</b> and <b>Following</b>.</p>
+<p>Upload a screenshot of the <b>@sivmorgadgets</b> Instagram profile.</p>
 <label class="pick"><span id="pickText">Choose screenshot</span><input type="file" id="file" accept="image/png,image/jpeg,image/webp" required></label>
 <span id="photoNote" class="note" role="status"></span>
 </div>
@@ -517,7 +515,54 @@ let acceptedFor=null;
 const note=(id,s,kind='')=>{ $(id).textContent=s; $(id).className='note '+kind; };
 const number=()=>mobile.value.replace(/[\s()+-]/g,'').replace(/^(91|0)(?=[6-9]\d{9}$)/,'');
 const valid=id=>{const t=$(id).value.trim();return t.length>=2&&!/^[=+@-]/.test(t)};
-// Remember only the most recent random receipt on this browser, never the name, phone or coupon.
+// Only the three text fields persist. The file, consent and coupon stay out of the draft.
+const clearCouponDraft=(()=>{
+  const key='sv27:draft:'+location.pathname.replace(/index\.html$/i,'');
+  const fields=[$('customer'),mobile,$('city')];
+  let storage,previous='';
+  for(const name of ['localStorage','sessionStorage']){
+    try{
+      const candidate=window[name];
+      const raw=candidate.getItem(key);
+      if(!storage)storage=candidate;
+      if(!raw)continue;
+      const values=JSON.parse(raw);
+      if(!Array.isArray(values) || values.length!==3 || values.some(v=>typeof v!=='string'))continue;
+      storage=candidate;previous=raw;
+      fields.forEach((el,i)=>{el.value=values[i].slice(0,[70,18,55][i])});
+      break;
+    }catch{}
+  }
+  function save(){
+    if(issued)return;
+    const values=fields.map(el=>el.value);
+    const raw=values.some(Boolean)?JSON.stringify(values):'';
+    if(raw===previous)return;
+    try{
+      if(raw)storage.setItem(key,raw);
+      else if(storage.getItem(key)===previous)storage.removeItem(key);
+      previous=raw;
+    }catch{
+      try{
+        if(raw)sessionStorage.setItem(key,raw);
+        else sessionStorage.removeItem(key);
+        storage=sessionStorage;previous=raw;
+      }catch{}
+    }
+  }
+  for(const el of fields){
+    el.addEventListener('input',save);
+    el.addEventListener('change',save);
+  }
+  $('ig').addEventListener('click',save);
+  window.addEventListener('pagehide',save);
+  document.addEventListener('visibilitychange',()=>{if(document.hidden)save()});
+  return ()=>{
+    try{if(previous && storage.getItem(key)===previous)storage.removeItem(key)}catch{}
+    previous='';
+  };
+})();
+// A receipt is stored separately from the unfinished form.
 const RECEIPT_KEY='sv27:last-receipt';
 let returning=false, waitingCoupon=null;
 function lastReceipt(){
@@ -671,8 +716,10 @@ async function compress(f){
   try{
     img.src=url;await img.decode();
     const c=document.createElement('canvas'),g=c.getContext('2d');
-    let scale=Math.min(1,1600/img.naturalHeight,1100/img.naturalWidth);
-    for(let i=0;i<5;i++,scale*=.82){
+    // Keep small profile text readable on wide browser captures. The upload limit stays 150 KiB.
+    const wide=img.naturalWidth>img.naturalHeight;
+    let scale=Math.min(1,1600/img.naturalHeight,(wide?2160:1100)/img.naturalWidth);
+    for(let i=0;i<(wide?7:5);i++,scale*=.82){
       c.width=Math.round(img.naturalWidth*scale);c.height=Math.round(img.naturalHeight*scale);
       g.fillStyle='#fff';g.fillRect(0,0,c.width,c.height);g.drawImage(img,0,0,c.width,c.height);
       for(const q of [.86,.75,.63]){
@@ -685,59 +732,229 @@ async function compress(f){
 }
 const errors={
   used:'This screenshot was already used. Upload your own screenshot.',
-  mismatch:'Show @sivmorgadgets and the Following button in one clear screenshot.',
+  mismatch:'Please upload the @sivmorgadgets Instagram profile from the app or web.',
   invalid:'Please check your details and upload a valid screenshot.',
   busy:'Please tap Unlock Coupon again.',
   error:'Could not connect. Please try again.'
 };
-// Optional quick check on the phone. Apps Script always checks the screenshot itself.
-let workerPromise;
-function warmUp(){
-  if(!window.Tesseract)return null;
-  if(!workerPromise)workerPromise=Tesseract.createWorker('eng').then(async w=>{
-    await w.setParameters({tessedit_pageseg_mode:'11'});return w;
-  }).catch(()=>null);
-  return workerPromise;
-}
-$('ig').addEventListener('click',warmUp);
-file.addEventListener('click',warmUp);
-function matches_(text) {
-  const t=String(text).replace(/\s+/g,' ');
-  // Exclude the account's numeric "following" statistic.
-  const buttons=t.replace(/(?:\bfollowers\b[\s,|:]*|\b\d[\d,.]*\s*[KM]?\s*)following\b/gi,' ');
-  return /(?:^|[^a-z0-9._])@?sivmorgadgets(?![a-z0-9._])/i.test(t) && /\bfollowing\b/i.test(buttons);
+// Small offline word detector. Only looks for the campaign name and Instagram labels.
+const scanProfile = (() => {
+  // Extract connected letters in both light mode and dark mode.
+  function letters(canvas) {
+    const w=canvas.width,h=canvas.height, n=w*h;
+    const rgba=canvas.getContext('2d',{willReadFrequently:true}).getImageData(0,0,w,h).data;
+    const ink=new Uint8Array(n),parts=[];
+    for(let i=0,p=0;i<n;i++,p+=4){
+      const v=rgba[p]+2*rgba[p+1]+rgba[p+2];
+      ink[i]=v<475 ? 1 : v>548 ? 2 : 0;
+    }
+    // Join touching runs across adjacent lines. Free finished rows as we go.
+    function root(a){
+      while(a.parent)a=a.parent;
+      return a;
+    }
+    let prev=[];
+    for(let y=0;y<=h;y++){
+      const row=[];
+      let j=0;
+      for(let x=0;y<h && x<w;){
+        const start=x,color=ink[y*w+x++];
+        while(x<w && ink[y*w+x]===color)x++;
+        if(!color)continue;
+        while(j<prev.length && prev[j].end<start)j++;
+        let box=null;
+        for(let k=j;k<prev.length && prev[k].start<=x;k++){
+          if(prev[k].box.color!==color)continue;
+          const b=root(prev[k].box);
+          if(!box)box=b;
+          else if(b!==box){
+            b.parent=box;box.x=Math.min(box.x,b.x);box.y=Math.min(box.y,b.y);
+            box.end=Math.max(box.end,b.end);box.count+=b.count;
+          }
+        }
+        if(!box)box={x:start,y,end:x,color,count:0};
+        box.x=Math.min(box.x,start);box.end=Math.max(box.end,x);
+        box.count+=x-start;box.last=y;
+        row.push({start,end:x,box});
+      }
+      for(const r of prev){
+        const p=r.box;
+        if(p.parent || p.last===y || p.done)continue;
+        p.done=true;p.w=p.end-p.x;p.h=y-p.y;p.mid=p.y+p.h/2;
+        if(p.h>=6 && p.h<=100 && p.w<=p.h*2.05 && p.count>=.12*p.w*p.h && p.w*p.h>=10)parts.push(p);
+        if(parts.length>3000)throw Error('Complex image');
+      }
+      prev=row;
+    }
+    // Scale each letter into a small grid, keeping stroke shape and aspect ratio.
+    for(const p of parts) {
+      const f=p.f=new Float32Array(30);
+      for(let j=0;j<12;j++)for(let i=0;i<10;i++){
+        const xx=p.x+((i+.5)*p.w/10|0),yy=p.y+((j+.5)*p.h/12|0);
+        if((ink[yy*w+xx]&3)===p.color)f[(i>>1)+5*(j>>1)]+=.25;
+      }
+    }
+    return parts.sort((a,b)=>a.x-b.x);
+  }
+  let refs;
+  function reference(){
+    const alphabet='sivmorgadetnlfwpISbFPRMDVOGTAEWLNchCBHKkyU';
+    const canvas=document.createElement('canvas'); canvas.width=alphabet.length*50;canvas.height=60;
+    const ctx=canvas.getContext('2d',{willReadFrequently:true}), data={};
+    for(const font of ['700 36px system-ui, sans-serif','400 32px Arial, sans-serif','700 34px Arial, sans-serif','400 34px system-ui, sans-serif']){
+      ctx.fillStyle='white';ctx.fillRect(0,0,canvas.width,60);ctx.fillStyle='black';ctx.font=font;
+      for(let i=0;i<alphabet.length;i++)ctx.fillText(alphabet[i],50*i+4,42);
+      for(const p of letters(canvas)){
+        if(p.color!==1 || p.h<12)continue;
+        const ch=alphabet[Math.floor(p.x/50)];
+        if(!data[ch])data[ch]=[];
+        data[ch].push(p);
+      }
+    }
+    if(!Array.from('sivmorgadets').every(ch=>data[ch]))throw Error('Font unavailable');
+    return data;
+  }
+  function score(p,ch){
+    if(!p)return 1;
+    if(p.scores?.[ch]!=null)return p.scores[ch];
+    let best=1;
+    for(const r of refs[ch]||[]){
+      let total=0;
+      for(let i=0;i<30;i++){const d=p.f[i]-r.f[i];total+=d*d}
+      best=Math.min(best,total/30+Math.min(.2,.11*Math.abs(Math.log((p.w/p.h)/(r.w/r.h)))));
+    }
+    if(!p.scores)p.scores={};
+    p.scores[ch]=best;return best;
+  }
+  function scan(canvas){
+    if(!refs)refs=reference();
+    const list=letters(canvas);
+    for(let i=0;i<list.length;i++){
+      const p=list[i];let near=Infinity;
+      for(let j=i+1;j<list.length && list[j].x<p.end+.56*p.h;j++){
+        const q=list[j], gap=q.x-p.end;
+        if(gap<-.18*p.h || p.color!==q.color || q.h<p.h*.54 || q.h>p.h*1.88 || Math.abs(q.mid-p.mid)>.34*Math.max(p.h,q.h))continue;
+        const d=Math.abs(gap)+Math.abs(q.mid-p.mid);
+        if(d<near){p.next=q;near=d}
+      }
+    }
+    // A lower score means a closer visual match. No button position, badge or count is required.
+    function distance(word,limit=1){
+      let best=limit;
+      for(const first of list){
+        if(!first.next || score(first,word[0])>.3)continue;
+        let p=first,total=0,i=0;
+        for(;i<word.length && p;i++){
+          if(word==='sivmorgadgets' && i===5 && p.next && p.next.x-p.end>.39*p.h)break;
+          total+=score(p,word[i]);
+          if(total>=best*word.length)break;
+          p=p.next;
+        }
+        if(i===word.length)best=total/i;
+      }
+      return best;
+    }
+    const closest=(...words)=>Math.min(...words.map(word=>distance(word,.25)));
+    const brand=closest('sivmor','Sivmor','SIVMOR');
+    const handle=distance('sivmorgadgets',.18);
+    const stats=closest('followers','following','posts','Posts','reels','Reels');
+    const ig=Math.min(stats,closest('Follow','follow','Insta','insta','Instagram','instagram'));
+    const clipped=closest('Foll','foll');
+    if(brand<.12){
+      if(stats>.09 && distance('screenshot')<.073 && closest('Upload','Choose','Change')<.08)return false;
+      if(stats>.09 && distance('Basic')<.09 && distance('Details')<.09 && distance('CASHBACK')<.11)return false;
+      if(handle<.095 && brand<.10)return true;
+      if(brand<.09 && (ig<.085 || clipped<.058))return true;
+    }
+    // Ask the existing server only where the reading is uncertain.
+    if(brand<.135 && (ig<.12 || clipped<.086 || handle<.13))return null;
+    if(list.length>35 && ig<.11 && closest('Gadgets','gadgets')<.115)return null;
+    const small=list.filter(p=>p.h<12).length;
+    if(list.length>=12 && small>list.length*.6)return null;
+    if(list.length>75 && brand<.105 && (ig<.145 || handle<.15))return null;
+    return false;
+  }
+  function prepare(){
+    try{if(!refs)refs=reference()}catch{}
+  }
+  $('ig').addEventListener('click',()=>setTimeout(prepare,0));
+  file.addEventListener('click',()=>setTimeout(prepare,0));
+  return scan;
+})();
+
+async function checkProfilePhoto(photo,seq){
+  let result=null;
+  try{
+    const img=new Image();
+    img.src='data:image/jpeg;base64,'+photo;
+    await img.decode();
+    if(seq!==photoSeq)return {status:'stale'};
+    const canvas=document.createElement('canvas');
+    canvas.width=img.naturalWidth;canvas.height=img.naturalHeight;
+    canvas.getContext('2d',{willReadFrequently:true}).drawImage(img,0,0);
+    result=scanProfile(canvas);
+  }catch{} // A failed local read is inconclusive, never a rejection.
+  if(result===true)return {status:'verified'};
+  if(result===false)return {status:'not_detected'};
+  if(seq!==photoSeq)return {status:'stale'};
+  return send('verify',{photo});
 }
 
-async function quickCheck(photo){
-  try{
-    const w=await warmUp();if(!w)return false;
-    const r=await w.recognize('data:image/jpeg;base64,'+photo);
-    return matches_(r.data.text);
-  }catch{return false}
-}
+let retryPhoto=null;
+window.addEventListener('online',()=>retryPhoto?.());
 file.onchange=async()=>{
   if(issued || returning || submitting)return;
   const seq=++photoSeq, f=file.files[0];
-  proof='';refresh();note('notice','');note('photoNote','Checking screenshot…');
-  $('pickText').textContent='Change screenshot';
+  retryPhoto=verification=null;proof='';refresh();note('notice','');
+  $('pickText').textContent=f?'Change screenshot':'Choose screenshot';
+  if(!f){note('photoNote','');return}
+  note('photoNote','Checking screenshot…');
   let photo;
   try{photo=await compress(f)}
-  catch{if(seq===photoSeq){file.value='';note('photoNote','Choose a JPG, PNG or WebP screenshot under 25 MB.','bad')}return}
-  if(seq!==photoSeq)return;
-  verification=send('verify',{photo}).catch(()=>({status:'error'}));
-  let pending=true;
-  quickCheck(photo).then(ok=>{
-    if(ok && pending && seq===photoSeq)note('photoNote','Screenshot received. Verifying…');
-  });
-  const {status}=await verification;pending=false;
-  if(seq!==photoSeq)return;
-  if(status==='verified'){proof=photo;note('photoNote','✓ Screenshot verified','good')}
-  else{proof='';file.value='';note('photoNote',errors[status]||errors.error,'bad')}
-  refresh();
-  if(canAccept() && !['customer','mobile','city'].includes(document.activeElement?.id)){
-    revealControl($('acceptRow'));
+  catch{
+    if(seq===photoSeq){
+      file.value='';$('pickText').textContent='Choose screenshot';
+      note('photoNote','Choose a JPG, PNG or WebP screenshot under 25 MB.','bad');
+    }
+    return;
   }
-  if(status==='used' && !submitting && !returning && available===number())checkPhone();
+  const current=()=>seq===photoSeq && !issued && !returning && !submitting;
+  async function check(again=false){
+    if(!current())return;
+    retryPhoto=null;
+    note('photoNote','Checking screenshot…');
+    verification=(again?send('verify',{photo}):checkProfilePhoto(photo,seq))
+      .catch(()=>({status:'error'}));
+    const reply=await verification;
+    if(!current())return;
+    const status=reply?.status;
+    if(status==='verified'){
+      proof=photo;note('photoNote','✓ Screenshot added','good');
+    }else if(['used','invalid','mismatch'].includes(status)){
+      file.value='';$('pickText').textContent='Choose screenshot';
+      note('photoNote',errors[status],'bad');
+    }else{
+      const missed=status==='not_detected';
+      note('photoNote',missed?'Could not find the @sivmorgadgets profile.':
+        'Check interrupted. Your screenshot is still selected.',missed?'bad':'');
+      const button=document.createElement('button');
+      button.type='button';
+      button.textContent=missed?'Check this screenshot again':'Retry check';
+      button.onclick=()=>{
+        if(button.disabled || !current())return;
+        button.disabled=true;
+        return check(true);
+      };
+      if(!missed)retryPhoto=button.onclick;
+      $('photoNote').appendChild(button);
+    }
+    refresh();
+    if(canAccept() && !['customer','mobile','city'].includes(document.activeElement?.id)){
+      revealControl($('acceptRow'));
+    }
+    if(status==='used' && available===number())checkPhone();
+  }
+  await check();
 };
 // The three editable text areas on the 1536 × 1024 White & Blue PNG.
 function paint(canvas,background,v){
@@ -916,7 +1133,7 @@ function showCoupon(v, painted=false){
   a.hidden=!!status;
   $('again').hidden=!status;
   if(!status){a.href=c.toDataURL('image/png');a.download=v.code+'.png'}
-  issued=true;form.hidden=true;$('result').hidden=false;
+  issued=true;clearCouponDraft();form.hidden=true;$('result').hidden=false;
   $('poster').removeAttribute('href');
   $('poster').removeAttribute('aria-label');
   document.body.classList.add('won');
